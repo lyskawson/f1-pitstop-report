@@ -1,13 +1,11 @@
 # Evidence map
 
-Report update: 2026-12-08. Accepted application source:
-`eaa4cd867e12ec9fb662b637cbbbd415fb240a13` (live main, PR #31; no open PRs).
-Study checkpoint: `ba12e3224b6594db70d1f78af4bd88f9f5c3cbb0` (S3, PR #29).
-`reports/single-driver-v2/`, `docs/single-driver-v2.md` and `configs/v2/` are
-byte-identical at both SHAs. Previous documented source:
-`1c76890244470588e5778fe38ad63579aca4f9d4` (T12b). Files were read read-only
-from the clean checkout at that SHA. Evidence was read, not rerun. No study,
-training or evaluation was run. The PDF was built and inspected locally.
+Report update: 2026-12-08 (experiment 2 test). Accepted application source:
+`4b8600c762bc4aea5abc9c8a28ad5043f048b730` (live main, PR #44; no open PRs). Previous documented source:
+`eaa4cd867e12ec9fb662b637cbbbd415fb240a13` (S1–S3). Study checkpoint for
+S1–S3: `ba12e3224b6594db70d1f78af4bd88f9f5c3cbb0`. Files were read
+read-only (`git show`) at the source SHA. Evidence was read, not rerun. No
+study, training or evaluation was run. The PDF was built and inspected locally.
 
 `evidence/provenance.json` holds sizes and SHA-256 of the consulted source files
 at the SHA above, plus the retained hashes of the earlier private T0/T2 evidence.
@@ -21,7 +19,11 @@ links (repository, findings, data-v1 release, validation and test reports).
 
 | Role | Full SHA | Interpretation |
 | --- | --- | --- |
-| Accepted source main | `eaa4cd867e12ec9fb662b637cbbbd415fb240a13` | Scope of this report (PR #31). CI run 46900292378: 386 passed. |
+| Accepted source main | `4b8600c762bc4aea5abc9c8a28ad5043f048b730` | Scope of this report (PR #44). CI run 48147741644: 406 passed. |
+| U4 test merge | `118441d` | PR #43. Single scoring at `9f1726a` (approval PR #42). |
+| U3 runner merge | `20fae91` | PR #41. Runner code `1ba393b`. |
+| U2 freeze merge | `b0d88b4b` | PR #39. Reproduction code `1054acb`. Archive `runs-v2-s2s3.tar.gz` SHA-256 `748321fb...2f79`, unpublished. |
+| Previous report scope | `eaa4cd867e12ec9fb662b637cbbbd415fb240a13` | S1–S3 (PR #31). CI run 46900292378: 386 passed. |
 | Study checkpoint | `ba12e3224b6594db70d1f78af4bd88f9f5c3cbb0` | S3 merge, PR #29. CI run 46867836272. |
 | S2 merge | `c3d3f9478b709ec19d98d92caa0ad255bdf2f21a` | PR #28. Producer code `0059939`, inputs frozen `4248c09`, models frozen `1aeb39b`. |
 | S1 merge | `df49a9e7d4e2833b51231745068d15a1d6c9962d` | PR #27. Cohort audit and roster. |
@@ -78,13 +80,19 @@ claims (all drivers, v1) are unchanged. Experiment 2 rows follow the v1 rows.
 | 3.4, S2/S3 models and inputs | `docs/single-driver-v2.md`, `S2-protocol.md`, `S3-protocol.md`, `configs/v2/` | All-driver reference 35150 rows. MLP [32,16], dropout 0.2, seed 42, patience 8. |
 | 3.5, episode metric | `docs/single-driver-v2.md` Alert and timing measures | Timely = offset −1 or 0. |
 | 3.6, three dashboard views | `app/streamlit_app.py`, runbook T13a | Deployment unverified (HANDOFF, PROJECT_STATE). |
-| 4.1, 386 tests, cutoff checks, hash guard | CI run 46900292378; `S1.md`, `S2.md`, `S3.md` checks | v1 predict guard gap: no mismatch in frozen v1 runs. |
+| 4.1, cutoff checks, hash guard | `S1.md`, `S2.md`, `S3.md` checks | v1 predict guard gap: no mismatch in frozen v1 runs. |
 | 4.4, Table 4.3, S2 | `S2.md` threshold table and one-to-one timing table; `S2-historical.json` | 2025 r1–12 = v1 validation races. False alarms = unmatched episodes in 8 races. |
 | 4.4, Table 4.4, paired | `S2.md` and `S3.md` paired bootstrap tables | 1000 paired race draws, seed 42. Lap precision +0.077 and +0.375 k=1 false lap alarms from `S2.md`. |
 | 4.5, Table 4.5, S3 | `S3.md` development comparison and timing tables; `S3-selection.json` | 2024 chose thresholds and epochs: development evidence. Mean absolute error from the timing table. |
 | 4.5, 82/20 laps, 1.5%/1.3%, Zhou example | `S3.md` visit audit and coverage tables | |
 | 4.5, D8 | `S2.md`, `S3.md` checks | Highest S3 value 0.500 AP on one SC/VSC change. |
-| 5, conclusions, completion table, five decisions | Above; `S3.md` "Before a genuinely unseen evaluation" | Remaining: unseen v2 evaluation, deployment verification, T14. |
+| 3.6, final evaluation plan | `U1-protocol.md` (AGREED) sections 1–4 and gates; `U2-freeze.json` | Candidate traffic logistic; comparators focal and all-driver logistic; timely rate, 0.5 false alarms per race, 97.5% Bonferroni, 1000 draws seed 42. |
+| 3.6, reproduction before freeze | `U2-reproduction.json` checks | Inputs byte-identical, counts and keys identical, thresholds/AP/F1 equal at three decimals. |
+| 3.6, runner equivalence | `U3.md`, `U3-selection.json`, `U3-historical.json` `equivalence.all_equal` | Exact on 2024 and 2025 r1–12. The U3 2024 rule check is not reported as evidence. |
+| 4.1, 406 tests | CI run 48147741644 on the source SHA | |
+| 2.4, Table 2.2 last row | `U4-test.json` eligibility | 11 of 12, 660 laps, 16 changes; Belgium 2025 (`2025_13_R`) wet. |
+| 4.6, Table 4.6 and text | `U4.md`; `U4-test.json` `primary`, `comparisons`, `secondary.models.*.groups`, `alert_timing` | Both comparisons tie. Late = offset +1. AP CI 95%. Qatar 2025 from the special_tyre_rule group. |
+| 5, conclusions, residual risk, single approver, completion table | `U4.md` residual risk and deviations; `U4-approval.json` `approved_by` | Remaining: deployment verification, v2 dashboard view, T14; release runs-v2-s2s3 unpublished. |
 
 ## Technical details retained outside the PDF
 
@@ -124,9 +132,9 @@ The retained data archive and runs are not part of this repository.
 | Description of the project | Abstract, Ch. 1, 3.1 | Two experiments. |
 | Implementation / realization | Ch. 2-3, Figure 3.1 | Dashboard shows experiment 1 only. |
 | Technologies and their roles | 3.7, Table 3.1 | |
-| Tests and conclusions | Ch. 4, 5.1 | v1 test has 11 races; v2 has no unseen evaluation. |
+| Tests and conclusions | Ch. 4, 5.1 | Both tests have 11 races; experiment 2 test has 16 changes. |
 | Possible applications | 5.3 | Historical analysis only. |
-| Degree of goal completion | Table 5.1 and text | Main goal achieved; v2 and presentation partial. |
+| Degree of goal completion | Table 5.1 and text | Main goal and experiment 2 achieved; presentation partial. |
 
 The PDF was built locally (18 pages) and every page was inspected; see
 `report-state.json` for the toolchain and result.

@@ -5,8 +5,8 @@
 
 Główny rezultat to kompletny, odtwarzalny potok od archiwum danych do
 porównania modeli na wspólnych warunkach. Wszystkie etapy działają
-offline, a ocena na zbiorze testowym eksperymentu~1 została wykonana raz,
-po zamrożeniu konfiguracji i progów. Dzięki temu różnice między modelami
+offline, a ocenę końcową w obu eksperymentach wykonano raz, po zamrożeniu
+modeli i progów. Dzięki temu różnice między modelami
 nie wynikają z różnic w danych, podziale lub progu. Ten sam potok
 posłużył w eksperymencie~2 bez zmiany etykiet i reguł dostępności danych.
 
@@ -29,17 +29,26 @@ stawce), a próg wybrany na walidacji z przewagą zielonej flagi nie daje
 w części modeli żadnych trafień przy SC i VSC.
 
 \textbf{Eksperyment~2} nie wykazał, że specjalizacja w jednym kierowcy
-lub dodatkowy kontekst wyścigu poprawia AP lub F1. Wszystkie siedem
-porównań parami ma przedziały ufności obejmujące zero. Na porównaniu
-historycznym z 2025 roku modele miały AP 0,16--0,21 przy odsetku wymian
-0,031, ale przy zamrożonych progach dały najwyżej jeden alarm na czas
-na 15 wymian. Na danych rozwojowych z 2024 roku kontekst pobliskich rywali
-zwiększył liczbę alarmów na czas z 3 do 7 na 28 wymian, kosztem
-najwyżej jednego dodatkowego fałszywego alarmu w 19 wyścigach. To
-najbardziej obiecujący kierunek, ale wynik pochodzi z bloku, który wybierał
-progi, i może częściowo wynikać z innych progów. Historia potwierdzonych
-wymian prawie nie różni się od licznika przejść \code{Stint}, więc
-niewiele wnosi.
+lub dodatkowy kontekst wyścigu poprawia prognozę. Na danych z 2024 roku
+kontekst pobliskich rywali zwiększył liczbę alarmów na czas z 3 do 7 na
+28 wymian. Ten blok wybierał jednak progi i samego kandydata. W ocenie
+końcowej na 11 wyścigach drugiej połowy sezonu 2025 kandydat i prostszy
+model Verstappena zapowiedzieli na czas po 3 z 16 wymian. Oba porównania
+zakończyły się remisem. Informacja o pełnej stawce nie dała więc
+mierzalnej poprawy na wyścigach, na których modele nie były wcześniej
+oceniane, a przewaga z 2024 roku się nie przeniosła. Przy 16 wymianach
+przedziały mają szerokość około 0,6, więc remis oznacza brak
+rozstrzygnięcia, a nie dowód braku efektu. Kandydat wykrył więcej wymian
+niż modele porównawcze, ale połowę z opóźnieniem, a jego AP było
+najniższe. Historia potwierdzonych wymian prawie nie różni się od
+licznika przejść \code{Stint}, więc niewiele wnosi.
+
+Ocena końcowa eksperymentu~2 ma jedno ryzyko, którego nie da się usunąć.
+Rundy 13--24 sezonu 2025 były wcześniej testem eksperymentu~1, a zespół
+znał jego wyniki przed zaprojektowaniem drugiego badania. Modele
+eksperymentu~2 nigdy nie były na tych wyścigach oceniane, a plan oceny
+powstał na podstawie wcześniejszych danych. Zgodę na jednorazową ocenę
+podpisał jeden członek zespołu.
 
 Oba eksperymenty mają wspólne ograniczenie etykiety: zjazdy bez dowodu
 wymiany opon są pomijane (rozdział~\ref{ch:data}), więc wyniki dotyczą
@@ -69,18 +78,16 @@ Tabela~\ref{tab:status} zbiera stan prac.
 \toprule
 Stan & Zakres \\
 \midrule
-Wykonane & Archiwum danych z manifestem i weryfikacją offline, etykiety i podział, cechy przyczynowe i okna, sześć modeli eksperymentu~1, badanie walidacyjne, jedna ocena testowa, opublikowane przebiegi, paczka demonstracyjna i trzy widoki panelu. Eksperyment~2: audyt pokrycia i skład stawki, porównanie historyczne sześciu modeli dla Verstappena oraz porównanie dwóch bloków nowych wejść na danych z 2024 roku. \\
-Do wykonania & Ocena eksperymentu~2 na nowych, nieużywanych wyścigach. Wcześniej zespół musi ustalić: (1)~okres z niewykorzystanymi wyścigami Verstappena, bo rundy 1--12 sezonu 2025 już użyto, a rundy 13--24 są testem eksperymentu~1; (2)~który model zamrozić, skoro żaden nie wygrywa w AP ani F1, a wybór na podstawie wyników z 2024 roku czyni ten rok częścią wyboru; (3)~czy uczyć ponownie na latach 2022--2024 i jak ustalić próg bez użycia testu; (4)~główną miarę decyzji, na przykład liczbę alarmów na czas przy limicie fałszywych alarmów na wyścig, oraz korektę na liczbę porównań; (5)~traktowanie zjazdów bez potwierdzonej wymiany opon w etykietach i w historii. \\
- & Weryfikacja publikacji panelu w sieci. Końcowa dokumentacja i notebook Colab z powtórzeniem wyników offline. \\
+Wykonane & Archiwum danych z manifestem i weryfikacją offline, etykiety i podział, cechy przyczynowe i okna, sześć modeli eksperymentu~1, badanie walidacyjne, jedna ocena testowa, opublikowane przebiegi, paczka demonstracyjna i trzy widoki panelu. Eksperyment~2: audyt pokrycia i skład stawki, porównanie historyczne sześciu modeli dla Verstappena, porównanie dwóch bloków nowych wejść na danych z 2024 roku, zamrożony plan oceny i jednorazowa ocena końcowa na rundach 13--24 sezonu 2025. \\
+Do wykonania & Weryfikacja publikacji panelu w sieci i widok wyników eksperymentu~2 w panelu. Końcowa dokumentacja i notebook Colab z powtórzeniem wyników offline. \\
 Poza zakresem & Strategia optymalna, wpływ alternatywnego zjazdu, deszcz, sprinty, inne sezony. \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 Cel główny, czyli rzetelne porównanie metod w odtwarzalnym potoku, jest
-osiągnięty. Eksperyment~2 jest wykonany do etapu danych historycznych
-i rozwojowych, ale nie ma jeszcze oceny na danych, które nie wpływały na
-żaden wybór. Cel prezentacyjny jest osiągnięty częściowo: panel ma trzy
+osiągnięty. Eksperyment~2 jest wykonany w całości, łącznie z jednorazową
+oceną końcową, która dała remis. Cel prezentacyjny jest osiągnięty częściowo: panel ma trzy
 widoki wyników eksperymentu~1, lecz jego publikacja nie została
 zweryfikowana.
 
@@ -96,7 +103,9 @@ wyprzedzenie bezpośrednio.
 Wyniki odnoszą się do wyścigów suchych, bez czerwonej flagi, z sezonów
 2022--2025, a w eksperymencie~2 do jednego kierowcy i zespołu.
 Szczególne regulacje opon mogą zmieniać zachowanie zespołów, a każda próbka
-oceny zawiera najwyżej jeden taki wyścig. System jest prognozą zachowania na
+oceny zawiera najwyżej jeden taki wyścig. Ocena końcowa eksperymentu~2
+obejmuje tylko 16 wymian, więc wykrycie umiarkowanej poprawy wymagałoby
+znacznie większej liczby wyścigów. System jest prognozą zachowania na
 podstawie historii. Nie obserwuje pełnego procesu decyzyjnego zespołu
 i nie rozstrzyga, czy inny zjazd poprawiłby wynik. Nowe cechy, na przykład
 pogoda, rzeczywiste odstępy na torze lub identyfikatory kompletów opon,

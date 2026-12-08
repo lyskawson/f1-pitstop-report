@@ -1,18 +1,32 @@
 # F1 pit stop prediction: academic report
 
 Polish living report for the Neural Networks course, based on accepted
-application source `eaa4cd867e12ec9fb662b637cbbbd415fb240a13` (2026-12-02;
-study checkpoint `ba12e32`; the previous version covered `1c76890` / T12b).
+application source `4b8600c762bc4aea5abc9c8a28ad5043f048b730` (2026-12-08;
+the previous version covered `eaa4cd8`, S1–S3).
 The report presents two experiments. Experiment 1 is the original all-driver
 v1 study: data pipeline, six models, validation study, single locked test
 evaluation, demo pack and three dashboard views. Experiment 2 is the
-single-driver study (S1–S3, Max Verstappen at Red Bull): cohort audit,
-historical 2025 rounds 1–12 comparison and 2024 development comparison of
-extra inputs. Open work: an unseen evaluation of experiment 2 (team decisions
-listed in chapter 5), deployment verification and the final README/Colab.
+single-driver study (Max Verstappen at Red Bull): cohort audit, historical
+2025 rounds 1–12 comparison, 2024 development comparison of extra inputs,
+the frozen evaluation plan and the single test on 2025 rounds 13–24 (both
+comparisons tie). Open work: deployment verification, a v2 dashboard view
+and the final README/Colab.
 The PDF was built locally (18 pages) and every page was inspected.
 
-## Update summary (2026-12-08)
+## Update summary (2026-12-08, experiment 2 test)
+
+- Added the frozen evaluation plan and reproduction (3.6), the experiment 2
+  test result on 2025 rounds 13–24 (4.6, Table 4.6) and its block row in
+  Table 2.2. Updated the abstract, introduction, conclusions, completion
+  table and limitations. Removed the five open decisions, now resolved by
+  the U1 protocol. Experiment 1 text and numbers are unchanged; the CI test
+  count is 406 on the source main.
+- Sources: [U1 protocol](https://github.com/lyskawson/f1-pitstop/blob/4b8600c762bc4aea5abc9c8a28ad5043f048b730/reports/single-driver-v2/U1-protocol.md),
+  [U2 freeze](https://github.com/lyskawson/f1-pitstop/blob/4b8600c762bc4aea5abc9c8a28ad5043f048b730/reports/single-driver-v2/U2-freeze.json),
+  [U3 runner](https://github.com/lyskawson/f1-pitstop/blob/4b8600c762bc4aea5abc9c8a28ad5043f048b730/reports/single-driver-v2/U3.md),
+  [U4 result](https://github.com/lyskawson/f1-pitstop/blob/4b8600c762bc4aea5abc9c8a28ad5043f048b730/reports/single-driver-v2/U4.md).
+
+## Previous update summary (2026-12-08, S1–S3)
 
 - Added an unnumbered abstract and experiment 2 throughout the five chapters:
   F1DB race roster and race blocks (2.4), specialist models and new inputs
@@ -116,8 +130,7 @@ normally. Neither integration is an automatic background updater of this report.
 The current PDF has an unnumbered abstract and five chapters: goal/scope,
 data/preparation, methods/implementation, experiments/results, and
 discussion/conclusions. Label uncertainty and causal availability have one
-main home in chapter 2; the compact completion summary and the open decisions
-for an unseen experiment 2 evaluation are in Table 5.1. Software checks and
+main home in chapter 2; the compact completion summary is in Table 5.1. Software checks and
 the results of both experiments are in chapter 4, each section and table
 naming its experiment, evaluation block and population. Replace plans
 with realized methods/results as work lands rather than keeping both accounts.
@@ -165,5 +178,5 @@ binary asset, without foreign Git metadata.
 
 Local compilation, portability and page inspection are recorded in
 `report-state.json`. The source PDF is intentionally a report on work in
-progress: an unseen experiment 2 evaluation, deployment verification and final
+progress: deployment verification, a v2 dashboard view and final
 documentation remain open.

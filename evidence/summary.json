@@ -277,10 +277,10 @@
     "contents": "36 run directories (18 tuning, 18 final with the single test evaluation)"
   },
   "tests_current": {
-    "source": "GitHub Actions CI run 46900292378 on application main eaa4cd867e12ec9fb662b637cbbbd415fb240a13",
-    "passed": 386,
-    "ruff": "passed",
-    "rerun_for_report": false
+    "source_sha": "4b8600c762bc4aea5abc9c8a28ad5043f048b730",
+    "ci_run": 48147741644,
+    "passed": 406,
+    "conclusion": "success"
   },
   "single_driver_v2": {
     "sources": "reports/single-driver-v2/{cohort-audit.md,S1.md,S2.md,S3.md} and their JSON evidence at eaa4cd867e12ec9fb662b637cbbbd415fb240a13 (byte-identical at study checkpoint ba12e32)",
@@ -556,6 +556,139 @@
       "seeded_training_cutoffs": 200,
       "s2_inputs": 17,
       "s3_inputs": 21
+    },
+    "test_2025_r13_24": {
+      "source": "reports/single-driver-v2/U4-test.json",
+      "scored_once": true,
+      "eligibility": {
+        "grid_entries": 12,
+        "scored_laps": 660,
+        "labelled_changes": 16,
+        "grid_entries_without_scored_laps": {
+          "2025_13_R": [
+            "wet"
+          ]
+        },
+        "special_tyre_rule_races": [
+          "2025_23_R"
+        ],
+        "eligible_races": 11
+      },
+      "primary": {
+        "traffic_logreg": {
+          "timely_rate": 0.1875,
+          "false_alarms_per_race": 0.36363636363636365
+        },
+        "focal_logreg": {
+          "timely_rate": 0.1875,
+          "false_alarms_per_race": 0.36363636363636365
+        },
+        "all_driver_logreg": {
+          "timely_rate": 0.0625,
+          "false_alarms_per_race": 0.5454545454545454
+        },
+        "constant": {
+          "timely_rate": 0.0,
+          "false_alarms_per_race": 1.0
+        }
+      },
+      "comparisons": {
+        "traffic_logreg minus focal_logreg": {
+          "difference": 0.0,
+          "interval_97_5": {
+            "lower": -0.29002100840336126,
+            "upper": 0.3231770833333343
+          },
+          "outcome": "tie"
+        },
+        "traffic_logreg minus all_driver_logreg": {
+          "difference": 0.125,
+          "interval_97_5": {
+            "lower": -0.16666666666666666,
+            "upper": 0.4
+          },
+          "outcome": "tie"
+        }
+      },
+      "models": {
+        "traffic_logreg": {
+          "threshold": 0.26827672123908997,
+          "average_precision": 0.12750419244226335,
+          "ap_ci95": {
+            "lower": 0.09766509287019351,
+            "upper": 0.27211065691843467
+          },
+          "f1": 0.20512820512820512,
+          "alert_timing": {
+            "alerts": 10,
+            "stops": 16,
+            "detected": 6,
+            "missed": 10,
+            "false_alarms": 4,
+            "timely": 3,
+            "late": 3
+          }
+        },
+        "focal_logreg": {
+          "threshold": 0.17744383215904236,
+          "average_precision": 0.1587206504692205,
+          "ap_ci95": {
+            "lower": 0.12269515491079934,
+            "upper": 0.31623169438901316
+          },
+          "f1": 0.2127659574468085,
+          "alert_timing": {
+            "alerts": 7,
+            "stops": 16,
+            "detected": 3,
+            "missed": 13,
+            "false_alarms": 4,
+            "timely": 3,
+            "late": 0
+          }
+        },
+        "all_driver_logreg": {
+          "threshold": 0.17519813776016235,
+          "average_precision": 0.1724298521301296,
+          "ap_ci95": {
+            "lower": 0.10964307469958565,
+            "upper": 0.33991804806038745
+          },
+          "f1": 0.1739130434782609,
+          "alert_timing": {
+            "alerts": 9,
+            "stops": 16,
+            "detected": 3,
+            "missed": 13,
+            "false_alarms": 6,
+            "timely": 1,
+            "late": 1
+          }
+        },
+        "constant": {
+          "threshold": 0.03203416978109984,
+          "average_precision": 0.024242424242424242,
+          "ap_ci95": {
+            "lower": 0.018808777429467086,
+            "upper": 0.02987628859042338
+          },
+          "f1": 0.04733727810650888,
+          "alert_timing": {
+            "alerts": 11,
+            "stops": 16,
+            "detected": 0,
+            "missed": 16,
+            "false_alarms": 11,
+            "timely": 0,
+            "late": 0
+          }
+        }
+      },
+      "leakage_audit": {
+        "required": false,
+        "triggers": []
+      },
+      "unresolved_visits": 0
     }
   }
 }

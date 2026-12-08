@@ -183,6 +183,53 @@ wynikami, także dla nakładających się alarmów, kolejnych zjazdów i przerw
 w danych. Idealne wyniki w tych testach potwierdzają poprawność obliczeń,
 a nie jakość modeli.
 
+\section{Plan oceny końcowej eksperymentu 2}
+\label{sec:v2plan}
+
+Ocenę końcową zaplanowano i zamrożono, zanim jakikolwiek model
+eksperymentu~2 został oceniony na rundach 13--24 sezonu 2025~\cite{u1}.
+Plan wyznacza jednego kandydata, dwa modele porównawcze, miarę główną
+i reguły rozstrzygnięcia.
+
+\begin{itemize}
+\item \textbf{Kandydat}: regresja logistyczna Verstappena z ruchem na
+torze, czyli ze zmianą pozycji i zjazdami pobliskich rywali
+(punkt~\ref{sec:v2methods}). W 2024 roku dawała najwięcej alarmów na czas
+i należy do tej samej rodziny co model porównawczy. Dzięki temu główne
+porównanie izoluje wpływ dwóch nowych cech.
+\item \textbf{Modele porównawcze}: regresja logistyczna Verstappena bez
+nowych cech (porównanie główne) i regresja logistyczna całej stawki
+(porównanie dodatkowe). Stała prognoza służy tylko jako tło.
+\item \textbf{Modele i progi} pozostają takie, jak wybrano je w 2024 roku,
+bez ponownego uczenia. Ten sam rok wybrał kandydata, więc jest częścią
+wyboru, a nie oceny.
+\item \textbf{Miara główna}: odsetek wymian zapowiedzianych na czas,
+czyli liczba alarmów na czas podzielona przez liczbę wymian. Kandydat
+może dawać najwyżej 0,5 fałszywego alarmu na wyścig.
+\item \textbf{Niepewność}: sparowany bootstrap wyścigów (1000 losowań,
+ziarno 42) z przedziałem 97,5\%. Wyższy poziom niż 95\% to poprawka
+Bonferroniego na dwa porównania.
+\end{itemize}
+
+Reguły rozstrzygnięcia ustalono przed oceną. \emph{Sukces} oznacza, że
+dolna granica przedziału różnicy jest większa od zera, a kandydat mieści
+się w limicie fałszywych alarmów. \emph{Remis} oznacza przedział
+zawierający zero, także na granicy. \emph{Porażka} oznacza górną granicę
+poniżej zera lub przekroczony limit fałszywych alarmów. AP lub F1 powyżej
+0,6 zatrzymuje ocenę do audytu wycieku. Blok liczy się raz, niezależnie
+od liczby kwalifikujących się wyścigów, bez dodawania ani usuwania
+wyścigów po poznaniu liczności.
+
+Pliki modeli nie zostały wcześniej udostępnione zespołowi, więc przed
+zamrożeniem odtworzono je z zapisanego kodu. Dane wejściowe wyszły
+identyczne bajt po bajcie, liczności i klucze się zgodziły, a progi,
+AP i F1 różniły się dopiero dalej niż na trzecim miejscu po przecinku.
+Plik zamrożenia zapisuje skróty modeli, progów, skalowań i danych
+wejściowych. Osobny program oceny sprawdza je przed wczytaniem danych.
+Na blokach z 2024 roku i rundach 1--12 sezonu 2025 odtwarza zapisane
+predykcje i metryki dokładnie. Uruchomienie na rundach 13--24 wymagało
+pisemnej zgody i program nie pozwala go powtórzyć.
+
 \section{Panel demonstracyjny}
 
 Panel w Streamlit czyta wyłącznie gotowe predykcje, bez PyTorch, LightGBM

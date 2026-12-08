@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
   "updated_on": "2026-12-08",
-  "source_main_sha": "eaa4cd867e12ec9fb662b637cbbbd415fb240a13",
-  "previous_source_main_sha": "1c76890244470588e5778fe38ad63579aca4f9d4",
-  "source_read_method": "Read-only git show/cat of the clean application checkout at the accepted main SHA (equal to live origin/main, no open PRs). S1-S3 evidence is byte-identical at ba12e32 and eaa4cd8. No application tests, training, study runs or evaluation were run by the report update.",
+  "source_main_sha": "4b8600c762bc4aea5abc9c8a28ad5043f048b730",
+  "previous_source_main_sha": "eaa4cd867e12ec9fb662b637cbbbd415fb240a13",
+  "source_read_method": "Read-only git show of the clean application checkout at the accepted main SHA (equal to live origin/main, no open PRs). U1-U4 evidence read from reports/single-driver-v2/ at that SHA. No application tests, training, study runs or evaluation were run by the report update.",
   "report_repository": "https://github.com/lyskawson/f1-pitstop-report",
-  "previous_report_commit": "ee556297d97b80db27220276171d3eb08082c331",
+  "previous_report_commit": "3ae6c621441a8168d34c2634f4fef25bbeddfe45",
   "template": {
     "name": "Sieci_neuronowe_projekt",
     "title_page_preserved": true,
@@ -31,47 +31,52 @@
     "T13a dashboard field heatmap and model comparison views (three tabs)",
     "S1 driver/team coverage audit, F1DB race roster, correctness audit (Qatar 2023 flag, Stint counter, prediction hash guard)",
     "S2 Verstappen/Red Bull specialist and teammate-context comparison (2024 selection, historical 2025 rounds 1-12)",
-    "S3 confirmed stop history and nearby rival pit context (2024 development comparison)"
+    "S3 confirmed stop history and nearby rival pit context (2024 development comparison)",
+    "U1 unseen-evaluation protocol (AGREED) and U2 reproduction of the S2/S3 artifacts and freeze (gate b)",
+    "U3 single-run test runner with exact equivalence on 2024 and 2025 rounds 1-12",
+    "U4 single scoring of the experiment 2 test block, 2025 rounds 13-24 (both comparisons tie)"
   ],
   "unresolved_questions": [
-    "Unseen evaluation of experiment 2: period, candidate, refit/threshold, primary alert metric and treatment of unconfirmed visits need a team decision (S3 report)",
     "Streamlit Community Cloud deployment remains unverified",
     "Final README/runbook consolidation, Colab notebook and offline end-to-end reproduction (T14) not on main",
     "Dashboard shows only the v1 demo pack; no v2 view",
     "Formal human acceptance of the data-v1 snapshot is not recorded in the sources read",
-    "Unresolved continuous-tyre visits remain omitted from labels and history by design",
-    "Application submodule pointer and PROJECT_STATE.md still name the previous report commit; the orchestrator records the new report revision"
+    "Unresolved continuous-tyre visits remain omitted from labels and history by design (none occurred in the experiment 2 test block)",
+    "Application submodule pointer and PROJECT_STATE.md still name the previous report commit; the orchestrator records the new report revision",
+    "Release runs-v2-s2s3 (reproduced S2/S3 artifacts) is not yet published; the archive and its SHA-256 are on one teammate's machine",
+    "The D4 approval for the experiment 2 test names one teammate; the other two did not sign it"
   ],
   "model_training_performed_by_report_update": false,
   "application_validation_metrics_reported": true,
   "application_locked_test_evaluated": true,
-  "locked_test_note": "Experiment 1 test evaluated once by the application team (T12, approval in reports/test-v1-freeze.json). Experiment 2 did not use 2025 rounds 13-24. The report update only quotes saved reports and evaluated nothing.",
+  "locked_test_note": "Experiment 1 test evaluated once (T12, approval in reports/test-v1-freeze.json). Experiment 2 test (the same 2025 rounds 13-24) scored once in U4 under reports/single-driver-v2/U4-approval.json, after the U2 freeze. The report update only quotes saved reports and evaluated nothing.",
   "results_source": [
     "reports/validation-v1.md/json and reports/test-v1.md/json (experiment 1, unchanged)",
     "demo/metadata.json (pack facts)",
     "reports/single-driver-v2/cohort-audit.md, S1.md, S2.md, S3.md and their JSON evidence (experiment 2)",
-    "GitHub Actions run 46900292378 on eaa4cd867e12ec9fb662b637cbbbd415fb240a13 (386 tests passed)",
-    "docs/handoff/HANDOFF.md and accepted-work.md (dataset sample counts, T3 audit counts)"
+    "docs/handoff/HANDOFF.md and accepted-work.md (dataset sample counts, T3 audit counts)",
+    "reports/single-driver-v2/U1-protocol.md, U2-freeze.json, U2-reproduction.json, U3.md, U4.md, U4-test.json (experiment 2 final evaluation)",
+    "GitHub Actions run 48147741644 on 4b8600c762bc4aea5abc9c8a28ad5043f048b730 (406 tests passed)"
   ],
   "compilation": {
     "status": "built locally, no errors, no LaTeX/BibTeX warnings, no overfull boxes",
     "toolchain": "TeX Live 2026 basic (pdfLaTeX + BibTeX) on macOS; xurl installed with tlmgr --usermode and abbrvurl.bst (urlbst 0.9.1) copied from CTAN into TEXMFHOME. Standard TeX Live/Overleaf already include both.",
     "command": "pdflatex, bibtex, pdflatex, pdflatex with -output-directory=build",
     "pages": 18,
-    "pdf_sha256": "29c8bb7e3f65157466cd1d0de60b26d08cd2440393ef5ec4ae2ecd9033954d83",
-    "pdf_note": "pdfLaTeX embeds the build time, so rebuilt PDFs differ in hash",
+    "pdf_sha256": "4cacac6aae60abf7e3cc091f11b3a20b08d5902820925cb45348eb87d1d13ee9",
+    "pdf_note": "Executor build of the committed sources; pdfLaTeX embeds the build time, so rebuilt PDFs differ in hash",
     "source_zip": "git archive of the report commit; rebuilt from a clean extraction before publication"
   },
   "visual_check": {
     "status": "performed",
-    "method": "All 18 pages rendered with pdftoppm at 70 dpi and inspected: title page, abstract, contents, all tables (2.1, 2.2, 3.1, 4.1-4.5, 5.1), figure 3.1, Polish glyphs, bibliography and cross-references. Fixed two isolated-float pages (paired-bootstrap table and status table) before publication. Task labels (S1-S3) replaced by descriptive names in the narrative; only bibliography titles keep them."
+    "method": "All 18 pages rendered with pdftoppm at 70 dpi and inspected: title page, abstract, contents, all tables (2.1, 2.2, 3.1, 4.1-4.6, 5.1), figure 3.1, Polish glyphs, bibliography (11 entries) and cross-references. Narrowed the new Table 4.6 to remove a 58.7 pt overfull box before publication. The 2024 rule check from U3 is not reported as evidence."
   },
   "publication": {
     "status": "see report repository main after this commit",
-    "report_repository_main_before": "ee556297d97b80db27220276171d3eb08082c331",
-    "authorization": "Alek authorized the report update and publication after the brief's checks (application PROJECT_STATE.md)"
+    "report_repository_main_before": "3ae6c621441a8168d34c2634f4fef25bbeddfe45",
+    "authorization": "Standing authorization for report updates and publication after the brief checks (application PROJECT_STATE.md and docs/handoff/prompts/update-report-u4.md)"
   },
-  "next_user_step": "Optional: import the source ZIP into Overleaf (main.tex, pdfLaTeX) and compare with the local build. Orchestrator: record the published report commit in the application state.",
+  "next_user_step": "Orchestrator: verify the report commit and PDF and move the application submodule pointer. Optional: import the source ZIP into Overleaf (main.tex, pdfLaTeX).",
   "structure": [
     "Streszczenie (unnumbered)",
     "Cel i zakres projektu",

@@ -8,7 +8,7 @@ w nich zablokowane. Używają one dwóch pełnych, wersjonowanych wyścigów
 z sezonu 2022 (Bahrajn i Arabia Saudyjska) oraz syntetycznych przypadków
 z celowo uszkodzonymi danymi. Tabela~\ref{tab:tests} pokazuje przykłady.
 Dla opisanej wersji kodu, obejmującej oba eksperymenty, ciągła integracja
-(GitHub Actions) uruchomiła 386 testów i kontrolę kodu Ruff z wynikiem
+(GitHub Actions) uruchomiła 406 testów i kontrolę kodu Ruff z wynikiem
 pozytywnym.
 
 \begin{table}[htbp]
@@ -247,3 +247,54 @@ Wszystkie przedziały ufności różnic AP i F1 zawierają zero
 
 W żadnym bloku i żadnej grupie okrążeń AP ani F1 nie przekroczyło 0,6,
 więc procedura audytu wycieku nie została uruchomiona.
+
+\section{Eksperyment 2: jednorazowa ocena na rundach 13--24 sezonu 2025}
+\label{sec:v2test}
+
+Zamrożonych kandydata i modele porównawcze oceniono raz na okrążeniach
+Verstappena z rund 13--24 sezonu 2025, zgodnie z planem
+z punktu~\ref{sec:v2plan}~\cite{u4}. Na 12 startów kwalifikuje się
+11 wyścigów. Deszczowe Grand Prix Belgii wykluczono. Blok ma 660 okrążeń
+i 16 wymian opon (odsetek 0,024). Liczności zapisano przed wczytaniem
+modeli. Tabela~\ref{tab:v2test} zestawia wyniki.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Eksperyment 2, ocena końcowa: Verstappen, 2025 rundy 13--24
+(11 wyścigów, 16 wymian). Progi z 2024 roku. AP z 95\% przedziałem
+z bootstrapu wyścigów. Wykr., Pomin., Spóźn. i Fałsz.: wykryte, pominięte, spóźnione
+o okrążenie i fałszywe alarmy według oceny epizodów.}
+\label{tab:v2test}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrlrrrrrr}
+\toprule
+Model & Próg & AP [95\%] & Na czas & Wykr. & Pomin. & Spóźn. & Fałsz. & Fałsz./wyśc. \\
+\midrule
+Kandydat: reg. log. + ruch & 0,268 & 0,128 [0,098; 0,272] & 3 & 6 & 10 & 3 & 4 & 0,36 \\
+Reg. log., Verstappen & 0,177 & 0,159 [0,123; 0,316] & 3 & 3 & 13 & 0 & 4 & 0,36 \\
+Reg. log., cała stawka & 0,175 & 0,172 [0,110; 0,340] & 1 & 3 & 13 & 1 & 6 & 0,55 \\
+Stała & 0,032 & 0,024 [0,019; 0,030] & 0 & 0 & 16 & 0 & 11 & 1,00 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Kandydat i regresja logistyczna Verstappena zapowiedziały na czas po
+3 z 16 wymian, a regresja całej stawki 1. Różnica odsetka alarmów na czas
+względem modelu Verstappena wynosi 0,000 (przedział 97,5\%: od $-0{,}290$
+do $+0{,}323$), a względem regresji całej stawki $+0{,}125$ (od $-0{,}167$
+do $+0{,}400$). Oba przedziały zawierają zero, a kandydat ma 0,36
+fałszywego alarmu na wyścig, czyli mieści się w limicie 0,5. Według
+ustalonych reguł oba porównania kończą się \textbf{remisem}.
+
+Kandydat wykrył najwięcej wymian (6 z 16), ale trzy wykrycia były
+spóźnione o jedno okrążenie, więc nie liczą się jako alarmy na czas.
+Ma też najniższe AP spośród trzech uczonych modeli. Wszystkie
+przedziały różnic AP, F1 i miar zdarzeniowych z 95\% bootstrapu
+zawierają zero. Na przykład $\Delta$AP kandydata względem modelu
+Verstappena wynosi $-0{,}031$ (od $-0{,}101$ do $0{,}052$). Grand Prix
+Kataru, jedyny wyścig o szczególnych regułach opon (56 okrążeń,
+2 wymiany), mieści się w wyniku łącznym. Żaden uczony model nie dał tam
+alarmu ani nie wykrył żadnej z dwóch wymian. Wśród zjazdów Verstappena
+w ocenianych wyścigach nie było wizyt bez rozstrzygniętej wymiany opon.
+AP ani F1 nie przekroczyło 0,6 w żadnej grupie okrążeń, a kontrola
+przyczynowości na 200 losowych okrążeniach potwierdziła cechy.

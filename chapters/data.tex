@@ -32,10 +32,17 @@ odbyło się na oponach INTERMEDIATE lub WET albo status toru zawiera kod
 czerwonej flagi. Dotyczy to 18 wyścigów. Pozostają okrążenia z samochodem
 bezpieczeństwa (SC) i wirtualnym samochodem bezpieczeństwa (VSC). Dla pary
 wyścig--kierowca powodem wykluczenia jest przerwa dłuższa niż trzy
-okrążenia albo ponad 10\% braków mieszanki lub wieku opony. Wyścigi
-o szczególnych regułach opon (Katar 2023, Monako 2025, Katar 2025) są
-oznaczone i raportowane osobno. Wykluczenia są metadanymi, a surowe wiersze
-pozostają w archiwum.
+okrążenia albo ponad 10\% braków mieszanki lub wieku opony. Wykluczenia
+są metadanymi, a surowe wiersze pozostają w archiwum.
+
+Wyścigi o szczególnych regułach opon (Katar 2023, Monako 2025, Katar 2025)
+mają znacznik w metadanych i są raportowane osobno. Znacznik nie jest
+cechą modelu. Audyt przed drugim eksperymentem wykazał, że metadane
+pierwszego eksperymentu oznaczyły w 2023 roku Grand Prix USA zamiast Kataru.
+Oba wyścigi należą do zbioru uczącego, a grupy szczególnych reguł
+w walidacji i teście pierwszego eksperymentu to Monako 2025 i Katar 2025,
+więc jego wyniki się nie zmieniają. Drugi eksperyment używa poprawionych
+metadanych.
 
 \section{Etykieta: wymiana opon na następnym okrążeniu}
 
@@ -65,7 +72,7 @@ ale obejmowało także kary, więc nie jest dowodem wymiany opon.
 
 \section{Podział danych i zbiór próbek}
 
-Podział jest chronologiczny i ustalony z numeru sezonu i rundy przed
+W eksperymencie~1 podział jest chronologiczny i ustalony z numeru sezonu i rundy przed
 jakimkolwiek wykluczaniem. Tabela~\ref{tab:splits} podaje wynikowy zbiór.
 Nie stosujemy losowego dzielenia wierszy ani ponownego uczenia na sumie
 treningu i walidacji. Część testowa była zablokowana do jednorazowej oceny
@@ -73,7 +80,7 @@ końcowej (rozdział~\ref{ch:experiments}).
 
 \begin{table}[htbp]
 \centering\small
-\caption{Podział danych i liczba próbek po wykluczeniach.}
+\caption{Podział danych w eksperymencie 1 i liczba próbek wszystkich kierowców po wykluczeniach.}
 \label{tab:splits}
 \begin{tabular}{llrrrr}
 \toprule
@@ -89,6 +96,54 @@ Test & 2025, rundy 13--24 & 11 z 12 & 12\,354 & 301 & 2,4\% \\
 Klasa dodatnia stanowi około 3\% próbek. Dlatego głównym miernikiem jest
 Average Precision (AP), którą zawsze podajemy obok odsetka dodatnich,
 bo taką wartość osiąga model bez wiedzy.
+
+\section{Dane w eksperymencie 2}
+
+Archiwum FastF1 nie zawiera stałych identyfikatorów kierowców i zespołów.
+Dlatego eksperyment~2 korzysta z wersjonowanego składu stawki dla każdego
+wyścigu, zbudowanego z pól startowych bazy F1DB~\cite{f1db}: sezon, runda,
+numer samochodu, kierowca i zespół. Każda z 1\,826 par wyścig--samochód
+z archiwum ma dokładnie jedno dopasowanie. Skład nie zawiera wyników
+wyścigu ani kar.
+
+Wybór kierowcy oparto tylko na danych uczących 2022--2024~\cite{s1}.
+Ranking według liczby użytecznych wyścigów, etykiet dodatnich i okrążeń
+wskazał Sergia Péreza w Red Bull (52 wyścigi, 91 wymian). Pérez nie
+startował jednak w Red Bull w 2025 roku, więc nie dałoby się ocenić go
+w późniejszym okresie. Zespół wybrał Maxa Verstappena w Red Bull o podobnym
+pokryciu: 52 użyteczne wyścigi, 88 wymian i 2\,919 okrążeń w latach
+2022--2024 oraz 24 starty dla Red Bull w 2025 roku.
+
+Etykiety i wykluczenia są takie same jak w eksperymencie~1. Cechy liczy się
+na pełnej stawce, łącznie z okrążeniami kierowców wykluczonych jako
+próbki, a dopiero potem wybiera się wiersze Verstappena. Podział
+(tabela~\ref{tab:v2blocks}) jest inny niż w eksperymencie~1, bo potrzebny
+był osobny blok wyboru progów przed oceną na danych z 2025 roku. Rundy 1--12 sezonu
+2025 służyły wcześniej jako walidacja eksperymentu~1. Wynik na nich jest
+więc porównaniem historycznym na późniejszym okresie, a nie oceną na danych
+nieznanych. Rundy 13--24 pozostają zablokowanym testem eksperymentu~1
+i nie były używane.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Bloki wyścigów w eksperymencie 2. Liczby dotyczą okrążeń
+Verstappena po wykluczeniach.}
+\label{tab:v2blocks}
+\begin{tabular}{llrrrr}
+\toprule
+Blok & Rola & Wyścigi & Okrążenia & Wymiany & Odsetek \\
+\midrule
+2022--2023 & uczenie i standaryzacja & 33 z 44 & 1\,873 & 60 & 3,2\% \\
+2024 & wybór epok i progów & 19 z 24 & 1\,046 & 28 & 2,7\% \\
+2025, rundy 1--12 & porównanie historyczne & 8 z 12 & 482 & 15 & 3,1\% \\
+2025, rundy 13--24 & test eksp.~1, nieużywany & -- & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Z 12 wyścigów porównania historycznego dwa wykluczono jako deszczowe.
+W Miami wiersze Verstappena miały zbyt wiele braków mieszanki i wieku opon,
+a w Austrii jego jedyny wiersz został wygenerowany przez FastF1.
 
 \section{Dostępność informacji w czasie}
 
@@ -119,3 +174,5 @@ tylko na zbiorze uczącym.
 W przykładowych wyścigach ostatnia zapowiedź liczby okrążeń poprzedzała
 wszystkie zarejestrowane końce okrążeń, więc nie wykazano wycieku do
 konkretnych próbek. Zmienność tych metadanych uzasadnia jednak ostrożność.
+Nowe wejścia eksperymentu~2 podlegają tym samym regułom. Ich zegary
+opisuje rozdział~\ref{ch:methods}.

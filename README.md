@@ -1,13 +1,31 @@
 # F1 pit stop prediction: academic report
 
 Polish living report for the Neural Networks course, based on accepted
-application source `1c76890244470588e5778fe38ad63579aca4f9d4` (2026-11-26,
-through T12b; the previous version covered `5ba376f` / T2). The report
-describes the data pipeline, six models, the validation study, the single locked
-test evaluation and the demo pack. The remaining work is the dashboard
-heatmap/model-comparison views, deployment and the final README/Colab.
-No local PDF build was done for this update (no TeX installation by decision):
-compile in Overleaf and inspect every page before relying on the layout.
+application source `eaa4cd867e12ec9fb662b637cbbbd415fb240a13` (2026-12-02;
+study checkpoint `ba12e32`; the previous version covered `1c76890` / T12b).
+The report presents two experiments. Experiment 1 is the original all-driver
+v1 study: data pipeline, six models, validation study, single locked test
+evaluation, demo pack and three dashboard views. Experiment 2 is the
+single-driver study (S1–S3, Max Verstappen at Red Bull): cohort audit,
+historical 2025 rounds 1–12 comparison and 2024 development comparison of
+extra inputs. Open work: an unseen evaluation of experiment 2 (team decisions
+listed in chapter 5), deployment verification and the final README/Colab.
+The PDF was built locally (18 pages) and every page was inspected.
+
+## Update summary (2026-12-08)
+
+- Added an unnumbered abstract and experiment 2 throughout the five chapters:
+  F1DB race roster and race blocks (2.4), specialist models and new inputs
+  (3.4), alert-episode metric (3.5), S2 and S3 results (4.4, 4.5), conclusions
+  and open decisions (5).
+- Kept experiment 1 methods, results and limitations. Corrected factual text:
+  the v1 special-rule flag (US 2023 instead of Qatar 2023, no effect on v1
+  results), the meaning of `stops_done`, the three dashboard views (T13a),
+  386 CI tests on the source main.
+- Sources: [S2 report](https://github.com/lyskawson/f1-pitstop/blob/eaa4cd867e12ec9fb662b637cbbbd415fb240a13/reports/single-driver-v2/S2.md),
+  [S3 report](https://github.com/lyskawson/f1-pitstop/blob/eaa4cd867e12ec9fb662b637cbbbd415fb240a13/reports/single-driver-v2/S3.md),
+  [S1 audit](https://github.com/lyskawson/f1-pitstop/blob/eaa4cd867e12ec9fb662b637cbbbd415fb240a13/reports/single-driver-v2/S1.md),
+  [application state](https://github.com/lyskawson/f1-pitstop/blob/eaa4cd867e12ec9fb662b637cbbbd415fb240a13/PROJECT_STATE.md).
 
 This is an independent source repository. The application is
 [lyskawson/f1-pitstop](https://github.com/lyskawson/f1-pitstop).
@@ -17,8 +35,10 @@ The PDF and ZIP are generated deliverables, excluded from source control.
 
 ## Build
 
-Use a standard TeX Live installation with **pdfLaTeX and BibTeX**. From this
-directory:
+Use a standard TeX Live installation with **pdfLaTeX and BibTeX**. The
+needed packages include `xurl` and the `abbrvurl` style from `urlbst`; a TeX Live
+*basic* scheme lacks both (install `xurl` with `tlmgr --usermode` and copy
+`abbrvurl.bst` from CTAN into `TEXMFHOME`). From this directory:
 
 ```sh
 latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build main.tex
@@ -49,7 +69,8 @@ Upload `build/f1-pitstop-report-source.zip` as a new project, or upload its sour
 files. Select **main.tex** as Main document and **pdfLaTeX** as Compiler.
 Compile with the normal Overleaf build. The source project is self-contained;
 the ZIP must not include `.git/`, build output, private notes or application data.
-Actual compilation in the Overleaf service has not been tested in this session.
+The ZIP was rebuilt locally from a clean extraction. Actual compilation in
+the Overleaf service has not been tested.
 
 ## Overleaf: optional synchronization
 
@@ -92,11 +113,13 @@ normally. Neither integration is an automatic background updater of this report.
 - `report-state.json`: documented application revision, covered stages, unresolved
   questions and exact build/visual-check status.
 
-The current PDF uses five chapters: goal/scope, data/preparation,
-methods/implementation, experiments/results, and discussion/conclusions.
-Label uncertainty and causal availability have one main home in chapter 2;
-the compact completion summary is in chapter 5. Software checks, the
-validation study and the single test evaluation are in chapter 4. Replace plans
+The current PDF has an unnumbered abstract and five chapters: goal/scope,
+data/preparation, methods/implementation, experiments/results, and
+discussion/conclusions. Label uncertainty and causal availability have one
+main home in chapter 2; the compact completion summary and the open decisions
+for an unseen experiment 2 evaluation are in Table 5.1. Software checks and
+the results of both experiments are in chapter 4, each section and table
+naming its experiment, evaluation block and population. Replace plans
 with realized methods/results as work lands rather than keeping both accounts.
 
 Write the PDF as a continuous account of the project that grows with completed
@@ -114,7 +137,7 @@ Prefer short, complete sentences separated by periods to semicolons.
 The first 15-page version is retained in Git history at `66efab4`, with a local
 PDF/source backup in ignored `build/archive/pre-edit1/`. The current editorial
 target was 9–11 pages without changing fonts or margins (the update through
-T12b is longer; its page count is unknown until the first Overleaf build).
+T12b built to 13 pages; with experiment 2 the report has 18 pages).
 For the final report, 18–22 pages is only a planning envelope: reserve roughly half the body for
 models, experimental method, results and interpretation, and adjust when actual
 content warrants it. All course requirements take precedence over page counts.
@@ -142,4 +165,5 @@ binary asset, without foreign Git metadata.
 
 Local compilation, portability and page inspection are recorded in
 `report-state.json`. The source PDF is intentionally a report on work in
-progress: the dashboard views, deployment and final documentation remain open.
+progress: an unseen experiment 2 evaluation, deployment verification and final
+documentation remain open.

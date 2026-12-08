@@ -1,0 +1,26 @@
+\chapter*{Streszczenie}
+\thispagestyle{tableOfContentStyle}
+
+Projekt szacuje na końcu każdego okrążenia prawdopodobieństwo, że kierowca
+Formuły~1 wymieni opony na następnym okrążeniu. Dane z sezonów 2022--2025
+pochodzą z biblioteki FastF1 i są przetwarzane offline z wersjonowanego
+archiwum. Cechy modeli używają wyłącznie informacji dostępnych w chwili
+prognozy, co sprawdzają testy.
+
+Raport opisuje dwa eksperymenty. Pierwszy obejmuje wszystkich kierowców
+i porównuje sześć modeli: stałą prognozę, regresję logistyczną, LightGBM
+oraz sieci MLP, GRU i TCN. Po jednorazowej ocenie na zablokowanym zbiorze
+testowym (11 wyścigów) modele poza stałą prognozą osiągają AP
+0,095--0,115 przy odsetku dodatnich 0,024. Sieci neuronowe są statystycznie
+nieodróżnialne od LightGBM w 8 z 9 porównań. Drugi eksperyment dotyczy
+jednego kierowcy, Maxa Verstappena w zespole Red Bull, przy zachowaniu
+pełnej stawki jako kontekstu. Modele specjalistyczne, informacja
+o zjazdach partnera z zespołu, historia potwierdzonych wymian opon
+i zjazdy pobliskich rywali nie dały różnicy AP ani F1 rozstrzygniętej
+przedziałami ufności. Kontekst pobliskich rywali zwiększył w danych
+rozwojowych z 2024 roku liczbę alarmów na czas z 3 do 7 na 28 wymian.
+
+Wyniki drugiego eksperymentu pochodzą z bloków już użytych do wyboru
+modeli lub do walidacji pierwszego badania. Ocena na nowych, nieużywanych
+wyścigach wymaga decyzji zespołu opisanych w rozdziale~\ref{ch:discussion}.
+Panel w Streamlit prezentuje zapisane prognozy pierwszego eksperymentu.

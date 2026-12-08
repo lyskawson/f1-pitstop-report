@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "updated_on": "2026-11-26",
-  "source_main_sha": "1c76890244470588e5778fe38ad63579aca4f9d4",
-  "previous_source_main_sha": "5ba376f904b58caf2072ce807cc822db7a90ccc6",
-  "source_read_method": "Read-only git show against the application checkout at the accepted main SHA; no application tests, training or evaluation were run by the report update",
+  "updated_on": "2026-12-08",
+  "source_main_sha": "eaa4cd867e12ec9fb662b637cbbbd415fb240a13",
+  "previous_source_main_sha": "1c76890244470588e5778fe38ad63579aca4f9d4",
+  "source_read_method": "Read-only git show/cat of the clean application checkout at the accepted main SHA (equal to live origin/main, no open PRs). S1-S3 evidence is byte-identical at ba12e32 and eaa4cd8. No application tests, training, study runs or evaluation were run by the report update.",
   "report_repository": "https://github.com/lyskawson/f1-pitstop-report",
-  "previous_report_commit": "d1a908478ee49abb5cb8e8bf62787cb1516ce38c",
+  "previous_report_commit": "ee556297d97b80db27220276171d3eb08082c331",
   "template": {
     "name": "Sieci_neuronowe_projekt",
     "title_page_preserved": true,
@@ -27,43 +27,53 @@
     "T11 validation study (reports/validation-v1)",
     "T7 Streamlit race view",
     "T12 single locked test evaluation (reports/test-v1); runs-v1 release",
-    "T12b demo pack (demo/, three test races)"
+    "T12b demo pack (demo/, three test races)",
+    "T13a dashboard field heatmap and model comparison views (three tabs)",
+    "S1 driver/team coverage audit, F1DB race roster, correctness audit (Qatar 2023 flag, Stint counter, prediction hash guard)",
+    "S2 Verstappen/Red Bull specialist and teammate-context comparison (2024 selection, historical 2025 rounds 1-12)",
+    "S3 confirmed stop history and nearby rival pit context (2024 development comparison)"
   ],
   "unresolved_questions": [
-    "Dashboard views: field heatmap and model comparison (T13a, T13)",
-    "Streamlit Community Cloud deployment (needs human authorization)",
-    "Final README, runbook, Colab notebook and offline end-to-end reproduction (T14)",
+    "Unseen evaluation of experiment 2: period, candidate, refit/threshold, primary alert metric and treatment of unconfirmed visits need a team decision (S3 report)",
+    "Streamlit Community Cloud deployment remains unverified",
+    "Final README/runbook consolidation, Colab notebook and offline end-to-end reproduction (T14) not on main",
+    "Dashboard shows only the v1 demo pack; no v2 view",
     "Formal human acceptance of the data-v1 snapshot is not recorded in the sources read",
-    "Missing tyre histories and visits that remain unresolved for labels (omitted by design)",
-    "CI result of the T12b merge commit was not inspected by the report update (no GitHub CLI available)"
+    "Unresolved continuous-tyre visits remain omitted from labels and history by design",
+    "Application submodule pointer and PROJECT_STATE.md still name the previous report commit; the orchestrator records the new report revision"
   ],
   "model_training_performed_by_report_update": false,
   "application_validation_metrics_reported": true,
   "application_locked_test_evaluated": true,
-  "locked_test_note": "Evaluated once by the application team (T12, approval in reports/test-v1-freeze.json). The report update only quotes reports/test-v1 and did not evaluate anything.",
+  "locked_test_note": "Experiment 1 test evaluated once by the application team (T12, approval in reports/test-v1-freeze.json). Experiment 2 did not use 2025 rounds 13-24. The report update only quotes saved reports and evaluated nothing.",
   "results_source": [
-    "reports/validation-v1.md/json at the source SHA",
-    "reports/test-v1.md/json at the source SHA",
-    "demo/metadata.json at the source SHA (pack facts)",
+    "reports/validation-v1.md/json and reports/test-v1.md/json (experiment 1, unchanged)",
+    "demo/metadata.json (pack facts)",
+    "reports/single-driver-v2/cohort-audit.md, S1.md, S2.md, S3.md and their JSON evidence (experiment 2)",
+    "GitHub Actions run 46900292378 on eaa4cd867e12ec9fb662b637cbbbd415fb240a13 (386 tests passed)",
     "docs/handoff/HANDOFF.md and accepted-work.md (dataset sample counts, T3 audit counts)"
   ],
   "compilation": {
-    "status": "not built locally",
-    "reason": "Human decision for this update: no local TeX installation or download; the team compiles in Overleaf by importing the repository (main.tex, pdfLaTeX, BibTeX).",
-    "pages": null,
-    "pdf_sha256": null,
-    "static_checks": "Balanced environments and braces, all \\ref and \\cite targets defined, bibliography keys present, no unescaped special characters in changed .tex files (scripted check plus full re-read)"
+    "status": "built locally, no errors, no LaTeX/BibTeX warnings, no overfull boxes",
+    "toolchain": "TeX Live 2026 basic (pdfLaTeX + BibTeX) on macOS; xurl installed with tlmgr --usermode and abbrvurl.bst (urlbst 0.9.1) copied from CTAN into TEXMFHOME. Standard TeX Live/Overleaf already include both.",
+    "command": "pdflatex, bibtex, pdflatex, pdflatex with -output-directory=build",
+    "pages": 18,
+    "pdf_sha256": "29c8bb7e3f65157466cd1d0de60b26d08cd2440393ef5ec4ae2ecd9033954d83",
+    "pdf_note": "pdfLaTeX embeds the build time, so rebuilt PDFs differ in hash",
+    "source_zip": "git archive of the report commit; rebuilt from a clean extraction before publication"
   },
   "visual_check": {
-    "status": "not performed",
-    "reason": "No PDF was built in this update; page layout, table widths and page breaks must be inspected after the first Overleaf compile"
+    "status": "performed",
+    "method": "All 18 pages rendered with pdftoppm at 70 dpi and inspected: title page, abstract, contents, all tables (2.1, 2.2, 3.1, 4.1-4.5, 5.1), figure 3.1, Polish glyphs, bibliography and cross-references. Fixed two isolated-float pages (paired-bootstrap table and status table) before publication. Task labels (S1-S3) replaced by descriptive names in the narrative; only bibliography titles keep them."
   },
   "publication": {
-    "status": "local branch update-through-t12b only; pushing and publication are done by the orchestrator after review",
-    "report_repository_main_before": "d1a908478ee49abb5cb8e8bf62787cb1516ce38c"
+    "status": "see report repository main after this commit",
+    "report_repository_main_before": "ee556297d97b80db27220276171d3eb08082c331",
+    "authorization": "Alek authorized the report update and publication after the brief's checks (application PROJECT_STATE.md)"
   },
-  "next_user_step": "Import the report repository (branch update-through-t12b, then main after merge) into Overleaf, select main.tex and pdfLaTeX, compile, and inspect every page (new tables: splits, results, status).",
+  "next_user_step": "Optional: import the source ZIP into Overleaf (main.tex, pdfLaTeX) and compare with the local build. Orchestrator: record the published report commit in the application state.",
   "structure": [
+    "Streszczenie (unnumbered)",
     "Cel i zakres projektu",
     "Dane i przygotowanie zbioru",
     "Metody i realizacja",
@@ -71,5 +81,6 @@
     "Dyskusja i wnioski"
   ],
   "font_or_margins_changed": false,
-  "narrative_policy": "Continuous academic project account in Polish that grows with completed work; no code SHA/date snapshot preface or editorial process prose in the PDF. Exact provenance stays in maintenance files. Neutral impersonal descriptions, omit personal account/authentication details, prefer short full sentences. Every result number comes from reports/validation-v1, reports/test-v1 or demo/metadata.json (pack facts) of the application at the source SHA; dataset sample counts come from the handoff files."
+  "narrative_policy": "Continuous academic project account in Polish that grows with completed work; no code SHA/date snapshot preface or editorial process prose in the PDF. Exact provenance stays in maintenance files. Neutral impersonal descriptions, omit personal account/authentication details, prefer short full sentences. Every result number comes from reports/validation-v1, reports/test-v1, demo/metadata.json (pack facts) or reports/single-driver-v2 of the application at the source SHA; experiments 1 and 2 are reported separately with their block and population; dataset sample counts come from the handoff files.",
+  "study_checkpoint_sha": "ba12e3224b6594db70d1f78af4bd88f9f5c3cbb0"
 }

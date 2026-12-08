@@ -1,11 +1,13 @@
 # Evidence map
 
-Report update: 2026-11-26. Accepted application source:
-`1c76890244470588e5778fe38ad63579aca4f9d4` (T12b squash merge, PR #23).
-Previous documented source: `5ba376f904b58caf2072ce807cc822db7a90ccc6` (T2).
-All versioned application files were read at this SHA with read-only `git show`;
-the live application checkout was not changed. Evidence was read, not rerun.
-No PDF was built locally (human decision: the team compiles in Overleaf).
+Report update: 2026-12-08. Accepted application source:
+`eaa4cd867e12ec9fb662b637cbbbd415fb240a13` (live main, PR #31; no open PRs).
+Study checkpoint: `ba12e3224b6594db70d1f78af4bd88f9f5c3cbb0` (S3, PR #29).
+`reports/single-driver-v2/`, `docs/single-driver-v2.md` and `configs/v2/` are
+byte-identical at both SHAs. Previous documented source:
+`1c76890244470588e5778fe38ad63579aca4f9d4` (T12b). Files were read read-only
+from the clean checkout at that SHA. Evidence was read, not rerun. No study,
+training or evaluation was run. The PDF was built and inspected locally.
 
 `evidence/provenance.json` holds sizes and SHA-256 of the consulted source files
 at the SHA above, plus the retained hashes of the earlier private T0/T2 evidence.
@@ -19,8 +21,14 @@ links (repository, findings, data-v1 release, validation and test reports).
 
 | Role | Full SHA | Interpretation |
 | --- | --- | --- |
-| Accepted source main | `1c76890244470588e5778fe38ad63579aca4f9d4` | Scope of this report (T12b, PR #23). |
-| Previous source main | `5ba376f904b58caf2072ce807cc822db7a90ccc6` | T2, scope of the first report. |
+| Accepted source main | `eaa4cd867e12ec9fb662b637cbbbd415fb240a13` | Scope of this report (PR #31). CI run 46900292378: 386 passed. |
+| Study checkpoint | `ba12e3224b6594db70d1f78af4bd88f9f5c3cbb0` | S3 merge, PR #29. CI run 46867836272. |
+| S2 merge | `c3d3f9478b709ec19d98d92caa0ad255bdf2f21a` | PR #28. Producer code `0059939`, inputs frozen `4248c09`, models frozen `1aeb39b`. |
+| S1 merge | `df49a9e7d4e2833b51231745068d15a1d6c9962d` | PR #27. Cohort audit and roster. |
+| S3 producer | `ed237f1d` / `e837e2eb` / `82ca09e0` | Local pre-rebase SHAs: code, frozen inputs, frozen fits (S3 report). |
+| T13a merge | `f82a10e9eaf9cf7e1b5bf3d215d863b65d862f76` | PR #25. Field heatmap and model comparison views. |
+| Previous source main | `1c76890244470588e5778fe38ad63579aca4f9d4` | T12b, scope of the previous report. |
+| First source main | `5ba376f904b58caf2072ce807cc822db7a90ccc6` | T2, scope of the first report. |
 | T11 runs produced at | `f91914766761844937bd1e83e77740daa5af8a17` | Code revision of all 36 runs; validation study. |
 | T12 test evaluation at | `75b39bc7d1c3ceaf01cd53ae904dabbaf81041f9` | Single locked test evaluation. |
 | T12 merge | `19cfcb01341da7d938cab5484e28415694778f39` | PR #21, 359 tests in CI per handoff; T12b merge 1c76890: 363 tests, CI run 45828093141. |
@@ -36,7 +44,8 @@ Earlier: T2c PR #4 (`3de4c38`), T3 `515e72e`, T5 `4927786`.
 
 ## Claims in the PDF
 
-Chapter and section numbers refer to the five-chapter report.
+Chapter and section numbers refer to the five-chapter report. Experiment 1
+claims (all drivers, v1) are unchanged. Experiment 2 rows follow the v1 rows.
 
 | PDF location / claim | Source artifact and selector | Qualification |
 | --- | --- | --- |
@@ -48,19 +57,34 @@ Chapter and section numbers refer to the five-chapter report.
 | 2.2, 1706 positives, 1167 omitted | `accepted-work.md` T3 (`training-label-summary.json` of the author) | Training split only, transcribed author aggregates. |
 | 2.2, 3339 / 3363 Jolpica matches | T0 `summary-after.json` sums of `e_pit_matches` | Audit proxy for the old indicator, includes penalties. |
 | 2.3, Table 2.1 splits and sample counts | `HANDOFF.md` "Shared data"; `reports/validation-v1.md`, `reports/test-v1.md` (val and test lap and positive counts); D4; `manifests/splits.json` | Train counts only from HANDOFF/accepted-work. Race counts 53/10/11 of 68/12/12. |
-| 2.4, causality rules | `docs/decisions.md` leakage rules, D5; `docs/contracts.md` feature rules 1-11, lap-count section | `lap_time_rel` 0 until first accurate lap (approved 2026-11-25). |
-| 2.4, lap-count announcement examples | T0 summary races `2023_14_R`, `2025_11_R` | Final announcements precede all recorded lap ends; no leak shown. |
+| 2.5, causality rules | `docs/decisions.md` leakage rules, D5; `docs/contracts.md` feature rules 1-11, lap-count section | `lap_time_rel` 0 until first accurate lap (approved 2026-11-25). |
+| 2.5, lap-count announcement examples | T0 summary races `2023_14_R`, `2025_11_R` | Final announcements precede all recorded lap ends; no leak shown. |
 | 3.1, pipeline, manifest, verifier | `ingest.py`, `cli.py`, `docs/runbook.md` T2, T4, T12b | Content checks beyond hashes. |
 | 3.2, 15 features, window 15, 16 channels | `contracts.py`, `docs/contracts.md`, D5 | Standardized: nine features, per contract rule 7. |
 | 3.3, model descriptions | `src/pitstop/models/*.py`, `configs/final/*.yaml`, D6, D7, runbook T8-T10 | MLP 64-32, GRU 2 layers, TCN receptive field 29; patience 8. |
 | 3.3, tuning grid, seeds, per-run times | `validation-v1.md` Tuning; HANDOFF environment notes | Grid lr x hidden at seed 42; times at 12 threads. |
-| 3.4, metric and threshold procedure | D8; `metrics.py`, `evaluate.py`; runbook T5 | Synthetic verification only for perfect scores. Leak alarm at 0.6. |
-| 3.5, dashboard and demo pack | `app/streamlit_app.py`, runbook T7/T12b, `demo/metadata.json` | Pack: 3 races, seed-42 runs, event names, SHA-256 of payloads. Heatmap, comparison view and deployment not implemented. |
-| 4.1, tests and 363 CI | GitHub Actions run 45828093141 for 1c76890 (363 passed) | Checked by the orchestrator. Review finding: rival PitInTime leak fixed in T4. |
+| 3.5, metric and threshold procedure | D8; `metrics.py`, `evaluate.py`; runbook T5 | Synthetic verification only for perfect scores. Leak alarm at 0.6. |
+| 3.6, dashboard and demo pack | `app/streamlit_app.py`, runbook T7/T12b, `demo/metadata.json` | Pack: 3 races, seed-42 runs, event names, SHA-256 of payloads. Heatmap and comparison views added in T13a; deployment unverified. |
+| 4.1, review finding | T4 review | Rival PitInTime leak fixed in T4. Earlier CI: run 45828093141 for 1c76890 (363 passed). |
 | 4.2, validation results | `reports/validation-v1.md` Tuning, Models, Green vs SC/VSC, paired bootstrap | Means over seeds 42-44; val bias caveat quoted from the report. |
 | 4.3, Table 4.2 test results | `reports/test-v1.md` Models val vs test, test groups, paired bootstrap | Single evaluation; no ranking claimed; 11 races. |
 | 4.3, val to test comparison | Both reports | Interpretation: selection bias plus different races. Not tested separately. |
-| 5, conclusions and completion table | Above; HANDOFF "Continue after T12b" | Remaining: T13a, T13, T14. |
+| Abstract, 1.1 | Both experiments, numbers from the rows below | Two populations kept separate. |
+| 2.1, special-rule flag | `S1.md` correctness audit; `S2.md` design | v1 flagged `2023_18_R` (US) instead of `2023_17_R` (Qatar). Both in train. v1 val/test special groups are one 2025 race each (`validation-v1.md`, `test-v1.md`), Monaco and Qatar 2025. Flag is not a feature. |
+| 2.4, F1DB roster, 1826 keys | `cohort-audit.md` Inputs | F1DB v2025.24.0, CC BY 4.0. |
+| 2.4, Pérez 52/91, Verstappen 52/88/2919, 24 entries 2025 | `cohort-audit.md`, `docs/single-driver-v2.md` | Selection by human decision (2026-12-01). |
+| 2.4, Table 2.2 blocks | `S2.md` design, `S2-inputs.json` race_blocks, `S3.md` coverage | Fit 33 of 44 races. Excluded 2025 races per `S2.md` race table. |
+| 3.2, `stops_done` meaning | `S1.md` stint observations; `S3.md` | Counts FastF1 Stint transitions. v1 results unchanged. |
+| 3.4, S2/S3 models and inputs | `docs/single-driver-v2.md`, `S2-protocol.md`, `S3-protocol.md`, `configs/v2/` | All-driver reference 35150 rows. MLP [32,16], dropout 0.2, seed 42, patience 8. |
+| 3.5, episode metric | `docs/single-driver-v2.md` Alert and timing measures | Timely = offset −1 or 0. |
+| 3.6, three dashboard views | `app/streamlit_app.py`, runbook T13a | Deployment unverified (HANDOFF, PROJECT_STATE). |
+| 4.1, 386 tests, cutoff checks, hash guard | CI run 46900292378; `S1.md`, `S2.md`, `S3.md` checks | v1 predict guard gap: no mismatch in frozen v1 runs. |
+| 4.4, Table 4.3, S2 | `S2.md` threshold table and one-to-one timing table; `S2-historical.json` | 2025 r1–12 = v1 validation races. False alarms = unmatched episodes in 8 races. |
+| 4.4, Table 4.4, paired | `S2.md` and `S3.md` paired bootstrap tables | 1000 paired race draws, seed 42. Lap precision +0.077 and +0.375 k=1 false lap alarms from `S2.md`. |
+| 4.5, Table 4.5, S3 | `S3.md` development comparison and timing tables; `S3-selection.json` | 2024 chose thresholds and epochs: development evidence. Mean absolute error from the timing table. |
+| 4.5, 82/20 laps, 1.5%/1.3%, Zhou example | `S3.md` visit audit and coverage tables | |
+| 4.5, D8 | `S2.md`, `S3.md` checks | Highest S3 value 0.500 AP on one SC/VSC change. |
+| 5, conclusions, completion table, five decisions | Above; `S3.md` "Before a genuinely unseen evaluation" | Remaining: unseen v2 evaluation, deployment verification, T14. |
 
 ## Technical details retained outside the PDF
 
@@ -97,12 +121,12 @@ The retained data archive and runs are not part of this repository.
 
 | Supplied requirement | Current primary section | Limitation |
 | --- | --- | --- |
-| Description of the project | Ch. 1, 3.1 | Complete up to the demo pack. |
-| Implementation / realization | Ch. 2-3, Figure 3.1 | Dashboard has the race view only. |
-| Technologies and their roles | 3.6, Table 3.1 | |
-| Tests and conclusions | Ch. 4, 5.1 | Test has 11 races; no ranking. |
+| Description of the project | Abstract, Ch. 1, 3.1 | Two experiments. |
+| Implementation / realization | Ch. 2-3, Figure 3.1 | Dashboard shows experiment 1 only. |
+| Technologies and their roles | 3.7, Table 3.1 | |
+| Tests and conclusions | Ch. 4, 5.1 | v1 test has 11 races; v2 has no unseen evaluation. |
 | Possible applications | 5.3 | Historical analysis only. |
-| Degree of goal completion | Table 5.1 and text | Main goal achieved; presentation part partial. |
+| Degree of goal completion | Table 5.1 and text | Main goal achieved; v2 and presentation partial. |
 
-Local PDF compilation and the visual check were not performed in this update;
-Overleaf compilation is the first full build of the new sources.
+The PDF was built locally (18 pages) and every page was inspected; see
+`report-state.json` for the toolchain and result.

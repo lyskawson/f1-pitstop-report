@@ -1,7 +1,7 @@
 # Technical companion to the report
 
-Application scope: `1c76890244470588e5778fe38ad63579aca4f9d4` (T12b), previously
-`5ba376f904b58caf2072ce807cc822db7a90ccc6`. This companion collects details kept
+Application scope: `eaa4cd867e12ec9fb662b637cbbbd415fb240a13` (study checkpoint
+`ba12e32`), previously `1c76890244470588e5778fe38ad63579aca4f9d4` (T12b). This companion collects details kept
 out of the academic PDF. It is not an application contract: the authoritative
 `docs/contracts.md`, `docs/decisions.md` and `docs/runbook.md` live in the
 application repository at that revision. Producing revisions are in `evidence-map.md`.
@@ -37,6 +37,22 @@ uv run --offline --no-sync python -m pitstop.experiments tune|final|summary
 uv run --offline --no-sync pitstop export-demo --output-dir demo
 PITSTOP_DEMO_DIR=demo uv run --group app streamlit run app/streamlit_app.py
 ```
+
+Experiment 2 (single-driver v2, documented in `reports/single-driver-v2/`).
+Phases refuse to overwrite completed outputs. Do not rerun them for the report:
+
+```sh
+export OMP_NUM_THREADS=1
+uv --no-cache run --offline --no-sync python notebooks/s1_cohort_audit.py
+uv --no-cache run --offline --no-sync python -m pitstop.s2 prepare|fit|historical
+uv --no-cache run --offline --no-sync python -m pitstop.s3 prepare|smoke|fit
+```
+
+Outputs: `data/processed/v2/`, `runs/v2/`; tracked JSON copies in
+`reports/single-driver-v2/`. Race roster: `manifests/driver-team-v1.csv`
+(F1DB v2025.24.0 starting grid, CC BY 4.0). The macOS full test suite needs
+`OMP_NUM_THREADS=1` (default run exits 139 at a LightGBM case; Linux CI passes
+uncapped).
 
 Data: the `data-v1` release (92 Race sessions, 101290 raw rows). Runs: the `runs-v1`
 release (36 run directories). Never repeat the locked test evaluation (T12) and never
@@ -82,14 +98,22 @@ train-only preprocessing. Selection and early stopping on val AP, threshold
 maximizing val F1 (larger threshold on ties), frozen for test. Event windows k=1
 (main), k=2 (auxiliary). Race-level bootstrap, B=1000, paired for comparisons;
 a CI containing 0 is a tie. AP or F1 above 0.6 raises the leak alarm. The test
-split was evaluated once (approval in `reports/test-v1-freeze.json`). The 363-test
-figure is the CI result of the T12b merge commit 1c76890 (GitHub Actions run
-45828093141, success).
+split was evaluated once (approval in `reports/test-v1-freeze.json`). The 386-test
+figure is the CI result of application main eaa4cd8 (GitHub Actions run
+46900292378, success); the earlier 363 came from run 45828093141 on 1c76890.
+
+Experiment 2 controls: blocks 2022–2023 fit, 2024 selection (MLP epochs and
+thresholds, lap-F1 maximum with ties to the larger threshold), 2025 rounds 1–12
+historical (v1 validation races), rounds 13–24 untouched. Input, model,
+threshold and prediction SHA-256 frozen before historical scoring. Episodes:
+one alert per contiguous above-threshold run, forecast lap = emission + 1,
+oldest unused alert in [p−2, p+1], timely = −1 or 0. Paired race bootstrap
+1000 draws, seed 42. S3 results are development evidence on 2024.
 
 ## Evidence and document reproduction
 
 `evidence-map.md` lists claims with selectors; `evidence/provenance.json` and
 `evidence/summary.json` list hashes and aggregates. Use the README for the build.
-No local PDF was built for the update through T12b; the first full build is
-Overleaf's. After compiling, inspect every page and record the page count in
-`report-state.json`.
+The update of 2026-12-08 was built locally with pdfLaTeX/BibTeX (18 pages)
+and every page was inspected. After later edits, rebuild, inspect every page
+and record the page count in `report-state.json`.

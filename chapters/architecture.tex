@@ -47,11 +47,14 @@ skrót danych, ziarno losowe, model, historię, predykcje i metryki.
 
 Wektor wejściowy ma 15 cech w stałej kolejności. Opisują opony (wiek
 i mieszanka kodowana trzema zmiennymi 0/1), przebieg wyścigu
-(liczba wykonanych postojów, okrążenia do końca, spełnienie wymogu
-użycia dwóch mieszanek), tempo (czas okrążenia względem mediany stawki,
+(liczba przejść między odcinkami \code{Stint}, okrążenia do końca,
+spełnienie wymogu użycia dwóch mieszanek), tempo (czas okrążenia względem mediany stawki,
 degradacja w stincie), pozycję, luki do samochodów przed i za, status SC
 i VSC oraz liczbę rywali, którzy zjechali w ostatnich okrążeniach. Cechy
 liczbowe są standaryzowane statystykami z części uczącej, a zmienne 0/1 nie.
+Licznik przejść \code{Stint} nie jest licznikiem potwierdzonych wymian opon,
+bo rośnie także po przejeździe karnym przez aleję. Eksperyment~2 sprawdza
+osobno licznik potwierdzonych wymian (podrozdział~\ref{sec:v2methods}).
 
 Modele tablicowe dostają wektor z okrążenia $t$ jako macierz
 $X_{\mathrm{tab}}\in\mathbb{R}^{N\times15}$. Modele sekwencyjne dostają okno
@@ -97,6 +100,56 @@ uczenia i dwie szerokości warstw ukrytych) przy jednym ziarnie 42, a wybraną
 konfigurację uczono potem z ziarnami 42, 43 i 44. Konfiguracje końcowe
 zamrożono przed oceną na zbiorze testowym.
 
+\section{Modele i wejścia eksperymentu 2}
+\label{sec:v2methods}
+
+Eksperyment~2 rozdziela dwa pytania: czy pomaga uczenie na danych jednego
+kierowcy i czy pomaga dodatkowy kontekst wyścigu. Wszystkie modele
+dostają 15 cech eksperymentu~1 z okrążenia $t$ i są uczone z ziarnem 42.
+Porównanie historyczne obejmuje sześć modeli.
+
+\begin{itemize}
+\item \textbf{Stała prognoza} równa odsetkowi wymian Verstappena w bloku
+uczącym.
+\item \textbf{Regresja logistyczna całej stawki} uczona na 35\,150
+próbkach wszystkich kierowców z lat 2022--2023 i oceniana na okrążeniach
+Verstappena. Jest punktem odniesienia dla specjalizacji.
+\item \textbf{Regresja logistyczna i MLP Verstappena} uczone tylko na jego
+1\,873 okrążeniach. MLP ma warstwy 32 i 16 neuronów, dropout 0,2
+i zatrzymanie po ośmiu epokach bez poprawy AP w 2024 roku.
+\item \textbf{Te same dwa modele z kontekstem partnera z zespołu.} Dwie
+dodatkowe cechy 0/1 mówią, czy partner wjechał do alei w ostatnich dwóch
+okrążeniach przed $T$ (z zakończonym okrążeniem wjazdowym) i czy jego
+okrążenia są w ogóle dostępne. Partnera wskazuje skład zespołu dla
+danego wyścigu.
+\end{itemize}
+
+Badanie kontekstu dodaje do modeli Verstappena jeden z dwóch bloków
+po dwie cechy i porównuje je z modelem bazowym tej samej rodziny, czyli
+regresją logistyczną lub MLP Verstappena z porównania historycznego.
+
+\begin{itemize}
+\item \textbf{Historia wymian}: liczba potwierdzonych wymian opon i liczba
+okrążeń od ostatniej z nich. Wizyta w alei na okrążeniu $L$ staje się
+potwierdzoną wymianą, gdy okrążenie wyjazdowe $L+1$ spełnia regułę etykiety
+z rozdziału~\ref{ch:data}. Informacja istnieje dopiero od końca okrążenia
+$L+1$. Przejazdy karne i wizyty bez dowodu zmiany opon nie wchodzą do
+historii.
+\item \textbf{Ruch na torze}: zmiana pozycji względem poprzedniego
+okrążenia oraz liczba rywali spoza zespołu, którzy w ostatnich dwóch
+okrążeniach przed $T$ zjechali do alei, będąc najwyżej dwie pozycje od
+Verstappena. Pozycja w klasyfikacji obejmuje samochody zdublowane, więc
+mierzy kolejność, a nie fizyczną odległość na torze.
+\end{itemize}
+
+Nowe cechy liczbowe standaryzuje się statystykami z bloku uczącego,
+a istniejące kolumny pozostają bez zmian. Progi i epoki każdego modelu
+wybiera się na bloku 2024 tą samą regułą co w eksperymencie~1. Przed
+oceną na danych z 2025 roku zapisano skróty SHA-256 danych wejściowych, modeli,
+progów i predykcji. Program oceny odrzuca dane, które nie zgadzają się
+z zapisanymi skrótami, oraz wyścigi spoza wyznaczonego bloku. Porównania
+parami wykorzystują ten sam bootstrap wyścigów co eksperyment~1.
+
 \section{Ocena}
 
 Główną miarą jest AP, która ocenia jakość rankingu prognoz niezależnie
@@ -111,24 +164,47 @@ wyścigów (1000 powtórzeń). Porównanie dwóch modeli używa tych samych
 wylosowanych wyścigów. Jeżeli przedział ufności różnicy zawiera zero,
 uznajemy wynik za remis. Wyniki podajemy też osobno dla zielonej flagi
 i okrążeń z SC lub VSC. Jeśli AP lub F1 przekroczy 0,6, procedura
-zatrzymuje się i wymaga audytu wycieku. Żaden model nie zbliżył się
-do tej wartości.
+zatrzymuje się i wymaga audytu wycieku. Żaden model eksperymentu~1
+nie zbliżył się do tej wartości.
+
+Eksperyment~2 dodaje ocenę epizodów alarmowych, która lepiej opisuje
+użyteczność alarmu dla jednego kierowcy. Ciąg kolejnych okrążeń z prognozą
+co najmniej równą progowi daje jeden alarm, wydany na pierwszym okrążeniu
+ciągu $a$ i zapowiadający zjazd na okrążeniu $a+1$. Każdy rzeczywisty zjazd
+na okrążeniu $p$ łączy się z najstarszym niewykorzystanym alarmem, którego
+zapowiedź wypada od $p-2$ do $p+1$. Każdy alarm i zjazd można połączyć
+tylko raz. Alarm \emph{na czas} zapowiada zjazd na okrążenie $p$ lub jedno
+wcześniej, czyli wyprzedza zjazd. Pozostałe połączenia
+to wykrycia za wczesne lub spóźnione. Alarm bez pary jest fałszywym alarmem.
+Podajemy też różnicę $(a+1)-p$ w okrążeniach dla połączonych par.
 
 Metryki zweryfikowano na przypadkach syntetycznych z ręcznie policzonymi
-wynikami. Idealne wyniki w tych testach potwierdzają poprawność
-obliczeń, a nie jakość modeli.
+wynikami, także dla nakładających się alarmów, kolejnych zjazdów i przerw
+w danych. Idealne wyniki w tych testach potwierdzają poprawność obliczeń,
+a nie jakość modeli.
 
 \section{Panel demonstracyjny}
 
 Panel w Streamlit czyta wyłącznie gotowe predykcje, bez PyTorch, LightGBM
-i FastF1. Widok wyścigu pozwala wybrać wyścig, kierowcę i model.
-Pokazuje prawdopodobieństwo zjazdu na każde okrążenie, rzeczywiste wymiany
-opon, pasma SC i VSC oraz zamrożony próg alarmu. Paczka demonstracyjna
-zawiera trzy wyścigi z części testowej (Grand Prix Węgier, Holandii
-i Włoch 2025) oraz po jednym przebiegu (ziarno 42) każdego z sześciu modeli,
-razem z metrykami, progami i skrótami SHA-256 plików. Eksport nie uczy ani
-nie ocenia niczego ponownie. Pozostałe widoki (mapa ciepła stawki i
-porównanie modeli) oraz publikacja w sieci są jeszcze do wykonania.
+i FastF1. Paczka demonstracyjna zawiera trzy wyścigi z części testowej
+eksperymentu~1 (Grand Prix Węgier, Holandii i Włoch 2025) oraz po jednym
+przebiegu (ziarno 42) każdego z sześciu modeli, razem z metrykami, progami
+i skrótami SHA-256 plików. Eksport nie uczy ani nie ocenia niczego ponownie.
+Wybór wyścigu i modelu jest wspólny dla trzech widoków.
+
+\begin{itemize}
+\item \textbf{Widok wyścigu} pokazuje dla wybranego kierowcy
+prawdopodobieństwo zjazdu na każde okrążenie, rzeczywiste wymiany opon,
+pasma SC i VSC oraz zamrożony próg alarmu.
+\item \textbf{Mapa ciepła stawki} zestawia wszystkich kierowców
+i okrążenia. Kolor oznacza prognozę, obwódka rzeczywistą wymianę opon,
+a kropka przekroczenie progu.
+\item \textbf{Porównanie modeli} pokazuje tabelę i wykres AP z zapisanych
+metryk testowych, bez przeliczania.
+\end{itemize}
+
+Panel nie zawiera jeszcze wyników eksperymentu~2. Jego publikacja w sieci
+nie została zweryfikowana.
 
 \section{Technologie}
 
@@ -145,6 +221,7 @@ z ich rolą.
 Technologia & Zastosowanie \\
 \midrule
 FastF1 & Odczyt i audyt danych wyścigowych. \\
+F1DB & Skład stawki (kierowca i zespół) w eksperymencie~2. \\
 pandas, NumPy, PyArrow & Przetwarzanie tabel i tablic oraz zapis Parquet. \\
 YAML, \code{uv} & Jawne konfiguracje i odtwarzanie środowiska. \\
 PyTorch & Sieci MLP, GRU i TCN oraz wspólna pętla uczenia. \\

@@ -95,11 +95,27 @@
   },
   "dataset_v1": {
     "source": "docs/handoff/HANDOFF.md and docs/handoff/reports/accepted-work.md at 1c76890244470588e5778fe38ad63579aca4f9d4",
-    "split_races_before_exclusions": {"train": 68, "val": 12, "test": 12},
+    "split_races_before_exclusions": {
+      "train": 68,
+      "val": 12,
+      "test": 12
+    },
     "samples": {
-      "train": {"races": 53, "samples": 55797, "positives": 1706},
-      "val": {"races": 10, "samples": 10415, "positives": 296},
-      "test": {"races": 11, "samples": 12354, "positives": 301}
+      "train": {
+        "races": 53,
+        "samples": 55797,
+        "positives": 1706
+      },
+      "val": {
+        "races": 10,
+        "samples": 10415,
+        "positives": 296
+      },
+      "test": {
+        "races": 11,
+        "samples": 12354,
+        "positives": 301
+      }
     },
     "t3_training_label_audit": {
       "positives": 1706,
@@ -112,7 +128,10 @@
         "missing_or_unrecognised_tyre_record": 2,
         "missing_or_invalid_exit_marker": 1
       },
-      "positive_evidence": {"compound_change": 1337, "same_compound_age_discontinuity": 369}
+      "positive_evidence": {
+        "compound_change": 1337,
+        "same_compound_age_discontinuity": 369
+      }
     },
     "t4d_lap_time_rel_zero_cells_first_build": 2389,
     "test_suite_ci_at_1c76890": 363,
@@ -124,15 +143,49 @@
     "split": "val, 10 races, prevalence 0.028",
     "caveat": "Configs selected on val AP at seed 42; val metrics of selected configs are optimistically biased (TCN tuning AP 0.1495 vs 3-seed mean 0.141).",
     "mean_over_seeds_42_44": {
-      "constant": {"ap": 0.028, "f1": 0.055, "event_k1_f1": 0.107, "false_alarms_per_race": 982.4},
-      "logreg": {"ap": 0.087, "f1": 0.173, "event_k1_f1": 0.270, "false_alarms_per_race": 84.7},
-      "lightgbm": {"ap": 0.141, "f1": 0.220, "event_k1_f1": 0.297, "false_alarms_per_race": 29.1},
-      "mlp": {"ap": 0.150, "f1": 0.237, "event_k1_f1": 0.337, "false_alarms_per_race": 33.333},
-      "gru": {"ap": 0.147, "f1": 0.232, "event_k1_f1": 0.332, "false_alarms_per_race": 41.6},
-      "tcn": {"ap": 0.141, "f1": 0.233, "event_k1_f1": 0.336, "false_alarms_per_race": 43.433}
+      "constant": {
+        "ap": 0.028,
+        "f1": 0.055,
+        "event_k1_f1": 0.107,
+        "false_alarms_per_race": 982.4
+      },
+      "logreg": {
+        "ap": 0.087,
+        "f1": 0.173,
+        "event_k1_f1": 0.27,
+        "false_alarms_per_race": 84.7
+      },
+      "lightgbm": {
+        "ap": 0.141,
+        "f1": 0.22,
+        "event_k1_f1": 0.297,
+        "false_alarms_per_race": 29.1
+      },
+      "mlp": {
+        "ap": 0.15,
+        "f1": 0.237,
+        "event_k1_f1": 0.337,
+        "false_alarms_per_race": 33.333
+      },
+      "gru": {
+        "ap": 0.147,
+        "f1": 0.232,
+        "event_k1_f1": 0.332,
+        "false_alarms_per_race": 41.6
+      },
+      "tcn": {
+        "ap": 0.141,
+        "f1": 0.233,
+        "event_k1_f1": 0.336,
+        "false_alarms_per_race": 43.433
+      }
     },
     "paired_bootstrap_vs_lightgbm": "networks tied in 8 of 9 comparisons (mlp seed 42 differs: +0.0120, CI [+0.0007, +0.0200]); logreg and constant worse at all seeds",
-    "sc_vsc": {"laps": 610, "positives": 12, "races": 8}
+    "sc_vsc": {
+      "laps": 610,
+      "positives": 12,
+      "races": 8
+    }
   },
   "test_v1": {
     "source": "reports/test-v1.json / .md at 1c76890244470588e5778fe38ad63579aca4f9d4",
@@ -140,25 +193,79 @@
     "approval": "recorded in reports/test-v1-freeze.json; communicated by michalklamecki on 2026-11-26; evaluated once",
     "split": "test, 11 races, 12354 laps, 301 positives, prevalence 0.024",
     "mean_over_seeds_42_44": {
-      "constant": {"ap": 0.024, "f1": 0.048, "event_k1_f1": 0.092, "false_alarms_per_race": 1069.182},
-      "logreg": {"ap": 0.095, "f1": 0.153, "event_k1_f1": 0.261, "false_alarms_per_race": 105.273},
-      "lightgbm": {"ap": 0.109, "f1": 0.171, "event_k1_f1": 0.263, "false_alarms_per_race": 34.939},
-      "mlp": {"ap": 0.115, "f1": 0.189, "event_k1_f1": 0.286, "false_alarms_per_race": 42.879},
-      "gru": {"ap": 0.113, "f1": 0.189, "event_k1_f1": 0.294, "false_alarms_per_race": 49.242},
-      "tcn": {"ap": 0.105, "f1": 0.187, "event_k1_f1": 0.285, "false_alarms_per_race": 55.273}
+      "constant": {
+        "ap": 0.024,
+        "f1": 0.048,
+        "event_k1_f1": 0.092,
+        "false_alarms_per_race": 1069.182
+      },
+      "logreg": {
+        "ap": 0.095,
+        "f1": 0.153,
+        "event_k1_f1": 0.261,
+        "false_alarms_per_race": 105.273
+      },
+      "lightgbm": {
+        "ap": 0.109,
+        "f1": 0.171,
+        "event_k1_f1": 0.263,
+        "false_alarms_per_race": 34.939
+      },
+      "mlp": {
+        "ap": 0.115,
+        "f1": 0.189,
+        "event_k1_f1": 0.286,
+        "false_alarms_per_race": 42.879
+      },
+      "gru": {
+        "ap": 0.113,
+        "f1": 0.189,
+        "event_k1_f1": 0.294,
+        "false_alarms_per_race": 49.242
+      },
+      "tcn": {
+        "ap": 0.105,
+        "f1": 0.187,
+        "event_k1_f1": 0.285,
+        "false_alarms_per_race": 55.273
+      }
     },
     "paired_bootstrap_vs_lightgbm": "networks tied in 8 of 9 comparisons (mlp seed 44 differs: +0.0092, CI [+0.0010, +0.0177]); logreg tied at all three seeds; constant differs",
     "groups": {
-      "green": {"laps": 11681, "positives": 293, "races": 11},
-      "sc_vsc": {"laps": 673, "positives": 8, "races": 7},
-      "special_tyre_rule": {"laps": 1042, "positives": 40, "races": 1}
+      "green": {
+        "laps": 11681,
+        "positives": 293,
+        "races": 11
+      },
+      "sc_vsc": {
+        "laps": 673,
+        "positives": 8,
+        "races": 7
+      },
+      "special_tyre_rule": {
+        "laps": 1042,
+        "positives": 40,
+        "races": 1
+      }
     },
-    "green_ap_networks": {"mlp": 0.119, "gru": 0.116, "tcn": 0.107}
+    "green_ap_networks": {
+      "mlp": 0.119,
+      "gru": 0.116,
+      "tcn": 0.107
+    }
   },
   "demo_pack": {
     "source": "demo/metadata.json at 1c76890244470588e5778fe38ad63579aca4f9d4",
-    "races": ["2025_14_R", "2025_15_R", "2025_16_R"],
-    "event_names": ["Hungarian Grand Prix", "Dutch Grand Prix", "Italian Grand Prix"],
+    "races": [
+      "2025_14_R",
+      "2025_15_R",
+      "2025_16_R"
+    ],
+    "event_names": [
+      "Hungarian Grand Prix",
+      "Dutch Grand Prix",
+      "Italian Grand Prix"
+    ],
     "rule": "seed42_one_run_per_model v1",
     "export_git_commit": "0b0b55e5fa32b604fc8548dd127337e89e85b8e6",
     "payload_total_bytes": 328818,
@@ -168,5 +275,287 @@
     "url": "https://github.com/lyskawson/f1-pitstop/releases/tag/runs-v1",
     "archive_sha256": "122b60c80561a9f32d361b2431c44b854ba16691b44d41e2acbb954bc94986f6",
     "contents": "36 run directories (18 tuning, 18 final with the single test evaluation)"
+  },
+  "tests_current": {
+    "source": "GitHub Actions CI run 46900292378 on application main eaa4cd867e12ec9fb662b637cbbbd415fb240a13",
+    "passed": 386,
+    "ruff": "passed",
+    "rerun_for_report": false
+  },
+  "single_driver_v2": {
+    "sources": "reports/single-driver-v2/{cohort-audit.md,S1.md,S2.md,S3.md} and their JSON evidence at eaa4cd867e12ec9fb662b637cbbbd415fb240a13 (byte-identical at study checkpoint ba12e32)",
+    "roster": {
+      "source": "F1DB v2025.24.0 starting grid",
+      "raw_race_car_keys_matched": 1826,
+      "license": "CC BY 4.0"
+    },
+    "s1_ranking_top": {
+      "driver": "sergio-perez",
+      "team": "red-bull",
+      "usable_races": 52,
+      "labelled_changes": 91,
+      "usable_laps": 2837,
+      "same_team_2025_entries": 0
+    },
+    "focal": {
+      "driver": "Max Verstappen",
+      "team": "Red Bull",
+      "usable_races_2022_2024": 52,
+      "labelled_changes_2022_2024": 88,
+      "usable_laps_2022_2024": 2919,
+      "red_bull_grid_entries_2025": 24
+    },
+    "blocks": {
+      "fit_2022_2023": {
+        "races": "33 of 44",
+        "laps": 1873,
+        "changes": 60,
+        "all_driver_reference_rows": 35150
+      },
+      "selection_2024": {
+        "races": "19 of 24",
+        "laps": 1046,
+        "changes": 28,
+        "prevalence": 0.0268
+      },
+      "historical_2025_r1_12": {
+        "races": "8 of 12",
+        "laps": 482,
+        "changes": 15,
+        "prevalence": 0.0311,
+        "note": "same races as v1 validation"
+      },
+      "locked_2025_r13_24": "v1 test, not used"
+    },
+    "s2_historical": {
+      "focal_constant": {
+        "threshold": 0.032,
+        "ap": 0.031,
+        "lap_f1": 0.06,
+        "timely": 0,
+        "detected": 0,
+        "missed": 15,
+        "false_alarm_episodes": 9
+      },
+      "all_driver_logistic": {
+        "threshold": 0.175,
+        "ap": 0.173,
+        "lap_f1": 0.074,
+        "timely": 0,
+        "detected": 2,
+        "missed": 13,
+        "false_alarm_episodes": 1
+      },
+      "focal_logistic": {
+        "threshold": 0.177,
+        "ap": 0.161,
+        "lap_f1": 0.071,
+        "timely": 0,
+        "detected": 0,
+        "missed": 15,
+        "false_alarm_episodes": 1
+      },
+      "focal_mlp": {
+        "threshold": 0.134,
+        "ap": 0.207,
+        "lap_f1": 0.083,
+        "timely": 0,
+        "detected": 0,
+        "missed": 15,
+        "false_alarm_episodes": 3
+      },
+      "focal_logistic_teammate": {
+        "threshold": 0.189,
+        "ap": 0.167,
+        "lap_f1": 0.143,
+        "timely": 1,
+        "detected": 1,
+        "missed": 14,
+        "false_alarm_episodes": 1
+      },
+      "focal_mlp_teammate": {
+        "threshold": 0.178,
+        "ap": 0.189,
+        "lap_f1": 0.138,
+        "timely": 1,
+        "detected": 2,
+        "missed": 13,
+        "false_alarm_episodes": 4
+      },
+      "paired": {
+        "focal_lr_minus_all_lr": {
+          "ap": [
+            -0.013,
+            -0.105,
+            0.083
+          ],
+          "lap_f1": [
+            -0.003,
+            -0.019,
+            0.003
+          ]
+        },
+        "teammate_lr_minus_focal_lr": {
+          "ap": [
+            0.006,
+            -0.024,
+            0.06
+          ],
+          "lap_f1": [
+            0.071,
+            0.0,
+            0.211
+          ],
+          "lap_precision": [
+            0.077,
+            0.014,
+            0.158
+          ]
+        },
+        "teammate_mlp_minus_focal_mlp": {
+          "ap": [
+            -0.018,
+            -0.152,
+            0.003
+          ],
+          "lap_f1": [
+            0.055,
+            -0.013,
+            0.273
+          ],
+          "k1_false_lap_alarms_per_race": [
+            0.375,
+            0.125,
+            0.75
+          ]
+        }
+      }
+    },
+    "s3_development_2024": {
+      "s2_focal_logistic": {
+        "threshold": 0.177,
+        "ap": 0.17,
+        "lap_f1": 0.264,
+        "timely": 3,
+        "detected": 8,
+        "missed": 20,
+        "false_alarm_episodes": 1,
+        "mean_abs_error": 1.25
+      },
+      "history_logistic": {
+        "threshold": 0.178,
+        "ap": 0.171,
+        "lap_f1": 0.275,
+        "timely": 3,
+        "detected": 8,
+        "missed": 20,
+        "false_alarm_episodes": 1,
+        "mean_abs_error": 1.13
+      },
+      "traffic_logistic": {
+        "threshold": 0.268,
+        "ap": 0.169,
+        "lap_f1": 0.311,
+        "timely": 7,
+        "detected": 9,
+        "missed": 19,
+        "false_alarm_episodes": 2,
+        "mean_abs_error": 0.33
+      },
+      "s2_focal_mlp": {
+        "threshold": 0.134,
+        "ap": 0.195,
+        "lap_f1": 0.286,
+        "timely": 3,
+        "detected": 7,
+        "missed": 21,
+        "false_alarm_episodes": 0,
+        "mean_abs_error": 1.29
+      },
+      "history_mlp": {
+        "threshold": 0.198,
+        "ap": 0.18,
+        "lap_f1": 0.28,
+        "timely": 2,
+        "detected": 7,
+        "missed": 21,
+        "false_alarm_episodes": 0,
+        "mean_abs_error": 1.43
+      },
+      "traffic_mlp": {
+        "threshold": 0.243,
+        "ap": 0.176,
+        "lap_f1": 0.326,
+        "timely": 7,
+        "detected": 9,
+        "missed": 19,
+        "false_alarm_episodes": 1,
+        "mean_abs_error": 0.44
+      },
+      "paired": {
+        "history_lr": {
+          "ap": [
+            0.001,
+            -0.003,
+            0.006
+          ],
+          "lap_f1": [
+            0.01,
+            0.0,
+            0.043
+          ]
+        },
+        "history_mlp": {
+          "ap": [
+            -0.015,
+            -0.05,
+            0.009
+          ],
+          "lap_f1": [
+            -0.006,
+            -0.103,
+            0.105
+          ]
+        },
+        "traffic_lr": {
+          "ap": [
+            -0.0,
+            -0.035,
+            0.053
+          ],
+          "lap_f1": [
+            0.047,
+            -0.084,
+            0.161
+          ]
+        },
+        "traffic_mlp": {
+          "ap": [
+            -0.019,
+            -0.064,
+            0.034
+          ],
+          "lap_f1": [
+            0.04,
+            -0.083,
+            0.136
+          ]
+        }
+      },
+      "stops_done_exceeds_confirmed_laps": {
+        "fit": 82,
+        "selection_2024": 20
+      },
+      "rival_entries_excluded_without_position_pct": {
+        "fit": 1.5,
+        "selection_2024": 1.3
+      }
+    },
+    "d8_leak_alarm_fired": false,
+    "cutoff_checks": {
+      "seeded_training_cutoffs": 200,
+      "s2_inputs": 17,
+      "s3_inputs": 21
+    }
   }
 }

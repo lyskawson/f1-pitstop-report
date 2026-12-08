@@ -4,38 +4,58 @@
 \section{Wnioski z realizacji}
 
 Główny rezultat to kompletny, odtwarzalny potok od archiwum danych do
-porównania sześciu modeli na wspólnych warunkach. Wszystkie etapy działają
-offline, a ocena na zbiorze testowym została wykonana raz, po zamrożeniu
-konfiguracji i progów. Dzięki temu różnice między modelami nie wynikają
-z różnic w danych, podziale lub progu.
+porównania modeli na wspólnych warunkach. Wszystkie etapy działają
+offline, a ocena na zbiorze testowym eksperymentu~1 została wykonana raz,
+po zamrożeniu konfiguracji i progów. Dzięki temu różnice między modelami
+nie wynikają z różnic w danych, podziale lub progu. Ten sam potok
+posłużył w eksperymencie~2 bez zmiany etykiet i reguł dostępności danych.
 
-Wyniki są umiarkowane i nie wskazują zwycięzcy. Wszystkie modele poza stałą
-prognozą rozpoznają okrążenia przed zjazdem wyraźnie lepiej niż losowo
-(AP około 0,10--0,12 przy odsetku dodatnich 0,024), ale sieci neuronowe
-są statystycznie nieodróżnialne od LightGBM w 8 z 9 porównań. W teście
-nieodróżnialna jest też regresja logistyczna. Dodatkowa złożoność sekwencyjnych modeli GRU
-i TCN nie przyniosła wykazanej korzyści względem modeli tablicowych.
-Zgodnie z założonym kryterium powodzenia jest to wynik poprawny, bo
-projekt nie zakładał przewagi sieci.
+\textbf{Eksperyment~1} daje wyniki umiarkowane i nie wskazuje zwycięzcy.
+Wszystkie modele poza stałą prognozą rozpoznają okrążenia przed zjazdem
+wyraźnie lepiej niż losowo (AP około 0,10--0,12 przy odsetku dodatnich
+0,024), ale sieci neuronowe są statystycznie nieodróżnialne od LightGBM
+w 8 z 9 porównań. W teście nieodróżnialna jest też regresja logistyczna.
+Dodatkowa złożoność sekwencyjnych modeli GRU i TCN nie przyniosła wykazanej
+korzyści względem modeli tablicowych. Zgodnie z założonym kryterium
+powodzenia jest to wynik poprawny, bo projekt nie zakładał przewagi sieci.
 
-Wyniki należy czytać z trzema zastrzeżeniami. Po pierwsze, wyniki
-walidacyjne są zawyżone przez wybór konfiguracji na tych samych danych,
-dlatego rzetelną ocenę daje wyłącznie test. Po drugie, test obejmuje
+Wyniki eksperymentu~1 należy czytać z trzema zastrzeżeniami. Po pierwsze,
+wyniki walidacyjne są zawyżone przez wybór konfiguracji na tych samych
+danych, dlatego rzetelną ocenę daje wyłącznie test. Po drugie, test obejmuje
 11 wyścigów jednego sezonu, więc przedziały ufności są szerokie i pojedyncza
 różnica jednego ziarna nie ustala rankingu. Po trzecie, liczba fałszywych
-alarmów jest duża (od kilkudziesięciu do ponad stu na wyścig), a próg
-wybrany na walidacji z przewagą zielonej flagi nie daje w części modeli
-żadnych trafień przy SC i VSC. Rozdział~\ref{ch:data} wskazuje dodatkowo ograniczenia
-etykiety: zjazdy bez dowodu wymiany opon pomijamy, więc wyniki dotyczą
-zjazdów rozstrzygalnych na podstawie danych.
+alarmów jest duża (od kilkudziesięciu do ponad stu na wyścig w całej
+stawce), a próg wybrany na walidacji z przewagą zielonej flagi nie daje
+w części modeli żadnych trafień przy SC i VSC.
+
+\textbf{Eksperyment~2} nie wykazał, że specjalizacja w jednym kierowcy
+lub dodatkowy kontekst wyścigu poprawia AP lub F1. Wszystkie siedem
+porównań parami ma przedziały ufności obejmujące zero. Na porównaniu
+historycznym z 2025 roku modele miały AP 0,16--0,21 przy odsetku wymian
+0,031, ale przy zamrożonych progach dały najwyżej jeden alarm na czas
+na 15 wymian. Na danych rozwojowych z 2024 roku kontekst pobliskich rywali
+zwiększył liczbę alarmów na czas z 3 do 7 na 28 wymian, kosztem
+najwyżej jednego dodatkowego fałszywego alarmu w 19 wyścigach. To
+najbardziej obiecujący kierunek, ale wynik pochodzi z bloku, który wybierał
+progi, i może częściowo wynikać z innych progów. Historia potwierdzonych
+wymian prawie nie różni się od licznika przejść \code{Stint}, więc
+niewiele wnosi.
+
+Oba eksperymenty mają wspólne ograniczenie etykiety: zjazdy bez dowodu
+wymiany opon są pomijane (rozdział~\ref{ch:data}), więc wyniki dotyczą
+zjazdów rozstrzygalnych na podstawie danych. Drugi eksperyment pokazał
+też, że ranking według AP i liczba trafnych alarmów mogą się rozchodzić.
+Ocena systemu ostrzegającego wymaga więc obu rodzajów miar.
 
 Praktyczne lekcje dotyczą przede wszystkim danych. Znaczenie zmiennej
-docelowej trzeba sprawdzić przed uczeniem, bo zgodność dwóch rejestrów
-może współistnieć ze wspólnym błędem interpretacji zdarzenia.
+docelowej i cech trzeba sprawdzić przed uczeniem, bo zgodność dwóch
+rejestrów może współistnieć ze wspólnym błędem interpretacji zdarzenia,
+jak w przypadku licznika \code{Stint} po przejeździe karnym.
 Poprawny format macierzy nie przesądza o tym, że wartości były dostępne
 w chwili prognozy, dlatego przyczynowość weryfikują testy, a nie opis.
-Niezależny przegląd kodu wykrył realny wyciek, co potwierdza potrzebę
-takich testów.
+Niezależny przegląd kodu i audyt przed eksperymentem~2 wykryły realne
+błędy: wyciek w liczeniu zjazdów rywali, błędny znacznik wyścigu
+i brak kontroli skrótów przy predykcji.
 
 \section{Stopień realizacji celu}
 
@@ -45,35 +65,39 @@ Tabela~\ref{tab:status} zbiera stan prac.
 \centering\small
 \caption{Stopień realizacji celu projektu.}
 \label{tab:status}
-\begin{tabularx}{\textwidth}{L{0.28\textwidth}Y}
+\begin{tabularx}{\textwidth}{L{0.24\textwidth}Y}
 \toprule
 Stan & Zakres \\
 \midrule
-Wykonane & Archiwum danych z manifestem i weryfikacją offline, etykiety i podział, cechy przyczynowe i okna, sześć modeli (stała prognoza, regresja logistyczna, LightGBM, MLP, GRU, TCN), badanie walidacyjne, jedna ocena testowa, opublikowane przebiegi, paczka demonstracyjna z trzema wyścigami testowymi i widok wyścigu w panelu. \\
-Do wykonania & Widoki panelu: mapa ciepła stawki (kierowca $\times$ okrążenie) i porównanie modeli. Publikacja panelu w Streamlit Cloud. Końcowa dokumentacja i notebook Colab z powtórzeniem wyników offline. \\
+Wykonane & Archiwum danych z manifestem i weryfikacją offline, etykiety i podział, cechy przyczynowe i okna, sześć modeli eksperymentu~1, badanie walidacyjne, jedna ocena testowa, opublikowane przebiegi, paczka demonstracyjna i trzy widoki panelu. Eksperyment~2: audyt pokrycia i skład stawki, porównanie historyczne sześciu modeli dla Verstappena oraz porównanie dwóch bloków nowych wejść na danych z 2024 roku. \\
+Do wykonania & Ocena eksperymentu~2 na nowych, nieużywanych wyścigach. Wcześniej zespół musi ustalić: (1)~okres z niewykorzystanymi wyścigami Verstappena, bo rundy 1--12 sezonu 2025 już użyto, a rundy 13--24 są testem eksperymentu~1; (2)~który model zamrozić, skoro żaden nie wygrywa w AP ani F1, a wybór na podstawie wyników z 2024 roku czyni ten rok częścią wyboru; (3)~czy uczyć ponownie na latach 2022--2024 i jak ustalić próg bez użycia testu; (4)~główną miarę decyzji, na przykład liczbę alarmów na czas przy limicie fałszywych alarmów na wyścig, oraz korektę na liczbę porównań; (5)~traktowanie zjazdów bez potwierdzonej wymiany opon w etykietach i w historii. \\
+ & Weryfikacja publikacji panelu w sieci. Końcowa dokumentacja i notebook Colab z powtórzeniem wyników offline. \\
 Poza zakresem & Strategia optymalna, wpływ alternatywnego zjazdu, deszcz, sprinty, inne sezony. \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 Cel główny, czyli rzetelne porównanie metod w odtwarzalnym potoku, jest
-osiągnięty. Cel prezentacyjny jest osiągnięty częściowo: istnieje widok
-wyścigu na danych testowych, lecz panel nie jest jeszcze opublikowany i
-brakuje dwóch widoków.
+osiągnięty. Eksperyment~2 jest wykonany do etapu danych historycznych
+i rozwojowych, ale nie ma jeszcze oceny na danych, które nie wpływały na
+żaden wybór. Cel prezentacyjny jest osiągnięty częściowo: panel ma trzy
+widoki wyników eksperymentu~1, lecz jego publikacja nie została
+zweryfikowana.
 
 \section{Zastosowania i granice wnioskowania}
 
 Panel może wspierać analizę powtórek wyścigów. Pokazuje prawdopodobieństwo,
-próg alarmu i rzeczywisty zjazd, co pozwala badać, kiedy pojawia się sygnał
-i jakie są fałszywe alarmy. Użyteczność zależy zarówno od jakości
-rankingu, jak i od wyprzedzenia zdarzenia, więc pojedyncza metryka nie
-opisuje całego zachowania systemu.
+próg alarmu i rzeczywisty zjazd, a mapa ciepła pozwala porównać całą stawkę
+w jednym wyścigu. Użyteczność zależy zarówno od jakości rankingu, jak i od
+wyprzedzenia zdarzenia, więc pojedyncza metryka nie opisuje całego
+zachowania systemu. Ocena epizodów z eksperymentu~2 mierzy to
+wyprzedzenie bezpośrednio.
 
 Wyniki odnoszą się do wyścigów suchych, bez czerwonej flagi, z sezonów
-2022--2025. Szczególne regulacje opon mogą zmieniać zachowanie zespołów,
-a próbka testowa ma tylko jeden taki wyścig. System jest prognozą
-zachowania na podstawie historii. Nie obserwuje pełnego procesu
-decyzyjnego zespołu i nie rozstrzyga, czy inny zjazd poprawiłby wynik.
-Dalsza praca powinna zachować związek między celem, danymi i oceną,
-a ewentualne nowe cechy, na przykład pogoda, wymagają osobnej, przyczynowej
-walidacji.
+2022--2025, a w eksperymencie~2 do jednego kierowcy i zespołu.
+Szczególne regulacje opon mogą zmieniać zachowanie zespołów, a każda próbka
+oceny zawiera najwyżej jeden taki wyścig. System jest prognozą zachowania na
+podstawie historii. Nie obserwuje pełnego procesu decyzyjnego zespołu
+i nie rozstrzyga, czy inny zjazd poprawiłby wynik. Nowe cechy, na przykład
+pogoda, rzeczywiste odstępy na torze lub identyfikatory kompletów opon,
+wymagają danych spoza obecnego archiwum i osobnej, przyczynowej walidacji.

@@ -42,8 +42,6 @@
     "Dashboard shows only the v1 demo pack; no v2 view",
     "Formal human acceptance of the data-v1 snapshot is not recorded in the sources read",
     "Unresolved continuous-tyre visits remain omitted from labels and history by design (none occurred in the experiment 2 test block)",
-    "Application submodule pointer and PROJECT_STATE.md still name the previous report commit; the orchestrator records the new report revision",
-    "Release runs-v2-s2s3 (reproduced S2/S3 artifacts) is not yet published; the archive and its SHA-256 are on one teammate's machine",
     "The D4 approval for the experiment 2 test names one teammate; the other two did not sign it"
   ],
   "model_training_performed_by_report_update": false,

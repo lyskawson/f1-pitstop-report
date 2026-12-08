@@ -22,7 +22,7 @@ links (repository, findings, data-v1 release, validation and test reports).
 | Accepted source main | `4b8600c762bc4aea5abc9c8a28ad5043f048b730` | Scope of this report (PR #44). CI run 48147741644: 406 passed. |
 | U4 test merge | `118441d` | PR #43. Single scoring at `9f1726a` (approval PR #42). |
 | U3 runner merge | `20fae91` | PR #41. Runner code `1ba393b`. |
-| U2 freeze merge | `b0d88b4b` | PR #39. Reproduction code `1054acb`. Archive `runs-v2-s2s3.tar.gz` SHA-256 `748321fb...2f79`, unpublished. |
+| U2 freeze merge | `b0d88b4b` | PR #39. Reproduction code `1054acb`. Archive `runs-v2-s2s3.tar.gz` SHA-256 `748321fb...2f79`, published in release [runs-v2-s2s3](https://github.com/lyskawson/f1-pitstop/releases/tag/runs-v2-s2s3) with `runs-v2-u3.tar.gz`. |
 | Previous report scope | `eaa4cd867e12ec9fb662b637cbbbd415fb240a13` | S1–S3 (PR #31). CI run 46900292378: 386 passed. |
 | Study checkpoint | `ba12e3224b6594db70d1f78af4bd88f9f5c3cbb0` | S3 merge, PR #29. CI run 46867836272. |
 | S2 merge | `c3d3f9478b709ec19d98d92caa0ad255bdf2f21a` | PR #28. Producer code `0059939`, inputs frozen `4248c09`, models frozen `1aeb39b`. |
@@ -92,7 +92,7 @@ claims (all drivers, v1) are unchanged. Experiment 2 rows follow the v1 rows.
 | 4.1, 406 tests | CI run 48147741644 on the source SHA | |
 | 2.4, Table 2.2 last row | `U4-test.json` eligibility | 11 of 12, 660 laps, 16 changes; Belgium 2025 (`2025_13_R`) wet. |
 | 4.6, Table 4.6 and text | `U4.md`; `U4-test.json` `primary`, `comparisons`, `secondary.models.*.groups`, `alert_timing` | Both comparisons tie. Late = offset +1. AP CI 95%. Qatar 2025 from the special_tyre_rule group. |
-| 5, conclusions, residual risk, single approver, completion table | `U4.md` residual risk and deviations; `U4-approval.json` `approved_by` | Remaining: deployment verification, v2 dashboard view, T14; release runs-v2-s2s3 unpublished. |
+| 5, conclusions, residual risk, single approver, completion table | `U4.md` residual risk and deviations; `U4-approval.json` `approved_by` | Remaining: deployment verification, v2 dashboard view, T14. |
 
 ## Technical details retained outside the PDF
 

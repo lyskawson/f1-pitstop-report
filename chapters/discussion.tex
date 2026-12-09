@@ -28,27 +28,41 @@ alarmów jest duża (od kilkudziesięciu do ponad stu na wyścig w całej
 stawce), a próg wybrany na walidacji z przewagą zielonej flagi nie daje
 w części modeli żadnych trafień przy SC i VSC.
 
-\textbf{Eksperyment~2} nie wykazał, że specjalizacja w jednym kierowcy
-lub dodatkowy kontekst wyścigu poprawia prognozę. Na danych z 2024 roku
-kontekst pobliskich rywali zwiększył liczbę alarmów na czas z 3 do 7 na
-28 wymian. Ten blok wybierał jednak progi i samego kandydata. W ocenie
-końcowej na 11 wyścigach drugiej połowy sezonu 2025 kandydat i prostszy
-model Verstappena zapowiedzieli na czas po 3 z 16 wymian. Oba porównania
-zakończyły się remisem. Informacja o pełnej stawce nie dała więc
-mierzalnej poprawy na wyścigach, na których modele nie były wcześniej
-oceniane, a przewaga z 2024 roku się nie przeniosła. Przy 16 wymianach
-przedziały mają szerokość około 0,6, więc remis oznacza brak
-rozstrzygnięcia, a nie dowód braku efektu. Kandydat wykrył więcej wymian
-niż modele porównawcze, ale połowę z opóźnieniem, a jego AP było
-najniższe. Historia potwierdzonych wymian prawie nie różni się od
-licznika przejść \code{Stint}, więc niewiele wnosi.
+\textbf{Eksperyment~2} nie wykazał, że sieci można poprawić dla jednego
+kierowcy. Wejścia opisujące sytuację w wyścigu nie zmieniły jakości
+rankingu ani na walidacji, ani na teście (7 z 9 remisów dla całej
+stawki). Dostrajanie na okrążeniach Verstappena prawie nie zmieniło
+sieci: w pięciu z dziewięciu przypadków najlepsza była epoka 0. Na
+wyścigach testowych wszystkie sieci etapów A i B przekroczyły limit
+fałszywych alarmów, a żadna nie zapowiadała zmian opon na czas częściej
+niż sieci eksperymentu~1 z rozstrzygniętą różnicą. Wcześniejsze próby
+z modelami logistycznymi i sieciami uczonymi od zera na danych
+Verstappena również zakończyły się remisami. Przy 16 wymianach
+w teście przedziały są szerokie, więc remis oznacza brak rozstrzygnięcia,
+a nie dowód braku efektu.
 
-Ocena końcowa eksperymentu~2 ma jedno ryzyko, którego nie da się usunąć.
-Rundy 13--24 sezonu 2025 były wcześniej testem eksperymentu~1, a zespół
-znał jego wyniki przed zaprojektowaniem drugiego badania. Modele
-eksperymentu~2 nigdy nie były na tych wyścigach oceniane, a plan oceny
-powstał na podstawie wcześniejszych danych. Zgodę na jednorazową ocenę
-podpisał jeden członek zespołu.
+Ocena końcowa eksperymentu~2 ma ryzyko, którego nie da się usunąć.
+Rundy 13--24 sezonu 2025 były wcześniej testem eksperymentu~1 i obu
+wcześniejszych prób, a zespół znał te wyniki przed zaprojektowaniem
+etapów A i B. Wszystkie wybory zapadły jednak na wcześniejszych danych,
+a zamrożone sieci oceniono raz.
+
+\textbf{Porównanie z artykułem} wyjaśnia, dlaczego nasze liczby są dużo
+niższe od opublikowanych. Pytanie „czy to okrążenie jest zjazdowe''
+z wejściami tego okrążenia pozwala sieci zobaczyć zjazd w trakcie:
+w utracie pozycji, w lukach i w czasie okrążenia. Ta sama sieć GRU
+osiąga wtedy F1 około 0,66, a z surowym czasem okrążenia około 0,90.
+Elementy procedury uczenia artykułu (SMOTE, wagi klas, losowa walidacja)
+i większa sieć nie poprawiły wyników.
+
+Oba eksperymenty mają więc wspólny wynik negatywny po stronie sieci,
+a jego przyczyna leży w danych, nie w metodzie. Publiczne dane o czasach
+okrążeń pokazują, kiedy otwiera się okno na zjazd (stare opony, zjazdy
+rywali, samochód bezpieczeństwa), ale nie mówią, które okrążenie w tym
+oknie wybierze zespół. Modele często ostrzegają więc za wcześnie albo
+dają alarmy na okrążeniach, na których zespół jeszcze czeka. Większa
+lub lepiej dostrojona sieć nie odtworzy informacji, której nie ma na
+wejściu.
 
 Oba eksperymenty mają wspólne ograniczenie etykiety: zjazdy bez dowodu
 wymiany opon są pomijane (rozdział~\ref{ch:data}), więc wyniki dotyczą
@@ -78,35 +92,40 @@ Tabela~\ref{tab:status} zbiera stan prac.
 \toprule
 Stan & Zakres \\
 \midrule
-Wykonane & Archiwum danych z manifestem i weryfikacją offline, etykiety i podział, cechy przyczynowe i okna, sześć modeli eksperymentu~1, badanie walidacyjne, jedna ocena testowa, opublikowane przebiegi, paczka demonstracyjna i trzy widoki panelu. Eksperyment~2: audyt pokrycia i skład stawki, porównanie historyczne sześciu modeli dla Verstappena, porównanie dwóch bloków nowych wejść na danych z 2024 roku, zamrożony plan oceny i jednorazowa ocena końcowa na rundach 13--24 sezonu 2025. \\
-Do wykonania & Weryfikacja publikacji panelu w sieci i widok wyników eksperymentu~2 w panelu. Końcowa dokumentacja i notebook Colab z powtórzeniem wyników offline. \\
+Wykonane & Archiwum danych z manifestem i weryfikacją offline, etykiety i podział, cechy przyczynowe i okna, sześć modeli eksperymentu~1, badanie walidacyjne, jedna ocena testowa i opublikowane przebiegi. Eksperyment~2: audyt pokrycia i skład stawki, wcześniejsze próby z modelami logistycznymi i sieciami uczonymi od zera, etap~A na całej stawce, etap~B z walidacją krzyżową po sezonach i jednorazowa ocena końcowa. Porównanie z protokołem artykułu z jednorazową oceną. Panel z zakładkami obu eksperymentów. \\
+Do wykonania & Weryfikacja publikacji panelu w sieci, odtworzenie przebiegu wyścigu na mapie toru, końcowa dokumentacja i notebook Colab z powtórzeniem wyników offline. \\
 Poza zakresem & Strategia optymalna, wpływ alternatywnego zjazdu, deszcz, sprinty, inne sezony. \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 Cel główny, czyli rzetelne porównanie metod w odtwarzalnym potoku, jest
-osiągnięty. Eksperyment~2 jest wykonany w całości, łącznie z jednorazową
-oceną końcową, która dała remis. Cel prezentacyjny jest osiągnięty częściowo: panel ma trzy
-widoki wyników eksperymentu~1, lecz jego publikacja nie została
-zweryfikowana.
+osiągnięty. Oba eksperymenty i porównanie z artykułem są wykonane
+w całości, łącznie z jednorazowymi ocenami końcowymi. Cel prezentacyjny
+jest osiągnięty częściowo: panel pokazuje wyniki obu eksperymentów,
+lecz jego publikacja w sieci nie została zweryfikowana.
 
-\section{Zastosowania i granice wnioskowania}
+\section{Zastosowania, ograniczenia i dalsze prace}
 
 Panel może wspierać analizę powtórek wyścigów. Pokazuje prawdopodobieństwo,
-próg alarmu i rzeczywisty zjazd, a mapa ciepła pozwala porównać całą stawkę
-w jednym wyścigu. Użyteczność zależy zarówno od jakości rankingu, jak i od
-wyprzedzenia zdarzenia, więc pojedyncza metryka nie opisuje całego
-zachowania systemu. Ocena epizodów z eksperymentu~2 mierzy to
-wyprzedzenie bezpośrednio.
+próg alarmu i rzeczywisty zjazd, a dolny panel wiek opon i degradację,
+więc widać, kiedy model uznaje zjazd za bliski. Użyteczność zależy
+zarówno od jakości rankingu, jak i od wyprzedzenia zdarzenia, dlatego
+raport podaje AP obok oceny epizodów alarmowych.
 
 Wyniki odnoszą się do wyścigów suchych, bez czerwonej flagi, z sezonów
-2022--2025, a w eksperymencie~2 do jednego kierowcy i zespołu.
-Szczególne regulacje opon mogą zmieniać zachowanie zespołów, a każda próbka
-oceny zawiera najwyżej jeden taki wyścig. Ocena końcowa eksperymentu~2
-obejmuje tylko 16 wymian, więc wykrycie umiarkowanej poprawy wymagałoby
-znacznie większej liczby wyścigów. System jest prognozą zachowania na
-podstawie historii. Nie obserwuje pełnego procesu decyzyjnego zespołu
-i nie rozstrzyga, czy inny zjazd poprawiłby wynik. Nowe cechy, na przykład
-pogoda, rzeczywiste odstępy na torze lub identyfikatory kompletów opon,
-wymagają danych spoza obecnego archiwum i osobnej, przyczynowej walidacji.
+2022--2025, a w eksperymencie~2 do jednego kierowcy i zespołu. Każdy blok
+oceny zawiera najwyżej jeden wyścig o szczególnych regułach opon. System
+jest prognozą zachowania na podstawie historii. Nie obserwuje procesu
+decyzyjnego zespołu i nie rozstrzyga, czy inny zjazd poprawiłby wynik.
+
+Główne ograniczenie to brak danych o stanie opon. Archiwum nie zawiera
+zużycia ani temperatury opon, temperatury toru ani planu zespołu.
+Degradację przybliża cecha \code{stint_deg}, liczona z czasów okrążeń,
+które maleją wraz ze spalaniem paliwa i rosną w ruchu za innymi
+samochodami, więc zużycie opon jest w niej częściowo zamaskowane.
+Kandydaci do dalszych prac to typowa długość odcinka jazdy na danym
+torze lub sama identyfikacja toru, informacja o nowym lub używanym
+komplecie opon (pole \code{FreshTyre}), temperatura toru, czasy sektorów
+oraz trend degradacji skorygowany o spalanie paliwa. Każde nowe wejście
+wymaga tej samej kontroli dostępności w czasie co obecne cechy.

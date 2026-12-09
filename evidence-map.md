@@ -1,25 +1,28 @@
 # Evidence map
 
-Report update: 2026-12-08 (experiment 2 test). Accepted application source:
-`4b8600c762bc4aea5abc9c8a28ad5043f048b730` (live main, PR #44; no open PRs). Previous documented source:
-`eaa4cd867e12ec9fb662b637cbbbd415fb240a13` (S1–S3). Study checkpoint for
-S1–S3: `ba12e3224b6594db70d1f78af4bd88f9f5c3cbb0`. Files were read
-read-only (`git show`) at the source SHA. Evidence was read, not rerun. No
-study, training or evaluation was run. The PDF was built and inspected locally.
+Report update: 2026-12-09 (experiment 2 networks and paper comparison). Accepted
+application source: `f75499581a5d4e14bc1a0cec30bf07ba7e4a4111` (live main, PR #62; no
+open PRs). Previous documented source: `4b8600c762bc4aea5abc9c8a28ad5043f048b730`
+(U4). Files were read read-only at the source SHA. Evidence was read, not rerun.
+No study, training or evaluation was run. The PDF was built and inspected locally.
 
 `evidence/provenance.json` holds sizes and SHA-256 of the consulted source files
 at the SHA above, plus the retained hashes of the earlier private T0/T2 evidence.
 `evidence/summary.json` holds selected aggregates only. Evidence paths starting
 `reports/T0-`, `reports/T2-` refer to the private evidence archive of the first
 report. Paths `reports/validation-v1.*`, `reports/test-v1*` and `demo/` are in
-the application repository at the source SHA. The PDF bibliography cites project
-links (repository, findings, data-v1 release, validation and test reports).
+the application repository at the source SHA. The PDF bibliography cites only
+external works (Sasikumar et al. 2025, FastF1, F1DB); the repository URL is on
+the title page, and project files are traced here instead.
 
 ## Revisions
 
 | Role | Full SHA | Interpretation |
 | --- | --- | --- |
-| Accepted source main | `4b8600c762bc4aea5abc9c8a28ad5043f048b730` | Scope of this report (PR #44). CI run 48147741644: 406 passed. |
+| Accepted source main | `f75499581a5d4e14bc1a0cec30bf07ba7e4a4111` | Scope of this report (PR #62). CI run 48377649312: 476 passed. |
+| R1 merge | `f0958b6` | PR #61. Paper protocol, single test; freeze SHA-256 `90d2cdac...`; release runs-r1. |
+| D1 merge | `e2fe299` | PR #60. Dashboard rebuilt around the two experiments; packs demo/exp1, demo/exp2. |
+| Previous report scope | `4b8600c762bc4aea5abc9c8a28ad5043f048b730` | U4 (PR #44). CI run 48147741644: 406 passed. |
 | U4 test merge | `118441d` | PR #43. Single scoring at `9f1726a` (approval PR #42). |
 | U3 runner merge | `20fae91` | PR #41. Runner code `1ba393b`. |
 | U2 freeze merge | `b0d88b4b` | PR #39. Reproduction code `1054acb`. Archive `runs-v2-s2s3.tar.gz` SHA-256 `748321fb...2f79`, published in release [runs-v2-s2s3](https://github.com/lyskawson/f1-pitstop/releases/tag/runs-v2-s2s3) with `runs-v2-u3.tar.gz`. |
@@ -71,28 +74,22 @@ claims (all drivers, v1) are unchanged. Experiment 2 rows follow the v1 rows.
 | 4.2, validation results | `reports/validation-v1.md` Tuning, Models, Green vs SC/VSC, paired bootstrap | Means over seeds 42-44; val bias caveat quoted from the report. |
 | 4.3, Table 4.2 test results | `reports/test-v1.md` Models val vs test, test groups, paired bootstrap | Single evaluation; no ranking claimed; 11 races. |
 | 4.3, val to test comparison | Both reports | Interpretation: selection bias plus different races. Not tested separately. |
-| Abstract, 1.1 | Both experiments, numbers from the rows below | Two populations kept separate. |
-| 2.1, special-rule flag | `S1.md` correctness audit; `S2.md` design | v1 flagged `2023_18_R` (US) instead of `2023_17_R` (Qatar). Both in train. v1 val/test special groups are one 2025 race each (`validation-v1.md`, `test-v1.md`), Monaco and Qatar 2025. Flag is not a feature. |
+| Abstract, 1, paper values | Sasikumar et al. 2025 PDF: Table 2 (Bi-LSTM F1 0.81), Figure 9 legend (AUC-PR 0.879), Section 3 (2020-2024, final eight 2024 races as test) | Quoted, not reproduced. |
+| 2.1, special-rule flag | `S1.md` correctness audit | Unchanged. |
 | 2.4, F1DB roster, 1826 keys | `cohort-audit.md` Inputs | F1DB v2025.24.0, CC BY 4.0. |
-| 2.4, Pérez 52/91, Verstappen 52/88/2919, 24 entries 2025 | `cohort-audit.md`, `docs/single-driver-v2.md` | Selection by human decision (2026-12-01). |
-| 2.4, Table 2.2 blocks | `S2.md` design, `S2-inputs.json` race_blocks, `S3.md` coverage | Fit 33 of 44 races. Excluded 2025 races per `S2.md` race table. |
-| 3.2, `stops_done` meaning | `S1.md` stint observations; `S3.md` | Counts FastF1 Stint transitions. v1 results unchanged. |
-| 3.4, S2/S3 models and inputs | `docs/single-driver-v2.md`, `S2-protocol.md`, `S3-protocol.md`, `configs/v2/` | All-driver reference 35150 rows. MLP [32,16], dropout 0.2, seed 42, patience 8. |
-| 3.5, episode metric | `docs/single-driver-v2.md` Alert and timing measures | Timely = offset −1 or 0. |
-| 3.6, three dashboard views | `app/streamlit_app.py`, runbook T13a | Deployment unverified (HANDOFF, PROJECT_STATE). |
-| 4.1, cutoff checks, hash guard | `S1.md`, `S2.md`, `S3.md` checks | v1 predict guard gap: no mismatch in frozen v1 runs. |
-| 4.4, Table 4.3, S2 | `S2.md` threshold table and one-to-one timing table; `S2-historical.json` | 2025 r1–12 = v1 validation races. False alarms = unmatched episodes in 8 races. |
-| 4.4, Table 4.4, paired | `S2.md` and `S3.md` paired bootstrap tables | 1000 paired race draws, seed 42. Lap precision +0.077 and +0.375 k=1 false lap alarms from `S2.md`. |
-| 4.5, Table 4.5, S3 | `S3.md` development comparison and timing tables; `S3-selection.json` | 2024 chose thresholds and epochs: development evidence. Mean absolute error from the timing table. |
-| 4.5, 82/20 laps, 1.5%/1.3%, Zhou example | `S3.md` visit audit and coverage tables | |
-| 4.5, D8 | `S2.md`, `S3.md` checks | Highest S3 value 0.500 AP on one SC/VSC change. |
-| 3.6, final evaluation plan | `U1-protocol.md` (AGREED) sections 1–4 and gates; `U2-freeze.json` | Candidate traffic logistic; comparators focal and all-driver logistic; timely rate, 0.5 false alarms per race, 97.5% Bonferroni, 1000 draws seed 42. |
-| 3.6, reproduction before freeze | `U2-reproduction.json` checks | Inputs byte-identical, counts and keys identical, thresholds/AP/F1 equal at three decimals. |
-| 3.6, runner equivalence | `U3.md`, `U3-selection.json`, `U3-historical.json` `equivalence.all_equal` | Exact on 2024 and 2025 r1–12. The U3 2024 rule check is not reported as evidence. |
-| 4.1, 406 tests | CI run 48147741644 on the source SHA | |
-| 2.4, Table 2.2 last row | `U4-test.json` eligibility | 11 of 12, 660 laps, 16 changes; Belgium 2025 (`2025_13_R`) wet. |
-| 4.6, Table 4.6 and text | `U4.md`; `U4-test.json` `primary`, `comparisons`, `secondary.models.*.groups`, `alert_timing` | Both comparisons tie. Late = offset +1. AP CI 95%. Qatar 2025 from the special_tyre_rule group. |
-| 5, conclusions, residual risk, single approver, completion table | `U4.md` residual risk and deviations; `U4-approval.json` `approved_by` | Remaining: deployment verification, v2 dashboard view, T14. |
+| 2.4, Pérez 52/91, Verstappen 52/88/2919, 24 entries 2025 | `cohort-audit.md` | Selection by human decision (2026-12-01). |
+| 2.4, Table 2.2 folds and test block | `N2b.md` fold table; `N2.md` / `N2-test.json` (11 races, 660 laps, 16 changes) | Miami and Austria 2025 exclusions from `S2.md`; Belgium 2025 wet. |
+| 3.4, earlier attempts | `S2.md`, `S3.md` (7 vs 3 of 28), `U4.md` (3 of 16 each, tie), `N1.md` / `N1-v1-comparison.md` (8 ties, 1 failure; fit 33 races, 60 changes) | Short history only; result tables removed. |
+| 3.4, Stage A, Stage B, CV reasons and limits | `docs/decisions.md` D13; `N2a.md`; `N2b.md` design, fold scaling, selection | k rule fixed before fits. LR/10, E 0-30. |
+| 3.5, D8 note | `R1.md` | Values above 0.6 in R1 are the measured protocol effect. |
+| 3.6, final evaluation plan | `N2-test-protocol.md`; `U1-protocol.md`; `N2-approval.json`; `N2-test-started.json` | 27 comparisons; contamination (v1, U4, N1 seen) stated. |
+| 3.7, dashboard, Figure 3.2 | `app/streamlit_app.py`, `demo/exp1|exp2/metadata.json`; `app/screenshots/experiment2.png` | Crop box and hashes in `evidence/provenance.json` `figures`. Deployment unverified. |
+| 4.1, 476 tests, N2 checks | CI run 48377649312; `N2a.md` (200 truncation rows); `N2b.md` Checks | |
+| 4.4, Stage A validation | `N2a.md` variant table, per-run table, seed means, paired tables | 0.1456 vs 0.1442; per-run AP 0.137-0.156. |
+| 4.5, Table 4.3 | `N2b.md` selection table (per seed), seed means computed from it | Timely = timely / (3 x 103). |
+| 4.6, Table 4.4 and text | `N2.md` U1 table, per-seed and seed-mean tables, all-driver AP table; `N2-test.json` | All 27 failures; v1 false alarms 0.82-1.55. |
+| 4.7, Tables 4.5-4.6, input signal | `R1.md` test table and steps; `R1-test.json`; `R1-input-signal.json` | R4 has other rows and row bootstrap. Input check on validation only, R1 without lap time. |
+| 5, conclusions, limitations, future work, completion table | `N2.md`, `R1.md`, `PROJECT_STATE.md` | Future work stated without numbers. Remaining: deployment verification, T13c replay, T14 README/Colab. |
 
 ## Technical details retained outside the PDF
 
@@ -130,11 +127,11 @@ The retained data archive and runs are not part of this repository.
 | Supplied requirement | Current primary section | Limitation |
 | --- | --- | --- |
 | Description of the project | Abstract, Ch. 1, 3.1 | Two experiments. |
-| Implementation / realization | Ch. 2-3, Figure 3.1 | Dashboard shows experiment 1 only. |
-| Technologies and their roles | 3.7, Table 3.1 | |
+| Implementation / realization | Ch. 2-3, Figures 3.1-3.2 | Deployment unverified. |
+| Technologies and their roles | 3.8, Table 3.1 | |
 | Tests and conclusions | Ch. 4, 5.1 | Both tests have 11 races; experiment 2 test has 16 changes. |
 | Possible applications | 5.3 | Historical analysis only. |
-| Degree of goal completion | Table 5.1 and text | Main goal and experiment 2 achieved; presentation partial. |
+| Degree of goal completion | Table 5.1 and text | Main goal, both experiments and the paper comparison done; presentation partial. |
 
-The PDF was built locally (18 pages) and every page was inspected; see
+The PDF was built locally (20 pages) and every page was inspected; see
 `report-state.json` for the toolchain and result.

@@ -3,11 +3,11 @@
 
 \section{Źródło i jakość danych}
 
-Dane pochodzą z biblioteki FastF1 (wersja \code{3.9.0a0}) i zostały zebrane
+Dane pochodzą z biblioteki FastF1~\cite{fastf1} (wersja \code{3.9.0a0}) i zostały zebrane
 w lokalnej pamięci podręcznej. Z niej powstało archiwum surowych danych,
 które zespół udostępnia jako niezmienną, wersjonowaną paczkę wraz
 z manifestem i skrótami SHA-256. Wszystkie dalsze etapy działają offline
-na tym archiwum~\cite{datav1}. Obok okrążeń zachowano statusy toru,
+na tym archiwum. Obok okrążeń zachowano statusy toru,
 komunikaty kontroli wyścigu i zapowiedzi liczby okrążeń. Zestawienia
 wizyt Jolpica służyły do kontroli zgodności zdarzeń. Pogoda i telemetria
 nie są cechami.
@@ -19,7 +19,7 @@ historię opon (\code{Compound} to mieszanka, \code{TyreLife} wiek opony,
 \code{Stint} numer odcinka jazdy na jednym komplecie). Czasy zapisano
 w sekundach sesji. Nieznane pomiary pozostają puste, a napisy \code{nan}
 i \code{None} zamieniono na rzeczywiste braki. Ta poprawka ujawniła 780
-braków mieszanki, wcześniej błędnie liczonych jako wartości~\cite{findings}.
+braków mieszanki, wcześniej błędnie liczonych jako wartości.
 
 Zachowano też uczciwą informację o pochodzeniu. Pamięć podręczna nie
 zachowała czasów pobrania, więc czasy pozyskania poszczególnych źródeł są
@@ -48,7 +48,7 @@ metadanych.
 
 Zjazd do alei nie zawsze oznacza wymianę opon. Przy karze stop/go
 kierowca przejeżdża przez aleję bez serwisu, a numer \code{Stint}
-mimo to rośnie, więc sam jego wzrost nie dowodzi wymiany~\cite{findings}.
+mimo to rośnie, więc sam jego wzrost nie dowodzi wymiany.
 Z drugiej strony ta sama mieszanka nie wyklucza założenia nowego kompletu.
 Dlatego etykietę wyznacza reguła oparta na zapisie okrążeń $t+1$ i $t+2$.
 
@@ -106,7 +106,7 @@ numer samochodu, kierowca i zespół. Każda z 1\,826 par wyścig--samochód
 z archiwum ma dokładnie jedno dopasowanie. Skład nie zawiera wyników
 wyścigu ani kar.
 
-Wybór kierowcy oparto tylko na danych uczących 2022--2024~\cite{s1}.
+Wybór kierowcy oparto tylko na danych uczących 2022--2024.
 Ranking według liczby użytecznych wyścigów, etykiet dodatnich i okrążeń
 wskazał Sergia Péreza w Red Bull (52 wyścigi, 91 wymian). Pérez nie
 startował jednak w Red Bull w 2025 roku, więc nie dałoby się ocenić go
@@ -114,35 +114,34 @@ w późniejszym okresie. Zespół wybrał Maxa Verstappena w Red Bull o podobnym
 pokryciu: 52 użyteczne wyścigi, 88 wymian i 2\,919 okrążeń w latach
 2022--2024 oraz 24 starty dla Red Bull w 2025 roku.
 
-Etykiety i wykluczenia są takie same jak w eksperymencie~1. Cechy liczy się
-na pełnej stawce, łącznie z okrążeniami kierowców wykluczonych jako
-próbki, a dopiero potem wybiera się wiersze Verstappena. Podział
-(tabela~\ref{tab:v2blocks}) jest inny niż w eksperymencie~1, bo potrzebny
-był osobny blok wyboru progów przed oceną na danych z 2025 roku. Rundy 1--12 sezonu
-2025 służyły wcześniej jako walidacja eksperymentu~1. Wynik na nich jest
-więc porównaniem historycznym na późniejszym okresie, a nie oceną na danych
-nieznanych. Rundy 13--24 są tymi samymi wyścigami co test eksperymentu~1.
-Modele eksperymentu~2 nie były na nich oceniane aż do jednorazowej oceny
-końcowej (punkt~\ref{sec:v2test}).
+Etykiety, wykluczenia i podział są takie same jak w eksperymencie~1.
+Cechy liczy się na pełnej stawce, łącznie z okrążeniami kierowców
+wykluczonych jako próbki, a dopiero potem wybiera się wiersze Verstappena.
+Tabela~\ref{tab:v2blocks} podaje jego okrążenia w kolejnych blokach.
+Pierwsze cztery bloki tworzą foldy walidacji krzyżowej etapu~B
+(punkt~\ref{sec:v2methods}): razem 60 wyścigów, 3\,401 okrążeń i 103
+wymiany. Rundy 1--12 sezonu 2025 są jednocześnie walidacją
+eksperymentu~1 i etapu~A oraz ostatnim foldem etapu~B. Rundy 13--24 to te
+same wyścigi testowe co w eksperymencie~1.
 
 \begin{table}[htbp]
 \centering\small
-\caption{Bloki wyścigów w eksperymencie 2. Liczby dotyczą okrążeń
-Verstappena po wykluczeniach.}
+\caption{Okrążenia Verstappena w blokach eksperymentu 2 (po wykluczeniach).}
 \label{tab:v2blocks}
-\begin{tabular}{llrrrr}
+\begin{tabular}{llrrr}
 \toprule
-Blok & Rola & Wyścigi & Okrążenia & Wymiany & Odsetek \\
+Blok & Rola & Wyścigi & Okrążenia & Wymiany \\
 \midrule
-2022--2023 & uczenie i standaryzacja & 33 z 44 & 1\,873 & 60 & 3,2\% \\
-2024 & wybór epok i progów & 19 z 24 & 1\,046 & 28 & 2,7\% \\
-2025, rundy 1--12 & porównanie historyczne & 8 z 12 & 482 & 15 & 3,1\% \\
-2025, rundy 13--24 & ocena końcowa (raz) & 11 z 12 & 660 & 16 & 2,4\% \\
+2022 & fold 1 & 16 & 916 & 30 \\
+2023 & fold 2 & 17 & 957 & 30 \\
+2024 & fold 3 & 19 & 1\,046 & 28 \\
+2025, rundy 1--12 & fold 4, walidacja etapu A & 8 & 482 & 15 \\
+2025, rundy 13--24 & ocena końcowa (raz) & 11 & 660 & 16 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Z 12 wyścigów porównania historycznego dwa wykluczono jako deszczowe.
+Z 12 wyścigów rund 1--12 sezonu 2025 dwa wykluczono jako deszczowe.
 W Miami wiersze Verstappena miały zbyt wiele braków mieszanki i wieku opon,
 a w Austrii jego jedyny wiersz został wygenerowany przez FastF1.
 W bloku oceny końcowej wykluczono tylko deszczowe Grand Prix Belgii.

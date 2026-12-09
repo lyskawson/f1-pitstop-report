@@ -1,19 +1,35 @@
 # F1 pit stop prediction: academic report
 
 Polish living report for the Neural Networks course, based on accepted
-application source `4b8600c762bc4aea5abc9c8a28ad5043f048b730` (2026-12-08;
-the previous version covered `eaa4cd8`, S1–S3).
-The report presents two experiments. Experiment 1 is the original all-driver
-v1 study: data pipeline, six models, validation study, single locked test
-evaluation, demo pack and three dashboard views. Experiment 2 is the
-single-driver study (Max Verstappen at Red Bull): cohort audit, historical
-2025 rounds 1–12 comparison, 2024 development comparison of extra inputs,
-the frozen evaluation plan and the single test on 2025 rounds 13–24 (both
-comparisons tie). Open work: deployment verification, a v2 dashboard view
-and the final README/Colab.
-The PDF was built locally (18 pages) and every page was inspected.
+application source `f75499581a5d4e14bc1a0cec30bf07ba7e4a4111` (2026-12-09;
+the previous version covered `4b8600c`, U4).
+The report presents two experiments and a comparison with the paper of
+Sasikumar et al. (2025). Experiment 1 is the all-driver v1 study.
+Experiment 2 finds the best networks for Max Verstappen: Stage A (v1
+networks on all drivers with two race-situation inputs) and Stage B
+(fine-tuning on Verstappen with leave-one-season-out CV), tested once on
+2025 rounds 13–24. The paper comparison (R1) adds the paper's protocol step
+by step. Open work: deployment verification, race replay (T13c) and the
+final README/Colab.
+The PDF was built locally (20 pages) and every page was inspected.
 
-## Update summary (2026-12-08, experiment 2 test)
+## Update summary (2026-12-09, experiment 2 networks and paper comparison)
+
+- Introduction starts from the paper. Experiment 2 methods now describe
+  N2 Stage A/B, why CV is used only there and its limits, with S2/S3/U4/N1
+  as a short history. New results: Stage A validation (4.4), Stage B folds
+  (4.5, Table 4.3), N2 test (4.6, Table 4.4) and the paper comparison (4.7,
+  Tables 4.5–4.6, input signal). The S2/S3/U4 result sections and tables were
+  removed. New dashboard description with Figure 3.2. Abstract, conclusions,
+  limitations, future work and completion table rewritten. Bibliography: the
+  paper, FastF1 and F1DB only. CI test count 476. Experiment 1 text and
+  numbers are unchanged.
+- Sources: [N2a](https://github.com/lyskawson/f1-pitstop/blob/f75499581a5d4e14bc1a0cec30bf07ba7e4a4111/reports/experiment2-n2/N2a.md),
+  [N2b](https://github.com/lyskawson/f1-pitstop/blob/f75499581a5d4e14bc1a0cec30bf07ba7e4a4111/reports/experiment2-n2/N2b.md),
+  [N2 test](https://github.com/lyskawson/f1-pitstop/blob/f75499581a5d4e14bc1a0cec30bf07ba7e4a4111/reports/experiment2-n2/N2.md),
+  [R1](https://github.com/lyskawson/f1-pitstop/blob/f75499581a5d4e14bc1a0cec30bf07ba7e4a4111/reports/paper-replication/R1.md).
+
+## Previous update summary (2026-12-08, experiment 2 test)
 
 - Added the frozen evaluation plan and reproduction (3.6), the experiment 2
   test result on 2025 rounds 13–24 (4.6, Table 4.6) and its block row in
@@ -71,7 +87,7 @@ git archive --format=zip --output=build/f1-pitstop-report-source.zip HEAD
 `main.tex` preserves the supplied report class and title page (authors, student
 numbers, supervisor, course, PWr logo and application URL). `chapters/` contains
 the narrative; `bibliography.bib` is the sole bibliography. New standalone
-figures belong in `figures/`. The current data-flow figure is native LaTeX.
+figures belong in `figures/`. The data-flow figure is native LaTeX; `figures/dashboard-exp2.png` is a crop of the application screenshot (provenance in `evidence/provenance.json`).
 The preamble retains Polish support, serif typography, chapter numbering,
 A4/25 mm margins and restrained headers. Unused minted/svg, duplicate packages
 and decorative listing/table styles were removed. No license is asserted for

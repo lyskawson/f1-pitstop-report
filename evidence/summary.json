@@ -277,9 +277,9 @@
     "contents": "36 run directories (18 tuning, 18 final with the single test evaluation)"
   },
   "tests_current": {
-    "source_sha": "4b8600c762bc4aea5abc9c8a28ad5043f048b730",
-    "ci_run": 48147741644,
-    "passed": 406,
+    "source_sha": "f75499581a5d4e14bc1a0cec30bf07ba7e4a4111",
+    "ci_run": 48377649312,
+    "passed": 476,
     "conclusion": "success"
   },
   "single_driver_v2": {
@@ -689,6 +689,300 @@
         "triggers": []
       },
       "unresolved_visits": 0
+    }
+  },
+  "experiment2_n1": {
+    "source": "reports/single-driver-v2/N1.md, N1-test.json, N1-v1-comparison.md",
+    "fit": "Verstappen 2022-2023, 33 races, 60 changes",
+    "test_2025_r13_24": "8 of 9 N1-minus-v1 pairs tie, mlp_s43 failure on the false-alarm limit"
+  },
+  "experiment2_n2": {
+    "source": "reports/experiment2-n2/{N2a.md,N2a-validation.json,N2b.md,N2b-selection.json,N2.md,N2-test.json}",
+    "stage_a_validation": {
+      "races": 10,
+      "laps": 10415,
+      "changes": 296,
+      "mean_ap_k2": 0.1442,
+      "mean_ap_k3": 0.1456,
+      "chosen_k": 3,
+      "per_run_ap_range": [
+        0.137,
+        0.156
+      ],
+      "seed_mean_ap_v1_vs_k3": {
+        "mlp": [
+          0.15,
+          0.151
+        ],
+        "gru": [
+          0.147,
+          0.142
+        ],
+        "tcn": [
+          0.141,
+          0.143
+        ]
+      },
+      "paired_ap_k3_minus_v1": "9 of 9 include 0"
+    },
+    "stage_b_folds": {
+      "pooled": {
+        "races": 60,
+        "laps": 3401,
+        "changes": 103
+      },
+      "blocks": {
+        "2022": [
+          16,
+          916,
+          30
+        ],
+        "2023": [
+          17,
+          957,
+          30
+        ],
+        "2024": [
+          19,
+          1046,
+          28
+        ],
+        "2025_r1_12": [
+          8,
+          482,
+          15
+        ],
+        "test_2025_r13_24": [
+          11,
+          660,
+          16
+        ]
+      },
+      "E_seeds_42_43_44": {
+        "mlp": [
+          0,
+          4,
+          5
+        ],
+        "gru": [
+          10,
+          0,
+          2
+        ],
+        "tcn": [
+          0,
+          0,
+          0
+        ]
+      },
+      "seed_mean_ap_at_E_vs_0": {
+        "mlp": [
+          0.158,
+          0.157
+        ],
+        "gru": [
+          0.17,
+          0.166
+        ],
+        "tcn": [
+          0.153,
+          0.153
+        ]
+      },
+      "seed_mean_timely_rate": {
+        "mlp": 0.201,
+        "gru": 0.181,
+        "tcn": 0.22
+      },
+      "seed_mean_false_alarms_per_race": {
+        "mlp": 0.66,
+        "gru": 0.78,
+        "tcn": 0.82
+      },
+      "false_alarm_range": [
+        0.38,
+        0.95
+      ]
+    },
+    "test_2025_r13_24": {
+      "all_drivers": {
+        "races": 11,
+        "laps": 12354,
+        "changes": 301,
+        "paired_ap_stage_a_minus_v1": "7 of 9 tie; tcn s42 +0.015 [0.004, 0.031]; tcn s44 -0.008 [-0.017, -0.002]",
+        "seed_mean_ap_stage_a_vs_v1": {
+          "mlp": [
+            0.122,
+            0.115
+          ],
+          "gru": [
+            0.113,
+            0.113
+          ],
+          "tcn": [
+            0.109,
+            0.105
+          ]
+        }
+      },
+      "verstappen": {
+        "laps": 660,
+        "changes": 16,
+        "u1_outcomes": "27 of 27 failure (false-alarm limit)",
+        "false_alarms_stage_b": [
+          0.91,
+          2.09
+        ],
+        "false_alarms_stage_a": [
+          1.0,
+          1.82
+        ],
+        "false_alarms_v1": [
+          0.82,
+          1.55
+        ],
+        "seed_means_ap_f1_timely_fa": {
+          "mlp": {
+            "v1": [
+              0.175,
+              0.172,
+              0.0,
+              0.91
+            ],
+            "A": [
+              0.145,
+              0.181,
+              0.083,
+              1.12
+            ],
+            "B": [
+              0.146,
+              0.176,
+              0.125,
+              1.39
+            ]
+          },
+          "gru": {
+            "v1": [
+              0.195,
+              0.201,
+              0.083,
+              1.0
+            ],
+            "A": [
+              0.156,
+              0.202,
+              0.062,
+              1.58
+            ],
+            "B": [
+              0.16,
+              0.198,
+              0.125,
+              1.79
+            ]
+          },
+          "tcn": {
+            "v1": [
+              0.138,
+              0.197,
+              0.125,
+              1.24
+            ],
+            "A": [
+              0.135,
+              0.195,
+              0.146,
+              1.52
+            ],
+            "B": [
+              0.135,
+              0.168,
+              0.062,
+              1.48
+            ]
+          }
+        }
+      },
+      "d8": "no AP or F1 above 0.6"
+    }
+  },
+  "paper_replication_r1": {
+    "source": "reports/paper-replication/{R1.md,R1-test.json,R1-input-signal.json}",
+    "paper": {
+      "bilstm_f1": 0.81,
+      "bilstm_auc_pr": 0.879,
+      "where": "Sasikumar et al. 2025, Table 2 and Figure 9 legend"
+    },
+    "test_mean_precision_recall_f1_aucpr": {
+      "R0": [
+        0.138,
+        0.322,
+        0.189,
+        0.112
+      ],
+      "R1": [
+        0.698,
+        0.621,
+        0.656,
+        0.704
+      ],
+      "R1L": [
+        0.902,
+        0.902,
+        0.902,
+        0.948
+      ],
+      "R2": [
+        0.498,
+        0.566,
+        0.529,
+        0.548
+      ],
+      "R3": [
+        0.504,
+        0.593,
+        0.527,
+        0.609
+      ],
+      "R3L": [
+        0.929,
+        0.876,
+        0.901,
+        0.932
+      ],
+      "R4": [
+        0.956,
+        0.872,
+        0.912,
+        0.947
+      ]
+    },
+    "test_rows": {
+      "R0": 12354,
+      "R1_to_R3L": 12138,
+      "R4": "15418 rows, 453 positives, 74 races, row bootstrap"
+    },
+    "input_signal_validation": {
+      "rows": 10219,
+      "in_laps": 291,
+      "position_change_in_lap_vs_other": [
+        1.433,
+        -0.049
+      ],
+      "gap_ahead_change": [
+        -2.349,
+        0.149
+      ],
+      "rival_pits_2_change": [
+        1.292,
+        -0.035
+      ],
+      "position_shuffle_ap_drop": 0.694,
+      "r1_validation_ap": [
+        0.755,
+        0.775
+      ]
     }
   }
 }

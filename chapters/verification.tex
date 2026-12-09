@@ -8,7 +8,7 @@ w nich zablokowane. Używają one dwóch pełnych, wersjonowanych wyścigów
 z sezonu 2022 (Bahrajn i Arabia Saudyjska) oraz syntetycznych przypadków
 z celowo uszkodzonymi danymi. Tabela~\ref{tab:tests} pokazuje przykłady.
 Dla opisanej wersji kodu, obejmującej oba eksperymenty, ciągła integracja
-(GitHub Actions) uruchomiła 406 testów i kontrolę kodu Ruff z wynikiem
+(GitHub Actions) uruchomiła 476 testów i kontrolę kodu Ruff z wynikiem
 pozytywnym.
 
 \begin{table}[htbp]
@@ -29,10 +29,11 @@ Modele i panel & TCN nie zależy od późniejszych kroków. Predykcja nie czyta 
 \end{table}
 
 Niezależny przegląd kodu wykrył wyciek w liczeniu wjazdów rywali do
-alei, który poprawiono przed włączeniem zmiany. W eksperymencie~2 cechy
-wszystkich wejść (17 w porównaniu historycznym i 21 w badaniu kontekstu) przeliczono dla 200 losowych okrążeń
-Verstappena z bloku uczącego po obcięciu danych całej stawki do czasu $T$
-i otrzymano te same wartości. Zapisane predykcje przeliczono ponownie na
+alei, który poprawiono przed włączeniem zmiany. Dwa nowe wejścia
+eksperymentu~2 przeliczono dla 200 losowych okrążeń z bloku uczącego po
+obcięciu danych całej stawki do czasu $T$ i otrzymano te same wartości.
+Pętla uczenia etapu~B odtwarza dokładnie wagi zamrożonych sieci etapu~A,
+a żaden fold nie uczy się na sezonie, który ocenia. Zapisane predykcje przeliczono ponownie na
 progi i metryki. Audyt przed eksperymentem~2 wykazał też, że program
 predykcji eksperymentu~1 nie sprawdza, czy pliki wejściowe zgadzają się ze
 skrótami zapisanymi przy uczeniu. W zamrożonych przebiegach
@@ -49,7 +50,7 @@ na dziesięciu wyścigach walidacyjnych. Konfiguracje sieci wybrano na
 walidacji przy ziarnie 42, więc wyniki walidacyjne wybranych konfiguracji
 są zawyżone przez sam wybór. Przykładowo najlepsze strojenie TCN dało AP
 0,149, a średnia z trzech ziaren wyniosła 0,141. Wszystkie przebiegi pochodzą
-z jednej rewizji kodu~\cite{validation}.
+z jednej rewizji kodu.
 
 Przy odsetku dodatnich 0,028 stała prognoza osiąga AP 0,028. Regresja
 logistyczna uzyskuje 0,087, LightGBM 0,141, a sieci od 0,141 (TCN)
@@ -70,7 +71,7 @@ dla MLP i GRU nie daje w tych okrążeniach żadnych trafień.
 
 Po zamrożeniu konfiguracji, modeli i progów zespół zatwierdził jedną ocenę
 na zbiorze testowym, wykonaną raz z tej samej wersji kodu, bez ponownego
-uczenia lub strojenia~\cite{test}. Test obejmuje 11 wyścigów, 12\,354 próbek
+uczenia lub strojenia. Test obejmuje 11 wyścigów, 12\,354 próbek
 i 301 przykładów dodatnich (odsetek 0,024).
 Tabela~\ref{tab:results} podaje wyniki jako średnie z trzech ziaren.
 Fałszywe alarmy to okrążenia całej stawki z prognozą co najmniej równą
@@ -120,181 +121,214 @@ około 19 dla GRU i TCN). Okrążenia z SC i VSC mają w teście 8 przykładów
 dodatnich w 7 wyścigach, a wyścig o szczególnych regułach opon jest tylko
 jeden, więc dla tych grup nie wyciągamy wniosków.
 
-\section{Eksperyment 2: porównanie historyczne na danych z 2025 roku}
+\section{Eksperyment 2, etap A: walidacja na całej stawce}
 
-Sześć modeli porównania historycznego zamrożono razem z progami wybranymi w 2024 roku, a potem
-oceniono raz na okrążeniach Verstappena z rund 1--12 sezonu 2025~\cite{s2}.
-Blok ma 8 wyścigów, 482 okrążenia i 15 wymian opon (odsetek 0,031).
-Wszystkie modele oceniono na tych samych okrążeniach.
-Tabela~\ref{tab:s2} zestawia AP z wynikami zdarzeniowymi.
+Etap~A oceniono na tych samych 10 wyścigach walidacyjnych co
+eksperyment~1 (10\,415 okrążeń, 296 wymian). Średnia AP dziewięciu sieci
+wyniosła 0,1456 dla $k=3$ i 0,1442 dla $k=2$. Różnica jest dużo mniejsza
+niż rozrzut pojedynczych przebiegów (0,137--0,156), więc oba warianty są
+praktycznie równoważne, a $k=3$ wybrała ustalona reguła. Średnie AP
+z trzech ziaren w eksperymencie~1 i etapie~A wynoszą odpowiednio 0,150
+i 0,151 dla MLP, 0,147 i 0,142 dla GRU oraz 0,141 i 0,143 dla TCN.
+We wszystkich dziewięciu porównaniach parami z eksperymentem~1 przedział
+różnicy AP zawiera zero. Nowe wejścia nie zmieniły więc jakości rankingu
+na walidacji.
+
+\section{Eksperyment 2, etap B: foldy}
+
+Tabela~\ref{tab:n2b} zestawia wybrane liczby epok i wyniki na połączonych
+foldach (60 wyścigów, 3\,401 okrążeń, 103 wymiany). Dla pięciu z dziewięciu
+sieci najlepsza była epoka 0, czyli dostrajanie nie pomogło, a model
+etapu~B różni się od etapu~A tylko progiem. Tam, gdzie $E>0$, AP wzrosła
+najwyżej o 0,009 (GRU, ziarno 42: z 0,166 do 0,175). Krzywe AP są płaskie
+lub opadają po kilku epokach. Główną zmianą względem etapu~A jest więc
+próg, wybrany na 60 wyścigach Verstappena zamiast na 10 wyścigach całej
+stawki. Mimo to tylko jedna sieć (MLP, ziarno 44) miała na foldach
+najwyżej 0,5 fałszywego alarmu na wyścig.
 
 \begin{table}[htbp]
 \centering\small
-\caption{Eksperyment 2, porównanie historyczne: Verstappen, 2025 rundy 1--12 (8 wyścigów,
-15 wymian). Próg z 2024 roku. Alarmy według oceny epizodów.}
-\label{tab:s2}
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{lrrrrrrr}
+\caption{Eksperyment 2, etap B: wyniki na połączonych foldach (Verstappen,
+2022 -- 2025 runda 12). $E$ dla ziaren 42, 43 i 44; pozostałe kolumny to
+średnie z trzech ziaren.}
+\label{tab:n2b}
+\begin{tabular}{lcccc}
 \toprule
-Model & Próg & AP & F1 & Na czas & Wykryte & Pominięte & Fałszywe \\
+Sieć & $E$ & AP przy $E$ / przy 0 & Odsetek na czas & Fałsz. alarmy na wyścig \\
 \midrule
-Stała & 0,032 & 0,031 & 0,060 & 0 & 0 & 15 & 9 \\
-Regresja log., cała stawka & 0,175 & 0,173 & 0,074 & 0 & 2 & 13 & 1 \\
-Regresja log., Verstappen & 0,177 & 0,161 & 0,071 & 0 & 0 & 15 & 1 \\
-MLP, Verstappen & 0,134 & 0,207 & 0,083 & 0 & 0 & 15 & 3 \\
-Regresja log. + partner & 0,189 & 0,167 & 0,143 & 1 & 1 & 14 & 1 \\
-MLP + partner & 0,178 & 0,189 & 0,138 & 1 & 2 & 13 & 4 \\
+MLP & 0, 4, 5 & 0,158 / 0,157 & 0,201 & 0,66 \\
+GRU & 10, 0, 2 & 0,170 / 0,166 & 0,181 & 0,78 \\
+TCN & 0, 0, 0 & 0,153 / 0,153 & 0,220 & 0,82 \\
 \bottomrule
 \end{tabular}
 \end{table}
-
-\begin{table}[!htbp]
-\centering\small
-\caption{Eksperyment 2: różnice w porównaniach parami (pierwszy model minus
-drugi) z 95\% przedziałem z bootstrapu wyścigów (1000 losowań).}
-\label{tab:paired}
-\begin{tabular}{llll}
-\toprule
-Blok & Porównanie & $\Delta$ AP & $\Delta$ F1 \\
-\midrule
-2025, r.~1--12 & Reg. log. Verstappena -- cała stawka & $-0{,}013$ [$-0{,}105$; $0{,}083$] & $-0{,}003$ [$-0{,}019$; $0{,}003$] \\
- & Reg. log. + partner -- bez & $+0{,}006$ [$-0{,}024$; $0{,}060$] & $+0{,}071$ [$0{,}000$; $0{,}211$] \\
- & MLP + partner -- bez & $-0{,}018$ [$-0{,}152$; $0{,}003$] & $+0{,}055$ [$-0{,}013$; $0{,}273$] \\
-\midrule
-2024 & Reg. log. + historia -- bazowa & $+0{,}001$ [$-0{,}003$; $0{,}006$] & $+0{,}010$ [$0{,}000$; $0{,}043$] \\
- & MLP + historia -- bazowy & $-0{,}015$ [$-0{,}050$; $0{,}009$] & $-0{,}006$ [$-0{,}103$; $0{,}105$] \\
- & Reg. log. + ruch -- bazowa & $-0{,}000$ [$-0{,}035$; $0{,}053$] & $+0{,}047$ [$-0{,}084$; $0{,}161$] \\
- & MLP + ruch -- bazowy & $-0{,}019$ [$-0{,}064$; $0{,}034$] & $+0{,}040$ [$-0{,}083$; $0{,}136$] \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-AP wszystkich modeli poza stałą prognozą jest kilkukrotnie wyższa od
-odsetka wymian, ale przy wybranych progach modele prawie nie ostrzegają
-na czas. MLP Verstappena ma najwyższe AP (0,207), ale nie wykrył żadnej
-wymiany. Wszystkie jego dziewięć alarmów okrążeniowych przypadło na Monako
-i żaden epizod nie pasował do dwóch tamtejszych wymian. Oba wykrycia
-regresji całej stawki były o jedno okrążenie spóźnione. Modele z kontekstem
-partnera dały po jednym alarmie na czas. Modele uczone mają mało
-fałszywych alarmów: od 1 do 4 w ośmiu wyścigach, czyli najwyżej 0,5 na wyścig dla jednego
-kierowcy. Ta liczba nie jest porównywalna z fałszywymi alarmami
-eksperymentu~1, liczonymi po okrążeniach całej stawki.
-
-W porównaniach parami (tabela~\ref{tab:paired}) wszystkie przedziały
-ufności różnicy AP i F1 zawierają zero. Specjalizacja ani kontekst
-partnera nie dały więc rozstrzygniętej poprawy. Kontekst partnera
-w regresji logistycznej zwiększył precyzję alarmów okrążeniowych
-o 0,077 (przedział od 0,014 do 0,158), a w MLP dodał 0,375 fałszywego
-alarmu okrążeniowego na wyścig (od 0,125 do 0,750). Jedno wykrycie na czas
-to zbyt mało, by ocenić przydatność alarmu. AP i wyniki zdarzeniowe
-ustawiają modele w innej kolejności, więc trzeba podawać obie miary.
-
-AP nie należy porównywać wprost z eksperymentem~1. Populacja to jeden
-kierowca zamiast całej stawki, blok uczący obejmuje lata 2022--2023,
-a odsetek wymian jest inny. Rundy 1--12 sezonu 2025 były już walidacją
-eksperymentu~1, więc wynik opisuje przeniesienie modelu na późniejszy
-okres w tym samym archiwum, a nie ocenę na nowych danych.
-
-\section{Eksperyment 2: kontekst wyścigu na danych rozwojowych 2024}
-
-Badanie kontekstu dodało do modeli Verstappena historię potwierdzonych wymian
-albo ruch na torze i porównało je z modelami bazowymi tej samej rodziny na
-okrążeniach z 2024 roku~\cite{s3}. Blok ma 19 wyścigów, 1\,046 okrążeń
-i 28 wymian (odsetek 0,027). Ten sam blok wybierał epoki i progi, więc
-wyniki są rozwojowe i zawyżone przez wybór. Badanie kontekstu nie używało
-danych z 2025 roku.
-
-\begin{table}[!htbp]
-\centering\small
-\caption{Eksperyment 2, badanie kontekstu: Verstappen, 2024 (19 wyścigów, 28 wymian),
-blok wyboru progów i epok. Alarmy według oceny epizodów.}
-\label{tab:s3}
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{lrrrrrrrr}
-\toprule
-Model & Próg & AP & F1 & Na czas & Wykryte & Pominięte & Fałszywe & Śr. błąd \\
- & & & & & & & & (okr.) \\
-\midrule
-Regresja log. bazowa & 0,177 & 0,170 & 0,264 & 3 & 8 & 20 & 1 & 1,25 \\
-\quad + historia & 0,178 & 0,171 & 0,275 & 3 & 8 & 20 & 1 & 1,13 \\
-\quad + ruch na torze & 0,268 & 0,169 & 0,311 & 7 & 9 & 19 & 2 & 0,33 \\
-MLP bazowy & 0,134 & 0,195 & 0,286 & 3 & 7 & 21 & 0 & 1,29 \\
-\quad + historia & 0,198 & 0,180 & 0,280 & 2 & 7 & 21 & 0 & 1,43 \\
-\quad + ruch na torze & 0,243 & 0,176 & 0,326 & 7 & 9 & 19 & 1 & 0,44 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Licznik potwierdzonych wymian różnił się od licznika przejść \code{Stint}
-tylko na 82 z 1\,873 okrążeń uczących i na 20 z 1\,046 okrążeń z 2024 roku.
-Przykładem jest Grand Prix Arabii Saudyjskiej 2022: po przejeździe karnym
-Zhou numer \code{Stint} wzrósł, a wiek twardych opon rósł dalej. Brak pozycji
-wykluczył z cechy ruchu na torze 1,5\% zjazdów rywali w bloku uczącym
-i 1,3\% w 2024 roku.
-
-Historia wymian prawie nie zmieniła wyników, co zgadza się z małą liczbą
-okrążeń, na których oba liczniki się różnią. Ruch na torze zwiększył
-liczbę alarmów na czas z 3 do 7 w obu rodzinach modeli i zmniejszył
-średni błąd czasu (tabela~\ref{tab:s3}, ostatnia kolumna: średnia wartość
-bezwzględna różnicy okrążeń). Modele wykryły 9 z 28 wymian, a 19 pominęły.
-Fałszywe alarmy wzrosły do 2 dla regresji logistycznej i do 1 dla MLP
-w 19 wyścigach. W Hiszpanii, Austrii i Singapurze modele bazowe ostrzegały
-dwa okrążenia za wcześnie, a modele z ruchem na torze okrążenie później,
-czyli na czas. Ich progi są jednak wyższe, więc część tego przesunięcia
-może wynikać z późniejszego przekroczenia progu, a nie z nowych cech.
-Wszystkie przedziały ufności różnic AP i F1 zawierają zero
-(tabela~\ref{tab:paired}).
-
-W żadnym bloku i żadnej grupie okrążeń AP ani F1 nie przekroczyło 0,6,
-więc procedura audytu wycieku nie została uruchomiona.
 
 \section{Eksperyment 2: jednorazowa ocena na rundach 13--24 sezonu 2025}
 \label{sec:v2test}
 
-Zamrożonych kandydata i modele porównawcze oceniono raz na okrążeniach
-Verstappena z rund 13--24 sezonu 2025, zgodnie z planem
-z punktu~\ref{sec:v2plan}~\cite{u4}. Na 12 startów kwalifikuje się
-11 wyścigów. Deszczowe Grand Prix Belgii wykluczono. Blok ma 660 okrążeń
-i 16 wymian opon (odsetek 0,024). Liczności zapisano przed wczytaniem
-modeli. Tabela~\ref{tab:v2test} zestawia wyniki.
+Zamrożone sieci etapów A i B oceniono raz, zgodnie z planem
+z podrozdziału~\ref{sec:v2plan}. Blok testowy to 11 wyścigów, 12\,354
+okrążenia i 301 wymian całej stawki, w tym 660 okrążeń i 16 wymian
+Verstappena. Dla sieci etapów A i B AP ani F1 nie przekroczyły 0,6 w żadnej grupie okrążeń.
+
+\textbf{Cała stawka.} Średnia AP etapu~A i eksperymentu~1 wynosi 0,122
+i 0,115 dla MLP, 0,113 i 0,113 dla GRU oraz 0,109 i 0,105 dla TCN.
+Siedem z dziewięciu porównań parami to remisy. Pozostałe dwa wskazują
+przeciwne kierunki dla tej samej architektury: TCN z ziarnem 42 jest
+lepszy w etapie~A ($+0{,}015$, przedział od 0,004 do 0,031), a z ziarnem 44
+gorszy ($-0{,}008$, od $-0{,}017$ do $-0{,}002$). Wejścia opisujące sytuację
+w wyścigu nie zmieniły więc jakości rankingu, tak jak na walidacji.
 
 \begin{table}[htbp]
 \centering\small
-\caption{Eksperyment 2, ocena końcowa: Verstappen, 2025 rundy 13--24
-(11 wyścigów, 16 wymian). Progi z 2024 roku. AP z 95\% przedziałem
-z bootstrapu wyścigów. Wykr., Pomin., Spóźn. i Fałsz.: wykryte, pominięte, spóźnione
-o okrążenie i fałszywe alarmy według oceny epizodów.}
+\caption{Eksperyment 2, ocena końcowa: okrążenia Verstappena, 2025 rundy
+13--24 (11 wyścigów, 16 wymian). Średnie z ziaren 42--44, każda sieć
+przy własnym zamrożonym progu. Fałszywe alarmy według oceny epizodów.}
 \label{tab:v2test}
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{lrlrrrrrr}
+\begin{tabular}{llcccc}
 \toprule
-Model & Próg & AP [95\%] & Na czas & Wykr. & Pomin. & Spóźn. & Fałsz. & Fałsz./wyśc. \\
+Sieć & Wariant & AP & F1 & Odsetek na czas & Fałsz. alarmy na wyścig \\
 \midrule
-Kandydat: reg. log. + ruch & 0,268 & 0,128 [0,098; 0,272] & 3 & 6 & 10 & 3 & 4 & 0,36 \\
-Reg. log., Verstappen & 0,177 & 0,159 [0,123; 0,316] & 3 & 3 & 13 & 0 & 4 & 0,36 \\
-Reg. log., cała stawka & 0,175 & 0,172 [0,110; 0,340] & 1 & 3 & 13 & 1 & 6 & 0,55 \\
-Stała & 0,032 & 0,024 [0,019; 0,030] & 0 & 0 & 16 & 0 & 11 & 1,00 \\
+MLP & eksperyment 1 & 0,175 & 0,172 & 0,000 & 0,91 \\
+ & etap A & 0,145 & 0,181 & 0,083 & 1,12 \\
+ & etap B & 0,146 & 0,176 & 0,125 & 1,39 \\
+\midrule
+GRU & eksperyment 1 & 0,195 & 0,201 & 0,083 & 1,00 \\
+ & etap A & 0,156 & 0,202 & 0,062 & 1,58 \\
+ & etap B & 0,160 & 0,198 & 0,125 & 1,79 \\
+\midrule
+TCN & eksperyment 1 & 0,138 & 0,197 & 0,125 & 1,24 \\
+ & etap A & 0,135 & 0,195 & 0,146 & 1,52 \\
+ & etap B & 0,135 & 0,168 & 0,062 & 1,48 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Kandydat i regresja logistyczna Verstappena zapowiedziały na czas po
-3 z 16 wymian, a regresja całej stawki 1. Różnica odsetka alarmów na czas
-względem modelu Verstappena wynosi 0,000 (przedział 97,5\%: od $-0{,}290$
-do $+0{,}323$), a względem regresji całej stawki $+0{,}125$ (od $-0{,}167$
-do $+0{,}400$). Oba przedziały zawierają zero, a kandydat ma 0,36
-fałszywego alarmu na wyścig, czyli mieści się w limicie 0,5. Według
-ustalonych reguł oba porównania kończą się \textbf{remisem}.
+\textbf{Verstappen.} Wszystkie 27 porównań kończą się \textbf{porażką}.
+Każda sieć porównywana przekracza limit 0,5 fałszywego alarmu na wyścig:
+etap~B od 0,91 do 2,09, etap~A od 1,00 do 1,82. Rozstrzyga sam limit,
+bo żaden przedział różnicy odsetka alarmów na czas nie ma dolnej granicy
+powyżej zera, więc i bez limitu nie byłoby sukcesu. Na 16 wymianach
+sieci etapów A i B zapowiadały na czas od 0 do 3 wymian na ziarno, a sieci
+eksperymentu~1 od 0 do 4. Średnie odsetki
+alarmów na czas wynoszą 0,00--0,15 we wszystkich trzech wariantach
+(tabela~\ref{tab:v2test}). Przy zamrożonych progach w limicie nie mieści
+się też żadna sieć eksperymentu~1 (0,82--1,55). Średnia AP Verstappena
+jest w etapach A i B niższa niż w eksperymencie~1, ale przedziały przy
+16 wymianach mocno się nakładają.
 
-Kandydat wykrył najwięcej wymian (6 z 16), ale trzy wykrycia były
-spóźnione o jedno okrążenie, więc nie liczą się jako alarmy na czas.
-Ma też najniższe AP spośród trzech uczonych modeli. Wszystkie
-przedziały różnic AP, F1 i miar zdarzeniowych z 95\% bootstrapu
-zawierają zero. Na przykład $\Delta$AP kandydata względem modelu
-Verstappena wynosi $-0{,}031$ (od $-0{,}101$ do $0{,}052$). Grand Prix
-Kataru, jedyny wyścig o szczególnych regułach opon (56 okrążeń,
-2 wymiany), mieści się w wyniku łącznym. Żaden uczony model nie dał tam
-alarmu ani nie wykrył żadnej z dwóch wymian. Wśród zjazdów Verstappena
-w ocenianych wyścigach nie było wizyt bez rozstrzygniętej wymiany opon.
-AP ani F1 nie przekroczyło 0,6 w żadnej grupie okrążeń, a kontrola
-przyczynowości na 200 losowych okrążeniach potwierdziła cechy.
+Fałszywe alarmy są głównym problemem. Na foldach próg etapu~B dawał
+0,38--0,95 fałszywego alarmu na wyścig, a na wyścigach testowych każda
+sieć etapu~B przekroczyła 0,9. Dostrajanie dla jednego kierowcy prawie
+nie zmieniło sieci, a nowe wejścia nie poprawiły rankingu. Eksperyment~2
+nie wykazał więc, że sytuacja w wyścigu lub dostrajanie poprawiają sieci.
+
+\section{Porównanie z protokołem artykułu}
+\label{sec:paper}
+
+Sasikumar i in.~\cite{sasikumar2025} raportują F1 0,81 i AUC-PR 0,88,
+a nasze sieci w eksperymencie~1 osiągają na teście F1 około 0,19 i AP
+około 0,11. Aby sprawdzić, czy różnicę tworzy protokół oceny, czy
+słabsze sieci, dodawaliśmy elementy protokołu artykułu po jednym,
+na naszym podziale (uczenie 2022--2024, test 2025 rundy 13--24),
+z ziarnami 42--44. To badanie protokołu, a nie nowy model, i nie
+powtarza artykułu jeden do jednego (inne sezony, wejścia i biblioteka).
+
+\begin{itemize}
+\item \textbf{R0}: zamrożona sieć GRU eksperymentu~1, nasze pytanie
+(wymiana na okrążeniu $t+1$).
+\item \textbf{R1}: ta sama sieć GRU uczona na zmiennej docelowej artykułu:
+wiersz okrążenia $t$ jest dodatni, gdy $t$ jest okrążeniem zjazdowym.
+Wejścia pozostają wejściami eksperymentu~1, w których czas okrążenia
+zjazdowego jest zamaskowany (rozdział~\ref{ch:data}).
+\item \textbf{R1L}: R1 z dwoma wejściami artykułu: surowym czasem
+okrążenia $t$ w sekundach (także zjazdowego) i jego zmianą względem
+okrążenia $t-1$.
+\item \textbf{R2}: R1 z procedurą uczenia artykułu: losowe 20\% okien
+z wyścigów uczących jako walidacja, nadpróbkowanie klasy dodatniej
+metodą SMOTE do liczności klasy ujemnej i wagi klas 1:3.
+\item \textbf{R3}: R2 z siecią artykułu, trzywarstwową Bi-LSTM
+(256, 128 i 64 jednostki) na oknie 10 okrążeń, z jej ustawieniami
+uczenia. \textbf{R3L}: R3 z dwoma wejściami czasu okrążenia.
+\item \textbf{R4}: R3L, ale testem jest losowe 20\% okien ze wszystkich
+wyścigów 2022--2025, więc test pochodzi z tych samych wyścigów co
+uczenie.
+\end{itemize}
+
+Ramiona R1--R3L zamrożono przed odczytem wyścigów testowych, a ocenę
+wykonano raz po pisemnej zgodzie. Wartości powyżej 0,6 nie zatrzymały
+tego badania, bo są właśnie mierzonym skutkiem protokołu. Tabela~\ref{tab:r1}
+podaje wyniki, a tabela~\ref{tab:r1steps} zmiany między ramionami.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Porównanie z protokołem artykułu: wyniki testowe (średnie
+z ziaren 42--44, każde przy własnym progu z walidacji).}
+\label{tab:r1}
+\begin{tabular}{llrrrr}
+\toprule
+Ramię & Wiersze testowe & Precyzja & Czułość & F1 & AUC-PR \\
+\midrule
+R0 & 2025 r.~13--24 (12\,354) & 0,138 & 0,322 & 0,189 & 0,112 \\
+R1 & 2025 r.~13--24 (12\,138) & 0,698 & 0,621 & 0,656 & 0,704 \\
+R1L & jak R1 & 0,902 & 0,902 & 0,902 & 0,948 \\
+R2 & jak R1 & 0,498 & 0,566 & 0,529 & 0,548 \\
+R3 & jak R1 & 0,504 & 0,593 & 0,527 & 0,609 \\
+R3L & jak R1 & 0,929 & 0,876 & 0,901 & 0,932 \\
+R4 & losowe okna, 74 wyścigi (15\,418) & 0,956 & 0,872 & 0,912 & 0,947 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Zmiana średniego F1 i AUC-PR po dodaniu jednego elementu
+protokołu (test).}
+\label{tab:r1steps}
+\begin{tabular}{llrr}
+\toprule
+Krok & Dodany element & $\Delta$F1 & $\Delta$AUC-PR \\
+\midrule
+R0 $\to$ R1 & zmienna docelowa artykułu & $+0{,}467$ & $+0{,}592$ \\
+R1 $\to$ R1L & surowy czas okrążenia (GRU) & $+0{,}246$ & $+0{,}244$ \\
+R1 $\to$ R2 & losowa walidacja, SMOTE, wagi 1:3 & $-0{,}128$ & $-0{,}156$ \\
+R2 $\to$ R3 & sieć Bi-LSTM & $-0{,}001$ & $+0{,}060$ \\
+R3 $\to$ R3L & surowy czas okrążenia (Bi-LSTM) & $+0{,}374$ & $+0{,}323$ \\
+R3L $\to$ R4 & losowy test z wyścigów uczących & $+0{,}011$ & $+0{,}016$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Największą zmianę daje sama zmienna docelowa: ta sama sieć GRU na tych
+samych 11 wyścigach przechodzi od F1 0,189 do 0,656. Surowy czas
+okrążenia, który na okrążeniu zjazdowym obejmuje wolny wjazd do alei,
+dodaje jeszcze około 0,25 F1 dla GRU i 0,37 dla Bi-LSTM, do poziomu
+około 0,90. To więcej niż 0,81 w artykule, i to na wyścigach późniejszych
+niż okres uczenia. SMOTE z wagami klas i losową walidacją obniżył F1,
+a Bi-LSTM nie poprawił F1 względem GRU. Losowy test (R4) dodał tylko
+0,011 F1, ale R4 ma inne wiersze testowe, a jego przedziały pochodzą
+z losowania wierszy, nie wyścigów, więc nie są porównywalne z resztą.
+
+Pozostało pytanie, dlaczego R1 osiąga F1 0,66 bez czasu okrążenia. Na
+walidacji (2025, rundy 1--12; 10\,219 okrążeń, w tym 291 zjazdowych)
+porównaliśmy zmianę każdego wejścia z okrążenia $t-1$ na $t$ i sprawdziliśmy,
+jak spada AP sieci R1 po przetasowaniu wartości jednego wejścia
+z okrążenia $t$ między wierszami. Kierowca, który zjeżdża na końcu
+okrążenia $t$, przecina linię pomiaru czasu w alei, wolniej niż samochody
+wokół. Na okrążeniu zjazdowym traci średnio 1,43 pozycji (na pozostałych
+okrążeniach $-0{,}05$), a luka do samochodu przed nim maleje o 2,35~s
+(na pozostałych rośnie o 0,15~s). Przetasowanie pozycji z okrążenia $t$
+obniża AP sieci R1 o 0,69 (AP bez przetasowania 0,755--0,775). Liczba
+rywali, którzy zjechali w ostatnich dwóch okrążeniach, rośnie na
+okrążeniu zjazdowym o 1,29, bo zjazdy występują falami. Wiek opon
+i liczba zjazdów mówią, że zjazd się zbliża, ale nie wskazują okrążenia.
+Ich duże spadki AP po przetasowaniu są częściowo artefaktem, bo
+tasowanie tylko ostatniego kroku tworzy w oknie skoki, których sieć
+nigdy nie widziała.
+
+Zmienna docelowa artykułu pozwala więc sieci zobaczyć zjazd, który już
+się odbywa: w pozycji, lukach i czasie okrążenia. Różnica między
+F1 0,81 w artykule a około 0,19 w naszym eksperymencie wynika z pytania,
+a nie ze słabszych sieci. Gdy zadajemy pytanie artykułu z jego wejściami,
+nasze sieci osiągają podobne lub lepsze wyniki. Przewidzenie zmiany opon
+okrążenie wcześniej to inne i dużo trudniejsze zadanie.

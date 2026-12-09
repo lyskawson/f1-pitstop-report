@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "updated_on": "2026-12-08",
-  "source_main_sha": "4b8600c762bc4aea5abc9c8a28ad5043f048b730",
-  "previous_source_main_sha": "eaa4cd867e12ec9fb662b637cbbbd415fb240a13",
-  "source_read_method": "Read-only git show of the clean application checkout at the accepted main SHA (equal to live origin/main, no open PRs). U1-U4 evidence read from reports/single-driver-v2/ at that SHA. No application tests, training, study runs or evaluation were run by the report update.",
+  "updated_on": "2026-12-09",
+  "source_main_sha": "f75499581a5d4e14bc1a0cec30bf07ba7e4a4111",
+  "previous_source_main_sha": "4b8600c762bc4aea5abc9c8a28ad5043f048b730",
+  "source_read_method": "Read-only reads of the clean application checkout at the accepted main SHA (equal to live origin/main, no open PRs). N1, N2 and R1 evidence read from reports/single-driver-v2/, reports/experiment2-n2/ and reports/paper-replication/ at that SHA. The paper PDF (Sasikumar et al. 2025) was read for its published values. No application tests, training, study runs or evaluation were run by the report update.",
   "report_repository": "https://github.com/lyskawson/f1-pitstop-report",
-  "previous_report_commit": "3ae6c621441a8168d34c2634f4fef25bbeddfe45",
+  "previous_report_commit": "a8d4aa019958a16171256a1e9fe60b824f336bac",
   "template": {
     "name": "Sieci_neuronowe_projekt",
     "title_page_preserved": true,
@@ -34,45 +34,53 @@
     "S3 confirmed stop history and nearby rival pit context (2024 development comparison)",
     "U1 unseen-evaluation protocol (AGREED) and U2 reproduction of the S2/S3 artifacts and freeze (gate b)",
     "U3 single-run test runner with exact equivalence on 2024 and 2025 rounds 1-12",
-    "U4 single scoring of the experiment 2 test block, 2025 rounds 13-24 (both comparisons tie)"
+    "U4 single scoring of the experiment 2 test block, 2025 rounds 13-24 (both comparisons tie)",
+    "N1 networks trained from scratch on Verstappen (single test, D8 audit)",
+    "D13 experiment 2 networks: N2a Stage A (all drivers + race situation, k=3) and N2b Stage B (Verstappen fine-tuning, leave-one-season-out CV)",
+    "N2 single test on 2025 rounds 13-24 (all-driver AP 7 of 9 tie; Verstappen 27 of 27 U1 failures on the false-alarm limit)",
+    "D1 dashboard rebuilt around the two experiments (Start, experiment 1, experiment 2 tabs)",
+    "R1 paper-protocol comparison (R0-R4, R1L/R3L amendment, single test, validation input-signal check)"
   ],
   "unresolved_questions": [
     "Streamlit Community Cloud deployment remains unverified",
     "Final README/runbook consolidation, Colab notebook and offline end-to-end reproduction (T14) not on main",
-    "Dashboard shows only the v1 demo pack; no v2 view",
+    "Race replay on a track map (T13c) not done",
     "Formal human acceptance of the data-v1 snapshot is not recorded in the sources read",
-    "Unresolved continuous-tyre visits remain omitted from labels and history by design (none occurred in the experiment 2 test block)",
-    "The D4 approval for the experiment 2 test names one teammate; the other two did not sign it"
+    "Unresolved continuous-tyre visits remain omitted from labels and history by design",
+    "The experiment 2 test block (2025 rounds 13-24) was seen by the team before N2 (v1, U4, N1); stated in the PDF",
+    "The N2 and R1 test approvals each name one teammate; the other two did not sign them"
   ],
   "model_training_performed_by_report_update": false,
   "application_validation_metrics_reported": true,
   "application_locked_test_evaluated": true,
-  "locked_test_note": "Experiment 1 test evaluated once (T12, approval in reports/test-v1-freeze.json). Experiment 2 test (the same 2025 rounds 13-24) scored once in U4 under reports/single-driver-v2/U4-approval.json, after the U2 freeze. The report update only quotes saved reports and evaluated nothing.",
+  "locked_test_note": "Experiment 1 test evaluated once (T12). Experiment 2 networks scored once on the same 2025 rounds 13-24 in N2 (approval reports/experiment2-n2/N2-approval.json, marker N2-test-started.json); earlier N1 and U4 scored once each. R1 scored once (reports/paper-replication/R1-approval.json). The report update only quotes saved reports and evaluated nothing.",
   "results_source": [
     "reports/validation-v1.md/json and reports/test-v1.md/json (experiment 1, unchanged)",
-    "demo/metadata.json (pack facts)",
-    "reports/single-driver-v2/cohort-audit.md, S1.md, S2.md, S3.md and their JSON evidence (experiment 2)",
+    "reports/single-driver-v2/cohort-audit.md, S1.md, S2.md, S3.md, U4.md, N1.md (experiment 2 history, short)",
+    "reports/experiment2-n2/N2a.md, N2b.md, N2.md and JSON (experiment 2 networks and test)",
+    "reports/paper-replication/R1.md, R1-test.json, R1-input-signal.json (paper comparison)",
     "docs/handoff/HANDOFF.md and accepted-work.md (dataset sample counts, T3 audit counts)",
-    "reports/single-driver-v2/U1-protocol.md, U2-freeze.json, U2-reproduction.json, U3.md, U4.md, U4-test.json (experiment 2 final evaluation)",
-    "GitHub Actions run 48147741644 on 4b8600c762bc4aea5abc9c8a28ad5043f048b730 (406 tests passed)"
+    "app/screenshots/experiment2.png (Figure 3.2, cropped; evidence/provenance.json figures)",
+    "Sasikumar et al. 2025 PDF: Bi-LSTM F1 0.81 (Table 2), AUC-PR 0.879 (Figure 9), data 2020-2024 and final eight 2024 races as test (Section 3)",
+    "GitHub Actions run 48377649312 on f75499581a5d4e14bc1a0cec30bf07ba7e4a4111 (476 tests passed)"
   ],
   "compilation": {
     "status": "built locally, no errors, no LaTeX/BibTeX warnings, no overfull boxes",
     "toolchain": "TeX Live 2026 basic (pdfLaTeX + BibTeX) on macOS; xurl installed with tlmgr --usermode and abbrvurl.bst (urlbst 0.9.1) copied from CTAN into TEXMFHOME. Standard TeX Live/Overleaf already include both.",
     "command": "pdflatex, bibtex, pdflatex, pdflatex with -output-directory=build",
-    "pages": 18,
-    "pdf_sha256": "4cacac6aae60abf7e3cc091f11b3a20b08d5902820925cb45348eb87d1d13ee9",
+    "pages": 20,
+    "pdf_sha256": "ab2baafbf694ff647de141edd06d2f20782f066a51cff433567eb3ce03cb3c8f",
     "pdf_note": "Executor build of the committed sources; pdfLaTeX embeds the build time, so rebuilt PDFs differ in hash",
     "source_zip": "git archive of the report commit; rebuilt from a clean extraction before publication"
   },
   "visual_check": {
     "status": "performed",
-    "method": "All 18 pages rendered with pdftoppm at 70 dpi and inspected: title page, abstract, contents, all tables (2.1, 2.2, 3.1, 4.1-4.6, 5.1), figure 3.1, Polish glyphs, bibliography (11 entries) and cross-references. Narrowed the new Table 4.6 to remove a 58.7 pt overfull box before publication. The 2024 rule check from U3 is not reported as evidence."
+    "method": "All 20 pages rendered with pdftoppm at 70 dpi and inspected: title page, abstract, contents, all tables (2.1, 2.2, 3.1, 4.1-4.6, 5.1), figures 3.1 and 3.2, Polish glyphs, bibliography (3 entries) and cross-references. Fixed the figure caption colour and made float-only pages stack from the top (latex-settings.tex) to remove a half-empty page."
   },
   "publication": {
     "status": "see report repository main after this commit",
-    "report_repository_main_before": "3ae6c621441a8168d34c2634f4fef25bbeddfe45",
-    "authorization": "Standing authorization for report updates and publication after the brief checks (application PROJECT_STATE.md and docs/handoff/prompts/update-report-u4.md)"
+    "report_repository_main_before": "a8d4aa019958a16171256a1e9fe60b824f336bac",
+    "authorization": "Standing authorization for report updates and publication after the brief checks (docs/handoff/prompts/update-report-n2.md)"
   },
   "next_user_step": "Orchestrator: verify the report commit and PDF and move the application submodule pointer. Optional: import the source ZIP into Overleaf (main.tex, pdfLaTeX).",
   "structure": [
@@ -84,6 +92,6 @@
     "Dyskusja i wnioski"
   ],
   "font_or_margins_changed": false,
-  "narrative_policy": "Continuous academic project account in Polish that grows with completed work; no code SHA/date snapshot preface or editorial process prose in the PDF. Exact provenance stays in maintenance files. Neutral impersonal descriptions, omit personal account/authentication details, prefer short full sentences. Every result number comes from reports/validation-v1, reports/test-v1, demo/metadata.json (pack facts) or reports/single-driver-v2 of the application at the source SHA; experiments 1 and 2 are reported separately with their block and population; dataset sample counts come from the handoff files.",
-  "study_checkpoint_sha": "ba12e3224b6594db70d1f78af4bd88f9f5c3cbb0"
+  "narrative_policy": "Continuous academic project account in Polish that grows with completed work; no code SHA/date snapshot preface or editorial process prose in the PDF. Exact provenance stays in maintenance files. Neutral impersonal descriptions, omit personal account/authentication details, prefer short full sentences. Every result number comes from reports/validation-v1, reports/test-v1, demo/metadata.json (pack facts) reports/single-driver-v2, reports/experiment2-n2 or reports/paper-replication of the application at the source SHA; experiments 1 and 2 are reported separately with their block and population; dataset sample counts come from the handoff files. The bibliography cites only external works (paper, FastF1, F1DB); the repository URL is on the title page.",
+  "study_checkpoint_sha": "f75499581a5d4e14bc1a0cec30bf07ba7e4a4111"
 }

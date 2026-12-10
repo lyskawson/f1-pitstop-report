@@ -10,7 +10,7 @@ networks on all drivers with two race-situation inputs) and Stage B
 (fine-tuning on Verstappen with leave-one-season-out CV), tested once on
 2025 rounds 13–24. The paper comparison (R1) adds the paper's protocol step
 by step. Open work: deployment verification, race replay (T13c) and the
-final README/Colab.
+final README (the Colab notebook was dropped on 2026-12-10: the supervisor asked for the GitHub repository).
 The PDF was built locally (20 pages) and every page was inspected.
 
 ## Update summary (2026-12-10, race replay tab)

@@ -40,7 +40,8 @@
     "N2 single test on 2025 rounds 13-24 (all-driver AP 7 of 9 tie; Verstappen 27 of 27 U1 failures on the false-alarm limit)",
     "D1 dashboard rebuilt around the two experiments (Start, experiment 1, experiment 2 tabs)",
     "R1 paper-protocol comparison (R0-R4, R1L/R3L amendment, single test, validation input-signal check)",
-    "D2 dashboard tab for the paper-protocol comparison (application PR #65, main e44f23c; described in 3.7 only)"
+    "D2 dashboard tab for the paper-protocol comparison (application PR #65, main e44f23c; described in 3.7 only)",
+    "T13c race replay tab (application PR #68, main 447e296; described in 3.7 only)"
   ],
   "unresolved_questions": [
     "Streamlit Community Cloud deployment remains unverified",

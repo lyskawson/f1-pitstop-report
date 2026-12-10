@@ -237,9 +237,10 @@ Panel w~Streamlit czyta wyłącznie gotowe predykcje, bez PyTorch, LightGBM
 i~FastF1, i~niczego nie przelicza. Trzy paczki danych zawierają wyniki
 oceny testowej: zapisane przebiegi eksperymentu~1 na wszystkich
 11 wyścigach testowych, sieci etapów A~i~B na okrążeniach Verstappena
-oraz warianty porównania z~protokołem artykułu. Każda paczka ma skróty
-SHA-256, a~eksport sprawdza, że jej liczby zgadzają się z~raportami
-oceny. Panel ma cztery zakładki po polsku.
+oraz warianty porównania z~protokołem artykułu. Czwarta paczka zawiera
+czasy okrążeń, pozycje i~zjazdy całej stawki w~tych 11 wyścigach. Każda
+paczka ma skróty SHA-256, a~eksport sprawdza, że jej liczby zgadzają się
+z~raportami oceny. Panel ma pięć zakładek po polsku.
 
 \begin{itemize}
 \item \textbf{Start} wyjaśnia, co jest prognozowane, opisuje oba
@@ -254,6 +255,12 @@ wyników sieci na 11 wyścigach testowych (rysunek~\ref{fig:dashboard}).
 kierowcy, wariantu i~ziarna pokazuje prognozę oraz pozycję i~surowy czas
 okrążenia, więc widać, że w~wariantach artykułu prognoza rośnie dopiero
 na okrążeniu zjazdowym, gdy kierowca traci pozycje w~alei.
+\item \textbf{Odtworzenie wyścigu} odtwarza wybrany wyścig testowy:
+każdy samochód jest kropką na umownej pętli, a~jego położenie wynika
+z~interpolacji czasów okrążeń, nie z~telemetrii ani prawdziwego kształtu
+toru. Obok pojawiają się prognozy wybranej sieci eksperymentu~2 dla
+Verstappena, każda dopiero po zakończeniu okrążenia, którego dotyczy,
+a~klasa alarmu dopiero po zjeździe lub końcu wyścigu.
 \end{itemize}
 
 Górny panel wykresu przedstawia prognozę dla okrążenia $t+1$, zamrożony

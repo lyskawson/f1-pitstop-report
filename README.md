@@ -13,6 +13,12 @@ by step. Open work: deployment verification, race replay (T13c) and the
 final README/Colab.
 The PDF was built locally (20 pages) and every page was inspected.
 
+## Update summary (2026-12-10, race replay tab)
+
+- Section 3.7 and the completion table describe the fifth dashboard tab,
+  the race replay (application T13c, PR #68, main `447e296`). Non-breaking
+  spaces tie single-letter words to the next word. No result changed.
+
 ## Update summary (2026-12-10, accepted; dashboard tab and bibliography)
 
 - The team accepted the 2026-12-09 report (arkregiel, 2026-12-10). Small

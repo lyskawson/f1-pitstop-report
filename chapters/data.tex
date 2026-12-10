@@ -1,94 +1,94 @@
-\Chapter{Dane i przygotowanie zbioru}
+\Chapter{Dane i~przygotowanie zbioru}
 \label{ch:data}
 
-\section{Źródło i jakość danych}
+\section{Źródło i~jakość danych}
 
-Dane pochodzą z biblioteki FastF1~\cite{fastf1} (wersja \code{3.9.0a0}) i zostały zebrane
-w lokalnej pamięci podręcznej. Z niej powstało archiwum surowych danych,
+Dane pochodzą z~biblioteki FastF1~\cite{fastf1} (wersja \code{3.9.0a0}) i~zostały zebrane
+w~lokalnej pamięci podręcznej. Z~niej powstało archiwum surowych danych,
 które zespół udostępnia jako niezmienną, wersjonowaną paczkę wraz
-z manifestem i skrótami SHA-256. Wszystkie dalsze etapy działają offline
+z~manifestem i~skrótami SHA-256. Wszystkie dalsze etapy działają offline
 na tym archiwum. Obok okrążeń zachowano statusy toru,
-komunikaty kontroli wyścigu i zapowiedzi liczby okrążeń. Zestawienia
-wizyt Jolpica służyły do kontroli zgodności zdarzeń. Pogoda i telemetria
+komunikaty kontroli wyścigu i~zapowiedzi liczby okrążeń. Zestawienia
+wizyt Jolpica służyły do kontroli zgodności zdarzeń. Pogoda i~telemetria
 nie są cechami.
 
-Archiwum zawiera 92 wyścigi sezonów 2022--2025 i 101\,290 surowych
+Archiwum zawiera 92 wyścigi sezonów 2022--2025 i~101\,290 surowych
 wierszy. Każdy wiersz opisuje okrążenie jednego kierowcy: czas zakończenia
-i trwania, pozycję, status toru, znaczniki wjazdu i wyjazdu z alei oraz
+i~trwania, pozycję, status toru, znaczniki wjazdu i~wyjazdu z~alei oraz
 historię opon (\code{Compound} to mieszanka, \code{TyreLife} wiek opony,
 \code{Stint} numer odcinka jazdy na jednym komplecie). Czasy zapisano
-w sekundach sesji. Nieznane pomiary pozostają puste, a napisy \code{nan}
-i \code{None} zamieniono na rzeczywiste braki. Ta poprawka ujawniła 780
+w~sekundach sesji. Nieznane pomiary pozostają puste, a~napisy \code{nan}
+i~\code{None} zamieniono na rzeczywiste braki. Ta poprawka ujawniła 780
 braków mieszanki, wcześniej błędnie liczonych jako wartości.
 
-Zachowano też uczciwą informację o pochodzeniu. Pamięć podręczna nie
+Zachowano też uczciwą informację o~pochodzeniu. Pamięć podręczna nie
 zachowała czasów pobrania, więc czasy pozyskania poszczególnych źródeł są
-nieznane. Manifest zapisuje to jawnie jako brak z wyjaśnieniem
-i nie podstawia czasu budowy archiwum. Dotyczy to wyłącznie danych
-historycznych, a przyszłe pobrania muszą mieć rzeczywisty czas.
+nieznane. Manifest zapisuje to jawnie jako brak z~wyjaśnieniem
+i~nie podstawia czasu budowy archiwum. Dotyczy to wyłącznie danych
+historycznych, a~przyszłe pobrania muszą mieć rzeczywisty czas.
 
 Przyjęta polityka wyklucza cały wyścig, jeśli choć jedno okrążenie
 odbyło się na oponach INTERMEDIATE lub WET albo status toru zawiera kod
-czerwonej flagi. Dotyczy to 18 wyścigów. Pozostają okrążenia z samochodem
-bezpieczeństwa (SC) i wirtualnym samochodem bezpieczeństwa (VSC). Dla pary
+czerwonej flagi. Dotyczy to 18 wyścigów. Pozostają okrążenia z~samochodem
+bezpieczeństwa (SC) i~wirtualnym samochodem bezpieczeństwa (VSC). Dla pary
 wyścig--kierowca powodem wykluczenia jest przerwa dłuższa niż trzy
 okrążenia albo ponad 10\% braków mieszanki lub wieku opony. Wykluczenia
-są metadanymi, a surowe wiersze pozostają w archiwum.
+są metadanymi, a~surowe wiersze pozostają w~archiwum.
 
-Wyścigi o szczególnych regułach opon (Katar 2023, Monako 2025, Katar 2025)
-mają znacznik w metadanych i są raportowane osobno. Znacznik nie jest
+Wyścigi o~szczególnych regułach opon (Katar 2023, Monako 2025, Katar 2025)
+mają znacznik w~metadanych i~są raportowane osobno. Znacznik nie jest
 cechą modelu. Audyt przed drugim eksperymentem wykazał, że metadane
-pierwszego eksperymentu oznaczyły w 2023 roku Grand Prix USA zamiast Kataru.
-Oba wyścigi należą do zbioru uczącego, a grupy szczególnych reguł
-w walidacji i teście pierwszego eksperymentu to Monako 2025 i Katar 2025,
+pierwszego eksperymentu oznaczyły w~2023 roku Grand Prix USA zamiast Kataru.
+Oba wyścigi należą do zbioru uczącego, a~grupy szczególnych reguł
+w~walidacji i~teście pierwszego eksperymentu to Monako 2025 i~Katar 2025,
 więc jego wyniki się nie zmieniają. Drugi eksperyment używa poprawionych
 metadanych.
 
 \section{Etykieta: wymiana opon na następnym okrążeniu}
 
 Zjazd do alei nie zawsze oznacza wymianę opon. Przy karze stop/go
-kierowca przejeżdża przez aleję bez serwisu, a numer \code{Stint}
+kierowca przejeżdża przez aleję bez serwisu, a~numer \code{Stint}
 mimo to rośnie, więc sam jego wzrost nie dowodzi wymiany.
-Z drugiej strony ta sama mieszanka nie wyklucza założenia nowego kompletu.
-Dlatego etykietę wyznacza reguła oparta na zapisie okrążeń $t+1$ i $t+2$.
+Z~drugiej strony ta sama mieszanka nie wyklucza założenia nowego kompletu.
+Dlatego etykietę wyznacza reguła oparta na zapisie okrążeń $t+1$ i~$t+2$.
 
-Etykieta jest zerem, gdy okrążenie $t+1$ istnieje i nie ma na nim wjazdu do
-alei. Jest jedynką, gdy na $t+1$ kierowca wjechał do alei, na $t+2$ z niej
-wyjechał, a odcinek jazdy zwiększył się o jeden i jednocześnie zmieniła się
-mieszanka albo wiek opony nie wzrósł o jedno okrążenie (używany komplet
-ma inny wiek). Zjazd bez takiego dowodu, na przykład z tą samą mieszanką
-i ciągłym wiekiem, pozostaje nierozstrzygnięty, ponieważ potwierdzający
-go niezależny, odtwarzalny zapis nie istnieje w archiwum. Próbki
-bez etykiety są pomijane, a ich klucze i powody zachowuje osobny raport.
-Etykiety nigdy nie są dopełniane ani wnioskowane z samego \code{Stint}.
+Etykieta jest zerem, gdy okrążenie $t+1$ istnieje i~nie ma na nim wjazdu do
+alei. Jest jedynką, gdy na $t+1$ kierowca wjechał do alei, na $t+2$ z~niej
+wyjechał, a~odcinek jazdy zwiększył się o~jeden i~jednocześnie zmieniła się
+mieszanka albo wiek opony nie wzrósł o~jedno okrążenie (używany komplet
+ma inny wiek). Zjazd bez takiego dowodu, na przykład z~tą samą mieszanką
+i~ciągłym wiekiem, pozostaje nierozstrzygnięty, ponieważ potwierdzający
+go niezależny, odtwarzalny zapis nie istnieje w~archiwum. Próbki
+bez etykiety są pomijane, a~ich klucze i~powody zachowuje osobny raport.
+Etykiety nigdy nie są dopełniane ani wnioskowane z~samego \code{Stint}.
 
 Praktyczna konsekwencja jest taka, że zbiór jest nieco mniejszy, ale jego
-dodatnie etykiety mają mocne uzasadnienie. W zbiorze uczącym reguła
+dodatnie etykiety mają mocne uzasadnienie. W~zbiorze uczącym reguła
 dała 1\,706 przykładów dodatnich. Pominięto 1\,167 próbek, głównie
-z powodu braku okrążenia $t+1$ (m.in. po wycofaniu się z wyścigu) oraz
+z~powodu braku okrążenia $t+1$ (m.in. po wycofaniu się z~wyścigu) oraz
 ciągłych wizyt bez potwierdzenia. Porównanie dawnego wskaźnika wjazdu
-i wzrostu \code{Stint} z rejestrem Jolpica zgadzało się w 3339 z 3363 wizyt,
+i~wzrostu \code{Stint} z~rejestrem Jolpica zgadzało się w~3339 z~3363 wizyt,
 ale obejmowało także kary, więc nie jest dowodem wymiany opon.
 
-\section{Podział danych i zbiór próbek}
+\section{Podział danych i~zbiór próbek}
 
-W eksperymencie~1 podział jest chronologiczny i ustalony z numeru sezonu i rundy przed
+W~eksperymencie~1 podział jest chronologiczny i~ustalony z~numeru sezonu i~rundy przed
 jakimkolwiek wykluczaniem. Tabela~\ref{tab:splits} podaje wynikowy zbiór.
 Nie stosujemy losowego dzielenia wierszy ani ponownego uczenia na sumie
-treningu i walidacji. Część testowa była zablokowana do jednorazowej oceny
+treningu i~walidacji. Część testowa była zablokowana do jednorazowej oceny
 końcowej (rozdział~\ref{ch:experiments}).
 
 \begin{table}[htbp]
 \centering\small
-\caption{Podział danych w eksperymencie 1 i liczba próbek wszystkich kierowców po wykluczeniach.}
+\caption{Podział danych w~eksperymencie 1 i~liczba próbek wszystkich kierowców po wykluczeniach.}
 \label{tab:splits}
 \begin{tabular}{llrrrr}
 \toprule
 Część & Zakres & Wyścigi & Próbki & Dodatnie & Odsetek \\
 \midrule
-Uczenie & 2022--2024 & 53 z 68 & 55\,797 & 1\,706 & 3,1\% \\
-Walidacja & 2025, rundy 1--12 & 10 z 12 & 10\,415 & 296 & 2,8\% \\
-Test & 2025, rundy 13--24 & 11 z 12 & 12\,354 & 301 & 2,4\% \\
+Uczenie & 2022--2024 & 53 z~68 & 55\,797 & 1\,706 & 3,1\% \\
+Walidacja & 2025, rundy 1--12 & 10 z~12 & 10\,415 & 296 & 2,8\% \\
+Test & 2025, rundy 13--24 & 11 z~12 & 12\,354 & 301 & 2,4\% \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -97,36 +97,36 @@ Klasa dodatnia stanowi około 3\% próbek. Dlatego głównym miernikiem jest
 Average Precision (AP), którą zawsze podajemy obok odsetka dodatnich,
 bo taką wartość osiąga model bez wiedzy.
 
-\section{Dane w eksperymencie 2}
+\section{Dane w~eksperymencie 2}
 
-Archiwum FastF1 nie zawiera stałych identyfikatorów kierowców i zespołów.
-Dlatego eksperyment~2 korzysta z wersjonowanego składu stawki dla każdego
-wyścigu, zbudowanego z pól startowych bazy F1DB~\cite{f1db}: sezon, runda,
-numer samochodu, kierowca i zespół. Każda z 1\,826 par wyścig--samochód
-z archiwum ma dokładnie jedno dopasowanie. Skład nie zawiera wyników
+Archiwum FastF1 nie zawiera stałych identyfikatorów kierowców i~zespołów.
+Dlatego eksperyment~2 korzysta z~wersjonowanego składu stawki dla każdego
+wyścigu, zbudowanego z~pól startowych bazy F1DB~\cite{f1db}: sezon, runda,
+numer samochodu, kierowca i~zespół. Każda z~1\,826 par wyścig--samochód
+z~archiwum ma dokładnie jedno dopasowanie. Skład nie zawiera wyników
 wyścigu ani kar.
 
 Wybór kierowcy oparto tylko na danych uczących 2022--2024.
-Ranking według liczby użytecznych wyścigów, etykiet dodatnich i okrążeń
-wskazał Sergia Péreza w Red Bull (52 wyścigi, 91 wymian). Pérez nie
-startował jednak w Red Bull w 2025 roku, więc nie dałoby się ocenić go
-w późniejszym okresie. Zespół wybrał Maxa Verstappena w Red Bull o podobnym
-pokryciu: 52 użyteczne wyścigi, 88 wymian i 2\,919 okrążeń w latach
-2022--2024 oraz 24 starty dla Red Bull w 2025 roku.
+Ranking według liczby użytecznych wyścigów, etykiet dodatnich i~okrążeń
+wskazał Sergia Péreza w~Red Bull (52 wyścigi, 91 wymian). Pérez nie
+startował jednak w~Red Bull w~2025 roku, więc nie dałoby się ocenić go
+w~późniejszym okresie. Zespół wybrał Maxa Verstappena w~Red Bull o~podobnym
+pokryciu: 52 użyteczne wyścigi, 88 wymian i~2\,919 okrążeń w~latach
+2022--2024 oraz 24 starty dla Red Bull w~2025 roku.
 
-Etykiety, wykluczenia i podział są takie same jak w eksperymencie~1.
-Cechy liczy się na pełnej stawce, łącznie z okrążeniami kierowców
-wykluczonych jako próbki, a dopiero potem wybiera się wiersze Verstappena.
-Tabela~\ref{tab:v2blocks} podaje jego okrążenia w kolejnych blokach.
+Etykiety, wykluczenia i~podział są takie same jak w~eksperymencie~1.
+Cechy liczy się na pełnej stawce, łącznie z~okrążeniami kierowców
+wykluczonych jako próbki, a~dopiero potem wybiera się wiersze Verstappena.
+Tabela~\ref{tab:v2blocks} podaje jego okrążenia w~kolejnych blokach.
 Pierwsze cztery bloki tworzą foldy walidacji krzyżowej etapu~B
-(punkt~\ref{sec:v2methods}): razem 60 wyścigów, 3\,401 okrążeń i 103
+(punkt~\ref{sec:v2methods}): razem 60 wyścigów, 3\,401 okrążeń i~103
 wymiany. Rundy 1--12 sezonu 2025 są jednocześnie walidacją
-eksperymentu~1 i etapu~A oraz ostatnim foldem etapu~B. Rundy 13--24 to te
-same wyścigi testowe co w eksperymencie~1.
+eksperymentu~1 i~etapu~A~oraz ostatnim foldem etapu~B. Rundy 13--24 to te
+same wyścigi testowe co w~eksperymencie~1.
 
 \begin{table}[htbp]
 \centering\small
-\caption{Okrążenia Verstappena w blokach eksperymentu 2 (po wykluczeniach).}
+\caption{Okrążenia Verstappena w~blokach eksperymentu 2 (po wykluczeniach).}
 \label{tab:v2blocks}
 \begin{tabular}{llrrr}
 \toprule
@@ -141,38 +141,38 @@ Blok & Rola & Wyścigi & Okrążenia & Wymiany \\
 \end{tabular}
 \end{table}
 
-Z 12 wyścigów rund 1--12 sezonu 2025 dwa wykluczono jako deszczowe.
-W Miami wiersze Verstappena miały zbyt wiele braków mieszanki i wieku opon,
-a w Austrii jego jedyny wiersz został wygenerowany przez FastF1.
-W bloku oceny końcowej wykluczono tylko deszczowe Grand Prix Belgii.
+Z~12 wyścigów rund 1--12 sezonu 2025 dwa wykluczono jako deszczowe.
+W~Miami wiersze Verstappena miały zbyt wiele braków mieszanki i~wieku opon,
+a~w~Austrii jego jedyny wiersz został wygenerowany przez FastF1.
+W~bloku oceny końcowej wykluczono tylko deszczowe Grand Prix Belgii.
 
-\section{Dostępność informacji w czasie}
+\section{Dostępność informacji w~czasie}
 
-Wyciekiem informacji byłoby użycie przy prognozie danych, których w chwili
-$T$ jeszcze nie było. Kierowcy kończą okrążenia w różnych momentach, więc
-numer okrążenia nie wystarcza do porównań z rywalami. Przyjęto następujące
+Wyciekiem informacji byłoby użycie przy prognozie danych, których w~chwili
+$T$ jeszcze nie było. Kierowcy kończą okrążenia w~różnych momentach, więc
+numer okrążenia nie wystarcza do porównań z~rywalami. Przyjęto następujące
 reguły, sprawdzane testami.
 
 \begin{itemize}
-\item Każda statystyka używa tylko danych z czasem $\leq T$, ze wszystkich
-kierowców i strumieni. Odcięcie danych po $T$ nie zmienia cech próbki.
+\item Każda statystyka używa tylko danych z~czasem $\leq T$, ze wszystkich
+kierowców i~strumieni. Odcięcie danych po $T$ nie zmienia cech próbki.
 \item Wjazd rywala do alei liczy się dopiero po zakończeniu jego okrążenia
-wjazdowego przed $T$. Luka do samochodu z tyłu korzysta z okrążenia $t-1$,
-bo samochód z tyłu kończy okrążenie $t$ już po $T$. Brak przejazdu oznacza
+wjazdowego przed $T$. Luka do samochodu z~tyłu korzysta z~okrążenia $t-1$,
+bo samochód z~tyłu kończy okrążenie $t$ już po $T$. Brak przejazdu oznacza
 lukę 60 s.
-\item Liczba okrążeń do końca wynika z ostatniej zapowiedzi znanej w chwili
-$T$. Planowana liczba może się zmieniać w trakcie wyścigu, więc nie wolno
+\item Liczba okrążeń do końca wynika z~ostatniej zapowiedzi znanej w~chwili
+$T$. Planowana liczba może się zmieniać w~trakcie wyścigu, więc nie wolno
 użyć wartości końcowej ani największego numeru okrążenia.
 \item Flaga \code{IsAccurate} maskuje tylko cechy oparte na czasie okrążenia
-(tempo względne i degradacja), a nie wybiera wierszy. Inaczej usunęłaby
-okrążenia wjazdowe i wyjazdowe, czyli właśnie te związane z etykietą.
+(tempo względne i~degradacja), a~nie wybiera wierszy. Inaczej usunęłaby
+okrążenia wjazdowe i~wyjazdowe, czyli właśnie te związane z~etykietą.
 Do pierwszego dokładnego okrążenia kierowcy tempo względne wynosi 0.
-\item Braki w surowych polach uzupełnia się wyłącznie wcześniejszymi
-wartościami, najwyżej z trzech okrążeń. Statystyki standaryzacji wyznacza się
+\item Braki w~surowych polach uzupełnia się wyłącznie wcześniejszymi
+wartościami, najwyżej z~trzech okrążeń. Statystyki standaryzacji wyznacza się
 tylko na zbiorze uczącym.
 \end{itemize}
 
-W przykładowych wyścigach ostatnia zapowiedź liczby okrążeń poprzedzała
+W~przykładowych wyścigach ostatnia zapowiedź liczby okrążeń poprzedzała
 wszystkie zarejestrowane końce okrążeń, więc nie wykazano wycieku do
 konkretnych próbek. Zmienność tych metadanych uzasadnia jednak ostrożność.
 Nowe wejścia eksperymentu~2 podlegają tym samym regułom. Ich zegary

@@ -2,34 +2,34 @@
 \thispagestyle{tableOfContentStyle}
 
 Projekt szacuje na końcu każdego okrążenia prawdopodobieństwo, że kierowca
-Formuły~1 wymieni opony na następnym okrążeniu. Dane z sezonów 2022--2025
-pochodzą z biblioteki FastF1 i są przetwarzane offline z wersjonowanego
-archiwum. Cechy modeli używają wyłącznie informacji dostępnych w chwili
+Formuły~1 wymieni opony na następnym okrążeniu. Dane z~sezonów 2022--2025
+pochodzą z~biblioteki FastF1 i~są przetwarzane offline z~wersjonowanego
+archiwum. Cechy modeli używają wyłącznie informacji dostępnych w~chwili
 prognozy, co sprawdzają testy. Punktem wyjścia jest praca
-Sasikumara i in., w której sieć Bi-LSTM osiąga F1 0,81 dla okrążeń ze
+Sasikumara i~in., w~której sieć Bi-LSTM osiąga F1 0,81 dla okrążeń ze
 zjazdem. Stawiamy pytanie trudniejsze: czy zjazd nastąpi na następnym
 okrążeniu.
 
-Eksperyment~1 obejmuje wszystkich kierowców i porównuje sześć modeli:
-stałą prognozę, regresję logistyczną, LightGBM oraz sieci MLP, GRU i TCN.
+Eksperyment~1 obejmuje wszystkich kierowców i~porównuje sześć modeli:
+stałą prognozę, regresję logistyczną, LightGBM oraz sieci MLP, GRU i~TCN.
 Po jednorazowej ocenie na zablokowanym zbiorze testowym (11 wyścigów)
 modele poza stałą prognozą osiągają AP 0,095--0,115 przy odsetku dodatnich
-0,024, a sieci są statystycznie nieodróżnialne od LightGBM w 8 z 9
+0,024, a~sieci są statystycznie nieodróżnialne od LightGBM w~8 z~9
 porównań.
 
 Eksperyment~2 szuka najlepszych sieci dla jednego kierowcy, Maxa
 Verstappena. Te same sieci uczone na wszystkich kierowcach dostały dwa
-wejścia opisujące sytuację w wyścigu (etap~A), a następnie zostały
-dostrojone na okrążeniach Verstappena z wyborem liczby epok i progu
-w walidacji krzyżowej po sezonach (etap~B). W jednorazowej ocenie na tych
-samych 11 wyścigach etap~A dał AP całej stawki taką jak eksperyment~1
-(7 z 9 porównań to remisy). Dla Verstappena żadna sieć nie zapowiadała
-zmian opon na czas częściej niż w eksperymencie~1 z rozstrzygniętą
-różnicą, a wszystkie przekroczyły limit fałszywych alarmów.
+wejścia opisujące sytuację w~wyścigu (etap~A), a~następnie zostały
+dostrojone na okrążeniach Verstappena z~wyborem liczby epok i~progu
+w~walidacji krzyżowej po sezonach (etap~B). W~jednorazowej ocenie na tych
+samych 11 wyścigach etap~A~dał AP całej stawki taką jak eksperyment~1
+(7 z~9 porównań to remisy). Dla Verstappena żadna sieć nie zapowiadała
+zmian opon na czas częściej niż w~eksperymencie~1 z~rozstrzygniętą
+różnicą, a~wszystkie przekroczyły limit fałszywych alarmów.
 
 Powtórzenie protokołu artykułu na naszym podziale pokazuje, skąd bierze
 się różnica wyników. Sama zmiana pytania na „czy to okrążenie jest
-zjazdowe'' podnosi F1 tej samej sieci GRU z 0,19 do 0,66, a dodanie
+zjazdowe'' podnosi F1 tej samej sieci GRU z~0,19 do 0,66, a~dodanie
 surowego czasu okrążenia do około 0,90. Różnicę tworzy więc zadawane
-pytanie, a nie słabsze sieci. Panel w Streamlit pokazuje prognozy obu
+pytanie, a~nie słabsze sieci. Panel w~Streamlit pokazuje prognozy obu
 eksperymentów na wyścigach testowych.

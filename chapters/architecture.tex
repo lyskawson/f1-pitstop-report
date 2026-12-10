@@ -1,21 +1,21 @@
-\Chapter{Metody i realizacja}
+\Chapter{Metody i~realizacja}
 \label{ch:methods}
 
 \section{Przepływ danych}
 
 Program jest pakietem Pythona podzielonym według etapów przetwarzania.
 Wspólny interfejs wiersza poleceń (CLI) oddziela uruchamianie od obliczeń,
-a kontrakty określają format danych przekazywanych między etapami
+a~kontrakty określają format danych przekazywanych między etapami
 (rysunek~\ref{fig:flow}).
 
 \begin{figure}[htbp]
 \centering\small
 \begin{tabular}{c}
-\fbox{\strut Dane FastF1 w lokalnej pamięci podręcznej} \\[5pt]
+\fbox{\strut Dane FastF1 w~lokalnej pamięci podręcznej} \\[5pt]
 $\downarrow$ \\[3pt]
-\fbox{\strut Archiwum surowe z manifestem $\to$ weryfikacja offline} \\[5pt]
+\fbox{\strut Archiwum surowe z~manifestem $\to$ weryfikacja offline} \\[5pt]
 $\downarrow$ \\[3pt]
-\fbox{\strut Podział i wykluczenia $\to$ etykiety $\to$ cechy i okna $\to$ zbiór} \\[5pt]
+\fbox{\strut Podział i~wykluczenia $\to$ etykiety $\to$ cechy i~okna $\to$ zbiór} \\[5pt]
 $\downarrow$ \\[3pt]
 \fbox{\strut Uczenie $\to$ predykcje $\to$ ocena (walidacja, jednorazowo test)} \\[5pt]
 $\downarrow$ \\[3pt]
@@ -25,78 +25,78 @@ $\downarrow$ \\[3pt]
 \label{fig:flow}
 \end{figure}
 
-Eksport pakuje sesje z pamięci podręcznej do archiwum. Normalizuje typy,
-zachowuje surowe okrążenia i dołącza metadane wyścigów oraz strumienie
+Eksport pakuje sesje z~pamięci podręcznej do archiwum. Normalizuje typy,
+zachowuje surowe okrążenia i~dołącza metadane wyścigów oraz strumienie
 zdarzeń. Manifest opisuje pochodzenie, rozmiary, skróty SHA-256, pokrycie
-i powody wykluczeń. Eksport działa wyłącznie offline: brak odpowiedzi
-w pamięci podręcznej jest błędem, więc niekompletnego wejścia nie da się
-pomylić z poprawnym zbiorem. Weryfikator działa bez FastF1 i sprawdza nie
+i~powody wykluczeń. Eksport działa wyłącznie offline: brak odpowiedzi
+w~pamięci podręcznej jest błędem, więc niekompletnego wejścia nie da się
+pomylić z~poprawnym zbiorem. Weryfikator działa bez FastF1 i~sprawdza nie
 tylko bajty, lecz także zgodność treści: typy, klucze, znaczniki czasu
-oraz pokrycie i wykluczenia przeliczone ponownie z tabel. Zgodny skrót
-potwierdza bowiem tożsamość pliku, a nie sens jego zawartości.
+oraz pokrycie i~wykluczenia przeliczone ponownie z~tabel. Zgodny skrót
+potwierdza bowiem tożsamość pliku, a~nie sens jego zawartości.
 
 Kolejne etapy czytają zweryfikowane archiwum. Polecenie budowy zbioru
-stosuje podział i wykluczenia, wyznacza etykiety, liczy cechy i okna
-oraz zapisuje próbki, tablice wejściowe i parametry standaryzacji. Każda
-próbka ma identyfikator \code{row_id}, wspólny dla tabeli próbek i obu
+stosuje podział i~wykluczenia, wyznacza etykiety, liczy cechy i~okna
+oraz zapisuje próbki, tablice wejściowe i~parametry standaryzacji. Każda
+próbka ma identyfikator \code{row_id}, wspólny dla tabeli próbek i~obu
 tablic, więc walidacja wykrywa zamianę kolejności numerycznie poprawnych
 wierszy. Każdy przebieg uczenia zapisuje konfigurację, rewizję kodu,
-skrót danych, ziarno losowe, model, historię, predykcje i metryki.
+skrót danych, ziarno losowe, model, historię, predykcje i~metryki.
 
-\section{Cechy i okna czasowe}
+\section{Cechy i~okna czasowe}
 
-Wektor wejściowy ma 15 cech w stałej kolejności. Opisują opony (wiek
-i mieszanka kodowana trzema zmiennymi 0/1), przebieg wyścigu
+Wektor wejściowy ma 15 cech w~stałej kolejności. Opisują opony (wiek
+i~mieszanka kodowana trzema zmiennymi 0/1), przebieg wyścigu
 (liczba przejść między odcinkami \code{Stint}, okrążenia do końca,
 spełnienie wymogu użycia dwóch mieszanek), tempo (czas okrążenia względem mediany stawki,
-degradacja w stincie), pozycję, luki do samochodów przed i za, status SC
-i VSC oraz liczbę rywali, którzy zjechali w ostatnich okrążeniach. Cechy
-liczbowe są standaryzowane statystykami z części uczącej, a zmienne 0/1 nie.
+degradacja w~stincie), pozycję, luki do samochodów przed i~za, status SC
+i~VSC oraz liczbę rywali, którzy zjechali w~ostatnich okrążeniach. Cechy
+liczbowe są standaryzowane statystykami z~części uczącej, a~zmienne 0/1 nie.
 Licznik przejść \code{Stint} nie jest licznikiem potwierdzonych wymian opon,
 bo rośnie także po przejeździe karnym przez aleję.
 
-Modele tablicowe dostają wektor z okrążenia $t$ jako macierz
+Modele tablicowe dostają wektor z~okrążenia $t$ jako macierz
 $X_{\mathrm{tab}}\in\mathbb{R}^{N\times15}$. Modele sekwencyjne dostają okno
-15 kolejnych okrążeń $t-14,\dots,t$ tego samego kierowcy w tym samym
+15 kolejnych okrążeń $t-14,\dots,t$ tego samego kierowcy w~tym samym
 wyścigu. Okno nie przekracza granicy wyścigu ani kierowcy, ale może
-obejmować wymianę opon. Krótszą historię uzupełniają zera z lewej strony
-i dodatkowy kanał \code{is_pad}, więc tensor ma kształt
+obejmować wymianę opon. Krótszą historię uzupełniają zera z~lewej strony
+i~dodatkowy kanał \code{is_pad}, więc tensor ma kształt
 $X_{\mathrm{seq}}\in\mathbb{R}^{N\times15\times16}$. Każdy krok okna
-używa cech obliczonych w jego własnej chwili, a ostatni jest zawsze
+używa cech obliczonych w~jego własnej chwili, a~ostatni jest zawsze
 prawdziwym okrążeniem $t$. Testy przyczynowości przeliczają cechy
-po obcięciu wszystkich strumieni do czasu $T$ i wymagają identycznego wyniku.
+po obcięciu wszystkich strumieni do czasu $T$ i~wymagają identycznego wyniku.
 
 \section{Modele}
 
-Wszystkie modele zwracają jedną wartość (logit) na próbkę, a sieci uczone są
+Wszystkie modele zwracają jedną wartość (logit) na próbkę, a~sieci uczone są
 zwykłą funkcją straty binarnej entropii krzyżowej bez ważenia klas. Wartość
-początkowa ostatniego biasu odpowiada odsetkowi dodatnich w zbiorze
-uczącym, a więc sieć zaczyna od prognozy bazowej. Walidacja i test mają
+początkowa ostatniego biasu odpowiada odsetkowi dodatnich w~zbiorze
+uczącym, a~więc sieć zaczyna od prognozy bazowej. Walidacja i~test mają
 naturalny rozkład klas, bez próbkowania.
 
 \begin{itemize}
 \item \textbf{Stała prognoza} zwraca odsetek dodatnich ze zbioru uczącego.
 Wyznacza poziom bez wiedzy.
-\item \textbf{Regresja logistyczna} i \textbf{LightGBM} (drzewa
-decyzyjne z wzmacnianiem gradientowym) dostają wektor z okrążenia $t$.
+\item \textbf{Regresja logistyczna} i~\textbf{LightGBM} (drzewa
+decyzyjne z~wzmacnianiem gradientowym) dostają wektor z~okrążenia $t$.
 LightGBM kończy uczenie, gdy AP na walidacji przestaje rosnąć.
-\item \textbf{MLP} to perceptron z dwiema warstwami ukrytymi (w konfiguracji
-końcowej 64 i 32 neurony), aktywacją ReLU i dropoutem.
+\item \textbf{MLP} to perceptron z~dwiema warstwami ukrytymi (w~konfiguracji
+końcowej 64 i~32 neurony), aktywacją ReLU i~dropoutem.
 \item \textbf{GRU} to dwuwarstwowa sieć rekurencyjna na oknie 15 okrążeń.
 Prognozę wyznacza ostatni krok okna.
-\item \textbf{TCN} to przyczynowa sieć konwolucyjna z trzema blokami
-rezydualnymi i rosnącymi dylatacjami 1, 2 i 4. Dopełnienie jest tylko
-z lewej strony, więc wynik dla okrążenia $t$ nie zależy od późniejszych.
-Pole recepcyjne wynosi 29 kroków i obejmuje całe okno.
+\item \textbf{TCN} to przyczynowa sieć konwolucyjna z~trzema blokami
+rezydualnymi i~rosnącymi dylatacjami 1, 2 i~4. Dopełnienie jest tylko
+z~lewej strony, więc wynik dla okrążenia $t$ nie zależy od późniejszych.
+Pole recepcyjne wynosi 29 kroków i~obejmuje całe okno.
 \end{itemize}
 
-Sieci uczy wspólna pętla z optymalizatorem AdamW. Wybiera ona epokę
-o najwyższym AP na walidacji i zatrzymuje uczenie po ośmiu epokach bez
-poprawy. Uczenie jest deterministyczne i odbywa się na CPU, a jeden
+Sieci uczy wspólna pętla z~optymalizatorem AdamW. Wybiera ona epokę
+o~najwyższym AP na walidacji i~zatrzymuje uczenie po ośmiu epokach bez
+poprawy. Uczenie jest deterministyczne i~odbywa się na CPU, a~jeden
 przebieg trwa od kilku sekund (MLP) do około dwóch minut (GRU).
 Dla każdej sieci przeszukano siatkę sześciu konfiguracji (trzy tempa
-uczenia i dwie szerokości warstw ukrytych) przy jednym ziarnie 42, a wybraną
-konfigurację uczono potem z ziarnami 42, 43 i 44. Konfiguracje końcowe
+uczenia i~dwie szerokości warstw ukrytych) przy jednym ziarnie 42, a~wybraną
+konfigurację uczono potem z~ziarnami 42, 43 i~44. Konfiguracje końcowe
 zamrożono przed oceną na zbiorze testowym.
 
 \section{Sieci eksperymentu 2}
@@ -104,163 +104,162 @@ zamrożono przed oceną na zbiorze testowym.
 
 \paragraph{Wcześniejsze próby.} Pierwsze wersje eksperymentu~2 uczyły
 modele tylko na okrążeniach Verstappena. Porównanie historyczne na
-rundach 1--12 sezonu 2025 nie wykazało rozstrzygniętej poprawy z uczenia
-na danych jednego kierowcy ani z informacji o zjazdach partnera
-z zespołu. Na danych z 2024 roku regresja logistyczna z ruchem na torze
-(zmiana pozycji i zjazdy pobliskich rywali) dała 7 zamiast 3 alarmów na
-czas na 28 wymian. Zamrożona i oceniona raz na rundach 13--24 zapowiedziała
-na czas 3 z 16 wymian, tyle samo co model bez nowych wejść, więc
+rundach 1--12 sezonu 2025 nie wykazało rozstrzygniętej poprawy z~uczenia
+na danych jednego kierowcy ani z~informacji o~zjazdach partnera
+z~zespołu. Na danych z~2024 roku regresja logistyczna z~ruchem na torze
+(zmiana pozycji i~zjazdy pobliskich rywali) dała 7 zamiast 3 alarmów na
+czas na 28 wymian. Zamrożona i~oceniona raz na rundach 13--24 zapowiedziała
+na czas 3 z~16 wymian, tyle samo co model bez nowych wejść, więc
 porównania zakończyły się remisem. Ponieważ były to modele logistyczne,
-powtórzono badanie z sieciami MLP, GRU i TCN eksperymentu~1 uczonymi od
-zera na 60 wymianach Verstappena z lat 2022--2023. Na tych samych
-wyścigach testowych 8 z 9 par sieci z eksperymentem~1 zakończyło się
-remisem, a jedna porażką z powodu limitu fałszywych alarmów. Tak mała
+powtórzono badanie z~sieciami MLP, GRU i~TCN eksperymentu~1 uczonymi od
+zera na 60 wymianach Verstappena z~lat 2022--2023. Na tych samych
+wyścigach testowych 8 z~9 par sieci z~eksperymentem~1 zakończyło się
+remisem, a~jedna porażką z~powodu limitu fałszywych alarmów. Tak mała
 liczba przykładów nie wystarcza do uczenia sieci od zera, dlatego
 ostateczny projekt eksperymentu~2 ma dwa etapy.
 
-\paragraph{Etap A: wszyscy kierowcy z sytuacją w wyścigu.} Sieci MLP, GRU
-i TCN w konfiguracjach końcowych eksperymentu~1 uczy się na okrążeniach
-wszystkich kierowców, z tym samym podziałem, wczesnym zatrzymaniem
-i progiem co w eksperymencie~1 (ziarna 42--44). Zmieniają się tylko
+\paragraph{Etap A: wszyscy kierowcy z~sytuacją w~wyścigu.} Sieci MLP, GRU
+i~TCN w~konfiguracjach końcowych eksperymentu~1 uczy się na okrążeniach
+wszystkich kierowców, z~tym samym podziałem, wczesnym zatrzymaniem
+i~progiem co w~eksperymencie~1 (ziarna 42--44). Zmieniają się tylko
 wejścia: do 15 cech dochodzą dwie, liczone dla każdego kierowcy
 względem niego samego. Pierwsza to liczba pozycji zyskanych od
 poprzedniego okrążenia. Druga to liczba samochodów spoza jego zespołu,
-które w ostatnich dwóch okrążeniach przed $T$ zjechały do alei
-(z zakończonym okrążeniem wjazdowym), będąc najwyżej $k$ pozycji od
-niego. Ogólna liczba zjazdów rywali z eksperymentu~1 jest taka sama dla
-lidera i dla ostatniego samochodu. Nowa cecha mówi, czy presja dotyczy
-właśnie tego kierowcy, a jedna sieć uczy się tego wzorca na przykładach
+które w~ostatnich dwóch okrążeniach przed $T$ zjechały do alei
+(z~zakończonym okrążeniem wjazdowym), będąc najwyżej $k$ pozycji od
+niego. Ogólna liczba zjazdów rywali z~eksperymentu~1 jest taka sama dla
+lidera i~dla ostatniego samochodu. Nowa cecha mówi, czy presja dotyczy
+właśnie tego kierowcy, a~jedna sieć uczy się tego wzorca na przykładach
 wszystkich kierowców. Promień $k=2$ lub $k=3$ wybierano na walidacji
 regułą ustaloną przed uczeniem: wyższa średnia AP dziewięciu sieci.
-Wybrano $k=3$. Nowe wejścia standaryzuje się statystykami z części uczącej,
-a ich wartości po obcięciu danych do czasu $T$ są identyczne.
+Wybrano $k=3$. Nowe wejścia standaryzuje się statystykami z~części uczącej,
+a~ich wartości po obcięciu danych do czasu $T$ są identyczne.
 
-\paragraph{Etap B: dostrajanie dla Verstappena.} Każdą sieć etapu~A uczy
-się dalej wyłącznie na okrążeniach Verstappena, z tempem uczenia
-dziesięciokrotnie mniejszym niż w eksperymencie~1 i bez wczesnego
-zatrzymania. Liczbę epok dostrajania $E$ (od 0 do 30) i próg wybiera
-walidacja krzyżowa z czterema foldami. Każdy fold pomija jeden blok
+\paragraph{Etap B: dostrajanie dla Verstappena.} Każdą sieć etapu~A~uczy
+się dalej wyłącznie na okrążeniach Verstappena, z~tempem uczenia
+dziesięciokrotnie mniejszym niż w~eksperymencie~1 i~bez wczesnego
+zatrzymania. Liczbę epok dostrajania $E$ (od 0 do 30) i~próg wybiera
+walidacja krzyżowa z~czterema foldami. Każdy fold pomija jeden blok
 (2022, 2023, 2024 albo rundy 1--12 sezonu 2025), uczy sieć wszystkich
-kierowców i dostraja ją bez tego bloku, a potem ocenia ją na okrążeniach
-Verstappena z tego bloku. W foldach 1--3 standaryzację liczy się od nowa
-bez pomijanego sezonu. $E$ to epoka z najwyższą AP na połączonych
-wynikach czterech foldów, a próg maksymalizuje na nich F1. Model
-końcowy to sieć etapu~A dostrojona przez $E$ epok na wszystkich 3\,401
-okrążeniach Verstappena z lat 2022--2025 (do rundy 12).
+kierowców i~dostraja ją bez tego bloku, a~potem ocenia ją na okrążeniach
+Verstappena z~tego bloku. W~foldach 1--3 standaryzację liczy się od nowa
+bez pomijanego sezonu. $E$ to epoka z~najwyższą AP na połączonych
+wynikach czterech foldów, a~próg maksymalizuje na nich F1. Model
+końcowy to sieć etapu~A~dostrojona przez $E$ epok na wszystkich 3\,401
+okrążeniach Verstappena z~lat 2022--2025 (do rundy 12).
 
-\paragraph{Dlaczego walidacja krzyżowa tylko w eksperymencie 2.}
+\paragraph{Dlaczego walidacja krzyżowa tylko w~eksperymencie 2.}
 Eksperyment~1 używa jednego podziału chronologicznego: uczenie na
-przeszłości, prognoza przyszłości, jak w rzeczywistym użyciu. Jego blok
-walidacyjny ma około 10\,000 okrążeń i 300 wymian opon, co wystarcza do
-stabilnego wyboru epoki i progu. Verstappen ma w tym samym bloku tylko
-8 wyścigów i 15 wymian, czyli za mało na wiarygodny próg. Foldy po
-sezonach wykorzystują wszystkie jego 60 wyścigów i 103 wymiany, a każdy
+przeszłości, prognoza przyszłości, jak w~rzeczywistym użyciu. Jego blok
+walidacyjny ma około 10\,000 okrążeń i~300 wymian opon, co wystarcza do
+stabilnego wyboru epoki i~progu. Verstappen ma w~tym samym bloku tylko
+8 wyścigów i~15 wymian, czyli za mało na wiarygodny próg. Foldy po
+sezonach wykorzystują wszystkie jego 60 wyścigów i~103 wymiany, a~każdy
 uczy się na mniej więcej trzech sezonach, więc modele foldów są bliskie
 końcowemu. Uczenie na późniejszych sezonach przy ocenie wcześniejszego
 jest dopuszczalne, ponieważ lata 2022--2025 obowiązywał jeden zestaw
-przepisów technicznych. Foldy mają trzy ograniczenia: $k$ i liczbę epok
-etapu~A wybrano na rundach 1--12 sezonu 2025, które są też foldem~4;
-foldy 1--3 używają tych samych liczb epok; próg z foldów przenosi się na
+przepisów technicznych. Foldy mają trzy ograniczenia: $k$ i~liczbę epok
+etapu~A~wybrano na rundach 1--12 sezonu 2025, które są też foldem~4;
+foldy 1--3 używają tych samych liczb epok; próg z~foldów przenosi się na
 model końcowy uczony na większej liczbie okrążeń.
 
 \section{Ocena}
 
 Główną miarą jest AP, która ocenia jakość rankingu prognoz niezależnie
 od progu. Próg alarmu to wartość maksymalizująca F1 (średnią harmoniczną
-precyzji i czułości) na walidacji. Zamrażamy go i przenosimy bez zmian na test.
+precyzji i~czułości) na walidacji. Zamrażamy go i~przenosimy bez zmian na test.
 Ocena zdarzeniowa pyta, czy przed zjazdem pojawił się alarm. Zjazd na okrążeniu $t^*+1$ jest
 wykryty, gdy alarm padł na końcu okrążenia $t^*$ lub jednym wcześniej
 (okno $k=1$). Alarm późniejszy nie liczy się, bo wtedy samochód jest już
-w alei. Podajemy też liczbę fałszywych alarmów na wyścig.
+w~alei. Podajemy też liczbę fałszywych alarmów na wyścig.
 Niepewność wyznacza bootstrap, czyli losowanie ze zwracaniem całych
 wyścigów (1000 powtórzeń). Porównanie dwóch modeli używa tych samych
 wylosowanych wyścigów. Jeżeli przedział ufności różnicy zawiera zero,
 uznajemy wynik za remis. Wyniki podajemy też osobno dla zielonej flagi
-i okrążeń z SC lub VSC. Jeśli AP lub F1 przekroczy 0,6, procedura
-zatrzymuje się i wymaga audytu wycieku. Żaden model eksperymentu~1
+i~okrążeń z~SC lub VSC. Jeśli AP lub F1 przekroczy 0,6, procedura
+zatrzymuje się i~wymaga audytu wycieku. Żaden model eksperymentu~1
 nie zbliżył się do tej wartości. Przekraczają ją dopiero warianty
-z protokołem artykułu (podrozdział~\ref{sec:paper}), i właśnie takie
+z~protokołem artykułu (podrozdział~\ref{sec:paper}), i~właśnie takie
 zawyżenie ta reguła ma wychwytywać.
 
 Eksperyment~2 dodaje ocenę epizodów alarmowych, która lepiej opisuje
-użyteczność alarmu dla jednego kierowcy. Ciąg kolejnych okrążeń z prognozą
+użyteczność alarmu dla jednego kierowcy. Ciąg kolejnych okrążeń z~prognozą
 co najmniej równą progowi daje jeden alarm, wydany na pierwszym okrążeniu
-ciągu $a$ i zapowiadający zjazd na okrążeniu $a+1$. Każdy rzeczywisty zjazd
-na okrążeniu $p$ łączy się z najstarszym niewykorzystanym alarmem, którego
-zapowiedź wypada od $p-2$ do $p+1$. Każdy alarm i zjazd można połączyć
+ciągu $a$ i~zapowiadający zjazd na okrążeniu $a+1$. Każdy rzeczywisty zjazd
+na okrążeniu $p$ łączy się z~najstarszym niewykorzystanym alarmem, którego
+zapowiedź wypada od $p-2$ do $p+1$. Każdy alarm i~zjazd można połączyć
 tylko raz. Alarm \emph{na czas} zapowiada zjazd na okrążenie $p$ lub jedno
 wcześniej, czyli wyprzedza zjazd. Pozostałe połączenia
 to wykrycia za wczesne lub spóźnione. Alarm bez pary jest fałszywym alarmem.
-Podajemy też różnicę $(a+1)-p$ w okrążeniach dla połączonych par.
+Podajemy też różnicę $(a+1)-p$ w~okrążeniach dla połączonych par.
 
-Metryki zweryfikowano na przypadkach syntetycznych z ręcznie policzonymi
-wynikami, także dla nakładających się alarmów, kolejnych zjazdów i przerw
-w danych. Idealne wyniki w tych testach potwierdzają poprawność obliczeń,
-a nie jakość modeli.
+Metryki zweryfikowano na przypadkach syntetycznych z~ręcznie policzonymi
+wynikami, także dla nakładających się alarmów, kolejnych zjazdów i~przerw
+w~danych. Idealne wyniki w~tych testach potwierdzają poprawność obliczeń,
+a~nie jakość modeli.
 
 \section{Ocena końcowa eksperymentu 2}
 \label{sec:v2plan}
 
-Etapy A i B zamrożono razem z progami, zanim jakikolwiek ich wynik
+Etapy A~i~B zamrożono razem z~progami, zanim jakikolwiek ich wynik
 na rundach 13--24 sezonu 2025 został policzony. Ocena porównuje sieci
-o tej samej architekturze i ziarnie: etap~B z eksperymentem~1, etap~A
-z eksperymentem~1 oraz etap~B z etapem~A, każdą przy własnym zamrożonym
+o~tej samej architekturze i~ziarnie: etap~B~z~eksperymentem~1, etap~A
+z~eksperymentem~1 oraz etap~B~z~etapem~A, każdą przy własnym zamrożonym
 progu. Daje to 27 porównań na okrążeniach Verstappena. Reguły są te same,
 które ustalono przed pierwszą oceną modeli logistycznych.
 
 \begin{itemize}
 \item \textbf{Miara główna}: odsetek wymian zapowiedzianych na czas, czyli
 liczba alarmów na czas podzielona przez liczbę wymian. Model
-porównywany (pierwszy w parze) może dawać najwyżej 0,5 fałszywego
+porównywany (pierwszy w~parze) może dawać najwyżej 0,5 fałszywego
 alarmu na wyścig.
 \item \textbf{Niepewność}: sparowany bootstrap wyścigów (1000 losowań,
-ziarno 42) z przedziałem 97,5\%.
+ziarno 42) z~przedziałem 97,5\%.
 \item \textbf{Rozstrzygnięcie}: \emph{sukces}, gdy dolna granica
-przedziału różnicy jest większa od zera, a model mieści się w limicie
+przedziału różnicy jest większa od zera, a~model mieści się w~limicie
 fałszywych alarmów; \emph{remis}, gdy przedział zawiera zero (także na
 granicy); \emph{porażka}, gdy górna granica jest ujemna albo limit jest
 przekroczony. AP lub F1 powyżej 0,6 zatrzymuje ocenę do audytu wycieku.
-\item \textbf{Cała stawka}: etap~A minus eksperyment~1, różnica AP
-z 95\% przedziałem z bootstrapu wyścigów, jak w eksperymencie~1.
+\item \textbf{Cała stawka}: etap~A~minus eksperyment~1, różnica AP
+z~95\% przedziałem z~bootstrapu wyścigów, jak w~eksperymencie~1.
 \end{itemize}
 
 Plan oceny zapisano przed odczytem wyścigów testowych. Jednorazową ocenę
-zatwierdził na piśmie jeden członek zespołu, a program przed odczytem tworzy
+zatwierdził na piśmie jeden członek zespołu, a~program przed odczytem tworzy
 znacznik, który nie pozwala jej powtórzyć. Ocena nie jest jednak
-w pełni niezależna: zespół znał wcześniejsze wyniki na tych samych
+w~pełni niezależna: zespół znał wcześniejsze wyniki na tych samych
 wyścigach (eksperyment~1 oraz obie wcześniejsze próby eksperymentu~2).
-Wszystkie wybory etapów A i B zapadły na danych do rundy 12 sezonu 2025.
+Wszystkie wybory etapów A~i~B zapadły na danych do rundy 12 sezonu 2025.
 
 \section{Panel demonstracyjny}
 
-Panel w Streamlit czyta wyłącznie gotowe predykcje, bez PyTorch, LightGBM
-i FastF1, i niczego nie przelicza. Trzy paczki danych zawierają wyniki
+Panel w~Streamlit czyta wyłącznie gotowe predykcje, bez PyTorch, LightGBM
+i~FastF1, i~niczego nie przelicza. Trzy paczki danych zawierają wyniki
 oceny testowej: zapisane przebiegi eksperymentu~1 na wszystkich
-11 wyścigach testowych, sieci etapów A i B na okrążeniach Verstappena
-oraz warianty porównania z protokołem artykułu. Każda paczka ma skróty
-SHA-256, a eksport sprawdza, że jej liczby zgadzają się z raportami
+11 wyścigach testowych, sieci etapów A~i~B na okrążeniach Verstappena
+oraz warianty porównania z~protokołem artykułu. Każda paczka ma skróty
+SHA-256, a~eksport sprawdza, że jej liczby zgadzają się z~raportami
 oceny. Panel ma cztery zakładki po polsku.
 
 \begin{itemize}
 \item \textbf{Start} wyjaśnia, co jest prognozowane, opisuje oba
-eksperymenty i podaje wspólną legendę oraz tabelę wyników Verstappena.
+eksperymenty i~podaje wspólną legendę oraz tabelę wyników Verstappena.
 \item \textbf{Eksperyment 1 — cała stawka} pozwala wybrać wyścig,
-kierowcę, model i ziarno. Pokazuje wykres z dwoma panelami, mapę ciepła
-całej stawki i tabelę wyników testowych wszystkich przebiegów.
+kierowcę, model i~ziarno. Pokazuje wykres z~dwoma panelami, mapę ciepła
+całej stawki i~tabelę wyników testowych wszystkich przebiegów.
 \item \textbf{Eksperyment 2 — Verstappen} pozwala wybrać wyścig, etap,
-sieć i ziarno. Pokazuje ten sam wykres, liczby alarmów w wyścigu i tabelę
+sieć i~ziarno. Pokazuje ten sam wykres, liczby alarmów w~wyścigu i~tabelę
 wyników sieci na 11 wyścigach testowych (rysunek~\ref{fig:dashboard}).
-\item \textbf{Porównanie z artykułem} podaje tabele wariantów z
-podrozdziału~\ref{sec:paper} i wykres ich wyników. Dla wybranego wyścigu,
-kierowcy, wariantu i ziarna pokazuje prognozę oraz pozycję i surowy czas
-okrążenia, więc widać, że w wariantach artykułu prognoza rośnie dopiero
-na okrążeniu zjazdowym, gdy kierowca traci pozycje w alei.
+\item \textbf{Porównanie z~artykułem} podaje tabele wariantów z~podrozdziału~\ref{sec:paper} i~wykres ich wyników. Dla wybranego wyścigu,
+kierowcy, wariantu i~ziarna pokazuje prognozę oraz pozycję i~surowy czas
+okrążenia, więc widać, że w~wariantach artykułu prognoza rośnie dopiero
+na okrążeniu zjazdowym, gdy kierowca traci pozycje w~alei.
 \end{itemize}
 
 Górny panel wykresu przedstawia prognozę dla okrążenia $t+1$, zamrożony
-próg, rzeczywiste wymiany opon, okrążenia z SC i VSC oraz klasy alarmów
+próg, rzeczywiste wymiany opon, okrążenia z~SC i~VSC oraz klasy alarmów
 (na czas, spóźniony, za wcześnie, fałszywy). Dolny panel pokazuje wiek
-opon i degradację \code{stint_deg} znane po okrążeniu $t$, więc widać,
+opon i~degradację \code{stint_deg} znane po okrążeniu $t$, więc widać,
 na jakiej podstawie model podnosi prognozę.
 
 \begin{figure}[htbp]
@@ -268,34 +267,34 @@ na jakiej podstawie model podnosi prognozę.
 \includegraphics[width=\textwidth]{figures/dashboard-exp2.png}
 \caption{Zakładka eksperymentu 2: Grand Prix Holandii 2025, etap A, MLP,
 ziarno 42. Fioletowy romb to alarm za wcześnie, czerwone linie to
-wymiany opon, a pomarańczowe pasy to okrążenia z SC lub VSC.}
+wymiany opon, a~pomarańczowe pasy to okrążenia z~SC lub VSC.}
 \label{fig:dashboard}
 \end{figure}
 
-Publikacja panelu w sieci nie została zweryfikowana.
+Publikacja panelu w~sieci nie została zweryfikowana.
 
 \section{Technologie}
 
-Python 3.12 i menedżer \code{uv} tworzą wspólne środowisko odtwarzane
-z wersjonowanej blokady zależności. Tabela~\ref{tab:tech} wiąże narzędzia
-z ich rolą.
+Python 3.12 i~menedżer \code{uv} tworzą wspólne środowisko odtwarzane
+z~wersjonowanej blokady zależności. Tabela~\ref{tab:tech} wiąże narzędzia
+z~ich rolą.
 
 \begin{table}[htbp]
 \centering\small
-\caption{Rola technologii w projekcie.}
+\caption{Rola technologii w~projekcie.}
 \label{tab:tech}
 \begin{tabularx}{\textwidth}{L{0.33\textwidth}Y}
 \toprule
 Technologia & Zastosowanie \\
 \midrule
-FastF1 & Odczyt i audyt danych wyścigowych. \\
-F1DB & Skład stawki (kierowca i zespół) w eksperymencie~2. \\
-pandas, NumPy, PyArrow & Przetwarzanie tabel i tablic oraz zapis Parquet. \\
-YAML, \code{uv} & Jawne konfiguracje i odtwarzanie środowiska. \\
-PyTorch & Sieci MLP, GRU i TCN oraz wspólna pętla uczenia. \\
-scikit-learn, LightGBM & Regresja logistyczna, LightGBM i metryki. \\
-pytest, pytest-socket, Ruff & Testy offline i kontrola jakości kodu. \\
-GitHub Actions & Testy i kontrola kodu przy każdym pull requeście. \\
+FastF1 & Odczyt i~audyt danych wyścigowych. \\
+F1DB & Skład stawki (kierowca i~zespół) w~eksperymencie~2. \\
+pandas, NumPy, PyArrow & Przetwarzanie tabel i~tablic oraz zapis Parquet. \\
+YAML, \code{uv} & Jawne konfiguracje i~odtwarzanie środowiska. \\
+PyTorch & Sieci MLP, GRU i~TCN oraz wspólna pętla uczenia. \\
+scikit-learn, LightGBM & Regresja logistyczna, LightGBM i~metryki. \\
+pytest, pytest-socket, Ruff & Testy offline i~kontrola jakości kodu. \\
+GitHub Actions & Testy i~kontrola kodu przy każdym pull requeście. \\
 Streamlit & Panel prezentujący gotowe prognozy. \\
 \bottomrule
 \end{tabularx}

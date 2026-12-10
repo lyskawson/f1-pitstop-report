@@ -1,63 +1,63 @@
-\Chapter{Cel i zakres projektu}
+\Chapter{Cel i~zakres projektu}
 \label{ch:intro}
 
 Zjazd do alei serwisowej zmienia przebieg wyścigu: samochód traci czas
-na przejazd i obsługę, a po wymianie opon może uzyskać inne tempo.
+na przejazd i~obsługę, a~po wymianie opon może uzyskać inne tempo.
 Celem projektu jest oszacowanie na końcu okrążenia kierowcy
 prawdopodobieństwa, że na następnym okrążeniu zjedzie on po nowe opony.
 System łączy odtwarzalne przygotowanie danych, porównanie metod
-uczenia maszynowego i prezentację prognoz w panelu wyścigu.
+uczenia maszynowego i~prezentację prognoz w~panelu wyścigu.
 Kryterium powodzenia stanowi rzetelne porównanie metod na wspólnych
-warunkach, bez założonej z góry przewagi sieci neuronowych.
+warunkach, bez założonej z~góry przewagi sieci neuronowych.
 
-Punktem wyjścia jest praca Sasikumara, Leemy i Balakrishnana~\cite{sasikumar2025}.
-Autorzy uczą kilka sieci głębokich na danych FastF1 z lat 2020--2024
-i testują je na ostatnich ośmiu wyścigach sezonu 2024. Najlepsza z nich,
+Punktem wyjścia jest praca Sasikumara, Leemy i~Balakrishnana~\cite{sasikumar2025}.
+Autorzy uczą kilka sieci głębokich na danych FastF1 z~lat 2020--2024
+i~testują je na ostatnich ośmiu wyścigach sezonu 2024. Najlepsza z~nich,
 trzywarstwowa dwukierunkowa sieć LSTM (Bi-LSTM), osiąga dla okrążeń ze
-zjazdem F1 0,81 i pole pod krzywą precyzja--czułość (AUC-PR) 0,88. Ich
+zjazdem F1 0,81 i~pole pod krzywą precyzja--czułość (AUC-PR) 0,88. Ich
 zmienna docelowa mówi, czy okrążenie, którego dane trafiają na wejście,
-jest okrążeniem zjazdowym. My pytamy o następne okrążenie, korzystając
-tylko z tego, co wiadomo na końcu bieżącego. To pytanie odpowiada decyzji
-stratega i jest wyraźnie trudniejsze. Podrozdział~\ref{sec:paper} mierzy,
-ile z różnicy wyników wyjaśnia sama zmiana pytania.
+jest okrążeniem zjazdowym. My pytamy o~następne okrążenie, korzystając
+tylko z~tego, co wiadomo na końcu bieżącego. To pytanie odpowiada decyzji
+stratega i~jest wyraźnie trudniejsze. Podrozdział~\ref{sec:paper} mierzy,
+ile z~różnicy wyników wyjaśnia sama zmiana pytania.
 
 Jednostką analizy jest próbka $K=(r,d,t)$: wyścig $r$, numer kierowcy $d$
-i numer właśnie zakończonego okrążenia $t$. Odpowiedź
+i~numer właśnie zakończonego okrążenia $t$. Odpowiedź
 $y_{r,d,t}\in\{0,1\}$ oznacza wymianę opon na okrążeniu $t+1$.
-Wejście modelu musi odpowiadać wiedzy dostępnej w chwili
-$T=\mathrm{Time}(r,d,t)$, czyli na końcu okrążenia $t$. W historycznym
+Wejście modelu musi odpowiadać wiedzy dostępnej w~chwili
+$T=\mathrm{Time}(r,d,t)$, czyli na końcu okrążenia $t$. W~historycznym
 zapisie dalsze okrążenia służą do ustalenia odpowiedzi, lecz nie
 mogą wejść do prognozy. Rozdział~\ref{ch:data} opisuje konsekwencje
-tej zasady dla etykiet, cech i danych całej stawki.
+tej zasady dla etykiet, cech i~danych całej stawki.
 
 Przewidywanie zachowania zespołu nie rozstrzyga, czy jego decyzja była
 optymalna. Projekt nie wyznacza strategii minimalizującej czas wyścigu
 ani nie szacuje skutku alternatywnego momentu zjazdu. Jego zastosowaniem
 jest analiza historyczna: zestawienie oczekiwanego zdarzenia
-z rzeczywistym przebiegiem wyścigu i warunkami, w których pojawił się
+z~rzeczywistym przebiegiem wyścigu i~warunkami, w~których pojawił się
 alarm.
 
 \section{Zakres problemu}
 
 Dane obejmują sesje Race sezonów 2022--2025. Ograniczenie do wyścigów
-suchych i bez czerwonej flagi pozwala skupić się na węższym, możliwym do
+suchych i~bez czerwonej flagi pozwala skupić się na węższym, możliwym do
 objaśnienia zadaniu. Nie uzasadnia ono przenoszenia wniosków na sprinty,
 deszcz lub inne sezony.
 
-Projekt obejmuje dwa eksperymenty o tej samej definicji zadania.
-\textbf{Eksperyment~1} dotyczy wszystkich kierowców i jest punktem
+Projekt obejmuje dwa eksperymenty o~tej samej definicji zadania.
+\textbf{Eksperyment~1} dotyczy wszystkich kierowców i~jest punktem
 odniesienia. Porównuje trzy modele bazowe (stałą prognozę, regresję
-logistyczną i LightGBM) oraz trzy sieci neuronowe: perceptron
-wielowarstwowy, sieć rekurencyjną GRU i czasową sieć konwolucyjną.
+logistyczną i~LightGBM) oraz trzy sieci neuronowe: perceptron
+wielowarstwowy, sieć rekurencyjną GRU i~czasową sieć konwolucyjną.
 Zakończyła go jednorazowa ocena na zablokowanym zbiorze testowym.
 \textbf{Eksperyment~2} szuka najlepszych sieci dla jednego kierowcy, Maxa
-Verstappena w zespole Red Bull. Używa tych samych architektur, dodaje
-wejścia opisujące sytuację w wyścigu i dostraja sieci na okrążeniach tego
+Verstappena w~zespole Red Bull. Używa tych samych architektur, dodaje
+wejścia opisujące sytuację w~wyścigu i~dostraja sieci na okrążeniach tego
 kierowcy. Ocenie podlegają jego okrążenia na tych samych wyścigach
-testowych, a porównanie z eksperymentem~1 dotyczy sieci o tej samej
-architekturze i ziarnie. Na końcu raport porównuje nasz protokół
-z protokołem artykułu.
+testowych, a~porównanie z~eksperymentem~1 dotyczy sieci o~tej samej
+architekturze i~ziarnie. Na końcu raport porównuje nasz protokół
+z~protokołem artykułu.
 
-Rozdział~\ref{ch:methods} opisuje metody i realizację,
-rozdział~\ref{ch:experiments} wyniki, a rozdział~\ref{ch:discussion}
-wnioski i stopień realizacji celu.
+Rozdział~\ref{ch:methods} opisuje metody i~realizację,
+rozdział~\ref{ch:experiments} wyniki, a~rozdział~\ref{ch:discussion}
+wnioski i~stopień realizacji celu.

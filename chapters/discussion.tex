@@ -1,64 +1,64 @@
-\Chapter{Dyskusja i wnioski}
+\Chapter{Dyskusja i~wnioski}
 \label{ch:discussion}
 
-\section{Wnioski z realizacji}
+\section{Wnioski z~realizacji}
 
 Główny rezultat to kompletny, odtwarzalny potok od archiwum danych do
 porównania modeli na wspólnych warunkach. Wszystkie etapy działają
-offline, a ocenę końcową w obu eksperymentach wykonano raz, po zamrożeniu
-modeli i progów. Dzięki temu różnice między modelami
-nie wynikają z różnic w danych, podziale lub progu. Ten sam potok
-posłużył w eksperymencie~2 bez zmiany etykiet i reguł dostępności danych.
+offline, a~ocenę końcową w~obu eksperymentach wykonano raz, po zamrożeniu
+modeli i~progów. Dzięki temu różnice między modelami
+nie wynikają z~różnic w~danych, podziale lub progu. Ten sam potok
+posłużył w~eksperymencie~2 bez zmiany etykiet i~reguł dostępności danych.
 
-\textbf{Eksperyment~1} daje wyniki umiarkowane i nie wskazuje zwycięzcy.
+\textbf{Eksperyment~1} daje wyniki umiarkowane i~nie wskazuje zwycięzcy.
 Wszystkie modele poza stałą prognozą rozpoznają okrążenia przed zjazdem
 wyraźnie lepiej niż losowo (AP około 0,10--0,12 przy odsetku dodatnich
 0,024), ale sieci neuronowe są statystycznie nieodróżnialne od LightGBM
-w 8 z 9 porównań. W teście nieodróżnialna jest też regresja logistyczna.
-Dodatkowa złożoność sekwencyjnych modeli GRU i TCN nie przyniosła wykazanej
-korzyści względem modeli tablicowych. Zgodnie z założonym kryterium
+w~8 z~9 porównań. W~teście nieodróżnialna jest też regresja logistyczna.
+Dodatkowa złożoność sekwencyjnych modeli GRU i~TCN nie przyniosła wykazanej
+korzyści względem modeli tablicowych. Zgodnie z~założonym kryterium
 powodzenia jest to wynik poprawny, bo projekt nie zakładał przewagi sieci.
 
-Wyniki eksperymentu~1 należy czytać z trzema zastrzeżeniami. Po pierwsze,
+Wyniki eksperymentu~1 należy czytać z~trzema zastrzeżeniami. Po pierwsze,
 wyniki walidacyjne są zawyżone przez wybór konfiguracji na tych samych
 danych, dlatego rzetelną ocenę daje wyłącznie test. Po drugie, test obejmuje
-11 wyścigów jednego sezonu, więc przedziały ufności są szerokie i pojedyncza
+11 wyścigów jednego sezonu, więc przedziały ufności są szerokie i~pojedyncza
 różnica jednego ziarna nie ustala rankingu. Po trzecie, liczba fałszywych
-alarmów jest duża (od kilkudziesięciu do ponad stu na wyścig w całej
-stawce), a próg wybrany na walidacji z przewagą zielonej flagi nie daje
-w części modeli żadnych trafień przy SC i VSC.
+alarmów jest duża (od kilkudziesięciu do ponad stu na wyścig w~całej
+stawce), a~próg wybrany na walidacji z~przewagą zielonej flagi nie daje
+w~części modeli żadnych trafień przy SC i~VSC.
 
 \textbf{Eksperyment~2} nie wykazał, że sieci można poprawić dla jednego
-kierowcy. Wejścia opisujące sytuację w wyścigu nie zmieniły jakości
-rankingu ani na walidacji, ani na teście (7 z 9 remisów dla całej
+kierowcy. Wejścia opisujące sytuację w~wyścigu nie zmieniły jakości
+rankingu ani na walidacji, ani na teście (7 z~9 remisów dla całej
 stawki). Dostrajanie na okrążeniach Verstappena prawie nie zmieniło
-sieci: w pięciu z dziewięciu przypadków najlepsza była epoka 0. Na
-wyścigach testowych wszystkie sieci etapów A i B przekroczyły limit
-fałszywych alarmów, a żadna nie zapowiadała zmian opon na czas częściej
-niż sieci eksperymentu~1 z rozstrzygniętą różnicą. Wcześniejsze próby
-z modelami logistycznymi i sieciami uczonymi od zera na danych
+sieci: w~pięciu z~dziewięciu przypadków najlepsza była epoka 0. Na
+wyścigach testowych wszystkie sieci etapów A~i~B przekroczyły limit
+fałszywych alarmów, a~żadna nie zapowiadała zmian opon na czas częściej
+niż sieci eksperymentu~1 z~rozstrzygniętą różnicą. Wcześniejsze próby
+z~modelami logistycznymi i~sieciami uczonymi od zera na danych
 Verstappena również zakończyły się remisami. Przy 16 wymianach
-w teście przedziały są szerokie, więc remis oznacza brak rozstrzygnięcia,
-a nie dowód braku efektu.
+w~teście przedziały są szerokie, więc remis oznacza brak rozstrzygnięcia,
+a~nie dowód braku efektu.
 
 Ocena końcowa eksperymentu~2 ma ryzyko, którego nie da się usunąć.
-Rundy 13--24 sezonu 2025 były wcześniej testem eksperymentu~1 i obu
-wcześniejszych prób, a zespół znał te wyniki przed zaprojektowaniem
-etapów A i B. Wszystkie wybory zapadły jednak na wcześniejszych danych,
-a zamrożone sieci oceniono raz.
+Rundy 13--24 sezonu 2025 były wcześniej testem eksperymentu~1 i~obu
+wcześniejszych prób, a~zespół znał te wyniki przed zaprojektowaniem
+etapów A~i~B. Wszystkie wybory zapadły jednak na wcześniejszych danych,
+a~zamrożone sieci oceniono raz.
 
-\textbf{Porównanie z artykułem} wyjaśnia, dlaczego nasze liczby są dużo
+\textbf{Porównanie z~artykułem} wyjaśnia, dlaczego nasze liczby są dużo
 niższe od opublikowanych. Pytanie „czy to okrążenie jest zjazdowe''
-z wejściami tego okrążenia pozwala sieci zobaczyć zjazd w trakcie:
-w utracie pozycji, w lukach i w czasie okrążenia. Ta sama sieć GRU
-osiąga wtedy F1 około 0,66, a z surowym czasem okrążenia około 0,90.
+z~wejściami tego okrążenia pozwala sieci zobaczyć zjazd w~trakcie:
+w~utracie pozycji, w~lukach i~w~czasie okrążenia. Ta sama sieć GRU
+osiąga wtedy F1 około 0,66, a~z~surowym czasem okrążenia około 0,90.
 Elementy procedury uczenia artykułu (SMOTE, wagi klas, losowa walidacja)
-i większa sieć nie poprawiły wyników.
+i~większa sieć nie poprawiły wyników.
 
 Oba eksperymenty mają więc wspólny wynik negatywny po stronie sieci,
-a jego przyczyna leży w danych, nie w metodzie. Publiczne dane o czasach
+a~jego przyczyna leży w~danych, nie w~metodzie. Publiczne dane o~czasach
 okrążeń pokazują, kiedy otwiera się okno na zjazd (stare opony, zjazdy
-rywali, samochód bezpieczeństwa), ale nie mówią, które okrążenie w tym
+rywali, samochód bezpieczeństwa), ale nie mówią, które okrążenie w~tym
 oknie wybierze zespół. Modele często ostrzegają więc za wcześnie albo
 dają alarmy na okrążeniach, na których zespół jeszcze czeka. Większa
 lub lepiej dostrojona sieć nie odtworzy informacji, której nie ma na
@@ -67,18 +67,18 @@ wejściu.
 Oba eksperymenty mają wspólne ograniczenie etykiety: zjazdy bez dowodu
 wymiany opon są pomijane (rozdział~\ref{ch:data}), więc wyniki dotyczą
 zjazdów rozstrzygalnych na podstawie danych. Drugi eksperyment pokazał
-też, że ranking według AP i liczba trafnych alarmów mogą się rozchodzić.
+też, że ranking według AP i~liczba trafnych alarmów mogą się rozchodzić.
 Ocena systemu ostrzegającego wymaga więc obu rodzajów miar.
 
 Praktyczne lekcje dotyczą przede wszystkim danych. Znaczenie zmiennej
-docelowej i cech trzeba sprawdzić przed uczeniem, bo zgodność dwóch
+docelowej i~cech trzeba sprawdzić przed uczeniem, bo zgodność dwóch
 rejestrów może współistnieć ze wspólnym błędem interpretacji zdarzenia,
-jak w przypadku licznika \code{Stint} po przejeździe karnym.
-Poprawny format macierzy nie przesądza o tym, że wartości były dostępne
-w chwili prognozy, dlatego przyczynowość weryfikują testy, a nie opis.
-Niezależny przegląd kodu i audyt przed eksperymentem~2 wykryły realne
-błędy: wyciek w liczeniu zjazdów rywali, błędny znacznik wyścigu
-i brak kontroli skrótów przy predykcji.
+jak w~przypadku licznika \code{Stint} po przejeździe karnym.
+Poprawny format macierzy nie przesądza o~tym, że wartości były dostępne
+w~chwili prognozy, dlatego przyczynowość weryfikują testy, a~nie opis.
+Niezależny przegląd kodu i~audyt przed eksperymentem~2 wykryły realne
+błędy: wyciek w~liczeniu zjazdów rywali, błędny znacznik wyścigu
+i~brak kontroli skrótów przy predykcji.
 
 \section{Stopień realizacji celu}
 
@@ -92,40 +92,40 @@ Tabela~\ref{tab:status} zbiera stan prac.
 \toprule
 Stan & Zakres \\
 \midrule
-Wykonane & Archiwum danych z manifestem i weryfikacją offline, etykiety i podział, cechy przyczynowe i okna, sześć modeli eksperymentu~1, badanie walidacyjne, jedna ocena testowa i opublikowane przebiegi. Eksperyment~2: audyt pokrycia i skład stawki, wcześniejsze próby z modelami logistycznymi i sieciami uczonymi od zera, etap~A na całej stawce, etap~B z walidacją krzyżową po sezonach i jednorazowa ocena końcowa. Porównanie z protokołem artykułu z jednorazową oceną. Panel z zakładkami obu eksperymentów i porównania z artykułem. \\
-Do wykonania & Weryfikacja publikacji panelu w sieci, odtworzenie przebiegu wyścigu na mapie toru, końcowa dokumentacja i notebook Colab z powtórzeniem wyników offline. \\
+Wykonane & Archiwum danych z~manifestem i~weryfikacją offline, etykiety i~podział, cechy przyczynowe i~okna, sześć modeli eksperymentu~1, badanie walidacyjne, jedna ocena testowa i~opublikowane przebiegi. Eksperyment~2: audyt pokrycia i~skład stawki, wcześniejsze próby z~modelami logistycznymi i~sieciami uczonymi od zera, etap~A~na całej stawce, etap~B~z~walidacją krzyżową po sezonach i~jednorazowa ocena końcowa. Porównanie z~protokołem artykułu z~jednorazową oceną. Panel z~zakładkami obu eksperymentów i~porównania z~artykułem. \\
+Do wykonania & Weryfikacja publikacji panelu w~sieci, odtworzenie przebiegu wyścigu na mapie toru, końcowa dokumentacja i~notebook Colab z~powtórzeniem wyników offline. \\
 Poza zakresem & Strategia optymalna, wpływ alternatywnego zjazdu, deszcz, sprinty, inne sezony. \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-Cel główny, czyli rzetelne porównanie metod w odtwarzalnym potoku, jest
-osiągnięty. Oba eksperymenty i porównanie z artykułem są wykonane
-w całości, łącznie z jednorazowymi ocenami końcowymi. Cel prezentacyjny
+Cel główny, czyli rzetelne porównanie metod w~odtwarzalnym potoku, jest
+osiągnięty. Oba eksperymenty i~porównanie z~artykułem są wykonane
+w~całości, łącznie z~jednorazowymi ocenami końcowymi. Cel prezentacyjny
 jest osiągnięty częściowo: panel pokazuje wyniki obu eksperymentów,
-lecz jego publikacja w sieci nie została zweryfikowana.
+lecz jego publikacja w~sieci nie została zweryfikowana.
 
-\section{Zastosowania, ograniczenia i dalsze prace}
+\section{Zastosowania, ograniczenia i~dalsze prace}
 
 Panel może wspierać analizę powtórek wyścigów. Pokazuje prawdopodobieństwo,
-próg alarmu i rzeczywisty zjazd, a dolny panel wiek opon i degradację,
+próg alarmu i~rzeczywisty zjazd, a~dolny panel wiek opon i~degradację,
 więc widać, kiedy model uznaje zjazd za bliski. Użyteczność zależy
-zarówno od jakości rankingu, jak i od wyprzedzenia zdarzenia, dlatego
+zarówno od jakości rankingu, jak i~od wyprzedzenia zdarzenia, dlatego
 raport podaje AP obok oceny epizodów alarmowych.
 
-Wyniki odnoszą się do wyścigów suchych, bez czerwonej flagi, z sezonów
-2022--2025, a w eksperymencie~2 do jednego kierowcy i zespołu. Każdy blok
-oceny zawiera najwyżej jeden wyścig o szczególnych regułach opon. System
+Wyniki odnoszą się do wyścigów suchych, bez czerwonej flagi, z~sezonów
+2022--2025, a~w~eksperymencie~2 do jednego kierowcy i~zespołu. Każdy blok
+oceny zawiera najwyżej jeden wyścig o~szczególnych regułach opon. System
 jest prognozą zachowania na podstawie historii. Nie obserwuje procesu
-decyzyjnego zespołu i nie rozstrzyga, czy inny zjazd poprawiłby wynik.
+decyzyjnego zespołu i~nie rozstrzyga, czy inny zjazd poprawiłby wynik.
 
-Główne ograniczenie to brak danych o stanie opon. Archiwum nie zawiera
+Główne ograniczenie to brak danych o~stanie opon. Archiwum nie zawiera
 zużycia ani temperatury opon, temperatury toru ani planu zespołu.
-Degradację przybliża cecha \code{stint_deg}, liczona z czasów okrążeń,
-które maleją wraz ze spalaniem paliwa i rosną w ruchu za innymi
-samochodami, więc zużycie opon jest w niej częściowo zamaskowane.
+Degradację przybliża cecha \code{stint_deg}, liczona z~czasów okrążeń,
+które maleją wraz ze spalaniem paliwa i~rosną w~ruchu za innymi
+samochodami, więc zużycie opon jest w~niej częściowo zamaskowane.
 Kandydaci do dalszych prac to typowa długość odcinka jazdy na danym
-torze lub sama identyfikacja toru, informacja o nowym lub używanym
+torze lub sama identyfikacja toru, informacja o~nowym lub używanym
 komplecie opon (pole \code{FreshTyre}), temperatura toru, czasy sektorów
-oraz trend degradacji skorygowany o spalanie paliwa. Każde nowe wejście
-wymaga tej samej kontroli dostępności w czasie co obecne cechy.
+oraz trend degradacji skorygowany o~spalanie paliwa. Każde nowe wejście
+wymaga tej samej kontroli dostępności w~czasie co obecne cechy.

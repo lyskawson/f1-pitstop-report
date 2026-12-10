@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_on": "2026-12-09",
+  "updated_on": "2026-12-10",
   "source_main_sha": "f75499581a5d4e14bc1a0cec30bf07ba7e4a4111",
   "previous_source_main_sha": "4b8600c762bc4aea5abc9c8a28ad5043f048b730",
   "source_read_method": "Read-only reads of the clean application checkout at the accepted main SHA (equal to live origin/main, no open PRs). N1, N2 and R1 evidence read from reports/single-driver-v2/, reports/experiment2-n2/ and reports/paper-replication/ at that SHA. The paper PDF (Sasikumar et al. 2025) was read for its published values. No application tests, training, study runs or evaluation were run by the report update.",
@@ -39,7 +39,8 @@
     "D13 experiment 2 networks: N2a Stage A (all drivers + race situation, k=3) and N2b Stage B (Verstappen fine-tuning, leave-one-season-out CV)",
     "N2 single test on 2025 rounds 13-24 (all-driver AP 7 of 9 tie; Verstappen 27 of 27 U1 failures on the false-alarm limit)",
     "D1 dashboard rebuilt around the two experiments (Start, experiment 1, experiment 2 tabs)",
-    "R1 paper-protocol comparison (R0-R4, R1L/R3L amendment, single test, validation input-signal check)"
+    "R1 paper-protocol comparison (R0-R4, R1L/R3L amendment, single test, validation input-signal check)",
+    "D2 dashboard tab for the paper-protocol comparison (application PR #65, main e44f23c; described in 3.7 only)"
   ],
   "unresolved_questions": [
     "Streamlit Community Cloud deployment remains unverified",

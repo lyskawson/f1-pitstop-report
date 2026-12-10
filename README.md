@@ -13,6 +13,14 @@ by step. Open work: deployment verification, race replay (T13c) and the
 final README/Colab.
 The PDF was built locally (20 pages) and every page was inspected.
 
+## Update summary (2026-12-10, accepted; dashboard tab and bibliography)
+
+- The team accepted the 2026-12-09 report (arkregiel, 2026-12-10). Small
+  edit: the dashboard section (3.7) and completion table describe the fourth
+  tab, the paper comparison (application D2, PR #65, main `e44f23c`); the
+  paper's authors are joined with Polish "i" in the bibliography. No result
+  changed.
+
 ## Update summary (2026-12-09, experiment 2 networks and paper comparison)
 
 - Introduction starts from the paper. Experiment 2 methods now describe

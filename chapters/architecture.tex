@@ -234,11 +234,12 @@ Wszystkie wybory etapów A i B zapadły na danych do rundy 12 sezonu 2025.
 \section{Panel demonstracyjny}
 
 Panel w Streamlit czyta wyłącznie gotowe predykcje, bez PyTorch, LightGBM
-i FastF1, i niczego nie przelicza. Dwie paczki danych zawierają wyniki
+i FastF1, i niczego nie przelicza. Trzy paczki danych zawierają wyniki
 oceny testowej: zapisane przebiegi eksperymentu~1 na wszystkich
-11 wyścigach testowych oraz sieci etapów A i B na okrążeniach
-Verstappena. Każda paczka ma skróty SHA-256, a eksport sprawdza, że jej
-liczby zgadzają się z raportami oceny. Panel ma trzy zakładki po polsku.
+11 wyścigach testowych, sieci etapów A i B na okrążeniach Verstappena
+oraz warianty porównania z protokołem artykułu. Każda paczka ma skróty
+SHA-256, a eksport sprawdza, że jej liczby zgadzają się z raportami
+oceny. Panel ma cztery zakładki po polsku.
 
 \begin{itemize}
 \item \textbf{Start} wyjaśnia, co jest prognozowane, opisuje oba
@@ -249,6 +250,11 @@ całej stawki i tabelę wyników testowych wszystkich przebiegów.
 \item \textbf{Eksperyment 2 — Verstappen} pozwala wybrać wyścig, etap,
 sieć i ziarno. Pokazuje ten sam wykres, liczby alarmów w wyścigu i tabelę
 wyników sieci na 11 wyścigach testowych (rysunek~\ref{fig:dashboard}).
+\item \textbf{Porównanie z artykułem} podaje tabele wariantów z
+podrozdziału~\ref{sec:paper} i wykres ich wyników. Dla wybranego wyścigu,
+kierowcy, wariantu i ziarna pokazuje prognozę oraz pozycję i surowy czas
+okrążenia, więc widać, że w wariantach artykułu prognoza rośnie dopiero
+na okrążeniu zjazdowym, gdy kierowca traci pozycje w alei.
 \end{itemize}
 
 Górny panel wykresu przedstawia prognozę dla okrążenia $t+1$, zamrożony
